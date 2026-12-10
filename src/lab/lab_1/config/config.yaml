@@ -1,0 +1,45 @@
+dataset:
+  kaggle_slug: "chirag19/air-passengers"
+  raw_filename: "AirPassengers.csv"
+  clean_filename: "AirPassengers_clean.csv"
+  date_format: "%Y-%m"
+  freq: "MS"
+  index_column: "Month"
+  value_column: "Passengers"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"
+
+acf_pacf:
+  max_lags: 40
+  alpha: 0.05
+  z_critical_95: 1.96
+  pacf_method: "ldb"
+  fft: false
+  seasonal_period: 12
+  highlight_lags: [1, 2, 3, 6, 9, 10, 11, 12, 13, 24, 36, 40]
+
+white_noise:
+  n_samples: 1000
+  random_seed: 42
+  mean: 0.0
+  std: 1.0
+
+decomposition:
+  seasonal_period: 12
+  stl_robust: true
+  classical_model: "multiplicative"
+
+data_quality:
+  random_seed: 42
+  missing_ratio: 0.08
+  rolling_window: 12
+  zscore_threshold: 2.5
+
+visualization:
+  dpi: 150
+  rolling_window: 12
+  figsize_timeseries: [10.0, 4.0]
+  figsize_acf_pacf: [10.0, 7.0]

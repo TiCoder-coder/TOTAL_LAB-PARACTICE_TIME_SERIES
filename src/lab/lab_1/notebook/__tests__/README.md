@@ -1,13 +1,13 @@
-# Lab 1 — Kiểm thử notebook
+# Lab 1 — Kiểm thử lớp Notebook (`notebook/__tests__/`)
 
-- **Motivation/Background**: Thư mục `notebook/__tests__/` là khung kiểm thử cho notebook của Lab 1.
-- **Purpose**: Ghi nhận trạng thái hiện tại — kiểm thử notebook nằm trong bộ test chung của lab.
-- **Overview Pipeline**: Notebook được kiểm chứng qua [`../../__tests__/test_exercise_1_acf_pacf.py`](../../__tests__/test_exercise_1_acf_pacf.py) (trạng thái thực thi và hình inline); notebook tại [`../lab1_exercise1_acf_pacf.ipynb`](../lab1_exercise1_acf_pacf.ipynb).
-- **Detailed Plan**: Chạy pytest tại thư mục gốc của lab khi cần kiểm chứng notebook.
-- **References**: [`../../__tests__/test_exercise_1_acf_pacf.py`](../../__tests__/test_exercise_1_acf_pacf.py), [`../lab1_exercise1_acf_pacf.ipynb`](../lab1_exercise1_acf_pacf.ipynb).
+- **Motivation/Background**: Notebook nộp bài phải đảm bảo tuân thủ chuẩn header đầu trang, không chứa lỗi thực thi, hiển thị đầy đủ hình ảnh inline và sử dụng đúng các module hạ tầng trong `src/`.
+- **Purpose**: Mô tả bài kiểm thử smoke cho các notebook trong [`../`](../README.md).
+- **Overview Pipeline**: [`test_notebooks_smoke.py`](test_notebooks_smoke.py) kiểm tra cấu trúc JSON, header quy ước, trạng thái `execution_count`, không có cell lỗi và có ảnh `image/png` inline trên [`../01_acf_pacf.ipynb`](../01_acf_pacf.ipynb).
+- **Detailed Plan**: Chạy `pytest src/lab/lab_1/notebook/__tests__/test_notebooks_smoke.py -q` từ thư mục gốc repository.
+- **References**: [`test_notebooks_smoke.py`](test_notebooks_smoke.py), [`../01_acf_pacf.ipynb`](../01_acf_pacf.ipynb).
 - **Created**: 2026-12-10T22:31:00+07:00
-- **Last Updated**: 2026-12-10T22:31:00+07:00
+- **Last Updated**: 2026-12-11T01:35:24+07:00
 
-[STATUS: ACTIVE]
+`[STATUS: ACTIVE]`
 
 ---

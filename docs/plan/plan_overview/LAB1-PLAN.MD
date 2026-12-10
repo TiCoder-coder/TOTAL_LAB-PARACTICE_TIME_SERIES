@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 At a Glance & Tiến độ; §2 Tổng quan & Nguyên tắc chung; §3 Phân công chi tiết (Bài 1–6); §4 Phụ thuộc & Luồng thực hiện; §5 Cấu trúc thư mục kỳ vọng & Kiến trúc triển khai; §6 Đầu ra cuối cùng của Lab 1.
 - **References**: [`.agents/rules/MD_CONVENTION.md`](../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/templates/PROJECT_ROADMAP_TEMPLATE.md`](../../../.agents/templates/PROJECT_ROADMAP_TEMPLATE.md), [`.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`](../../../.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [`src/lab/lab_1/README.md`](../../../src/lab/lab_1/README.md).
 - **Created**: 2026-12-11T00:15:20+07:00
-- **Last Updated**: 2026-12-11T00:24:58+07:00
+- **Last Updated**: 2026-12-11T01:52:19+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -14,13 +14,13 @@
 
 ## 1. AT A GLANCE & TIẾN ĐỘ
 
-**Progress: `0 / 6` bài tập hoàn thành hoàn chỉnh** — Bài 1 đã có bản cài đặt ban đầu cần refactor lại; Bài 2–6 chưa triển khai.
+**Progress: `1 / 6` bài tập hoàn thành hoàn chỉnh** — Bài 1 đã hoàn tất refactor theo kiến trúc phân tầng (`config/` + `src/` + `notebook/01_acf_pacf.ipynb` + kiểm thử 4 tầng); Bài 2–6 chưa triển khai.
 
 ```text
-░░░░░░░░░░░░░░░░   0/6 (0%)     █ = done, ░ = remaining
+███░░░░░░░░░░░░░   1/6 (17%)    █ = done, ░ = remaining
 ```
 
-1. **Bài tập 1 — Tính và phân tích ACF/PACF** (`Tuấn`) — `[~]` Cần refactor lại ([`exercise_1_acf_pacf.py`](../../../src/lab/lab_1/src/exercise_1_acf_pacf.py))
+1. **Bài tập 1 — Tính và phân tích ACF/PACF** (`Tuấn`) — `[X]` Đã hoàn thành & refactor ([`01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb))
 2. **Bài tập 2 — Kiểm tra White Noise** (`Huy`) — `[ ]` Chưa triển khai
 3. **Bài tập 3 — Phân rã chuỗi thời gian (Decomposition)** (`Hưng`) — `[ ]` Chưa triển khai
 4. **Bài tập 4 — Kiểm tra và xử lý chất lượng dữ liệu** (`Nhật`) — `[ ]` Chưa triển khai
@@ -29,7 +29,7 @@
 
 > Status legend: `[X]` done · `[~]` in progress / needs refactor · `[ ]` not started · `[!]` blocked.
 
-**Next:** Refactor Bài tập 1 và triển khai song song Bài tập 2–5 trước `21h - 11/12/2026`.
+**Next:** Triển khai song song Bài tập 2–5 trên nền hạ tầng [`src/lab/lab_1/src/`](../../../src/lab/lab_1/src/README.md) trước `21h - 11/12/2026`.
 
 ---
 
@@ -37,9 +37,9 @@
 
 | Hạng mục | Quy ước đã thống nhất |
 |---|---|
-| **Dataset dùng chung** | Toàn bộ Lab 1 (Bài 1–6) sử dụng chung một tập dữ liệu theo tháng **`AirPassengers`** (tải từ Kaggle API ở Bài 1; bản hiện có tại [`AirPassengers.csv`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/AirPassengers.csv)). |
+| **Dataset dùng chung** | Toàn bộ Lab 1 (Bài 1–6) sử dụng chung một tập dữ liệu theo tháng **`AirPassengers`** (tải cache-first qua Kaggle API trong [`data_loader.py`](../../../src/lab/lab_1/src/data_loader.py); đặc tả tại [`DATA_DESCRIPTION.md`](../../../src/lab/lab_1/docs/DATA_DESCRIPTION.md)). |
 | **Tính độc lập khi làm việc** | Các bài tập 1–5 không phụ thuộc kết quả phân tích lẫn nhau nên được thực hiện **độc lập, song song** (cùng dùng chung nguồn dữ liệu `AirPassengers`). |
-| **Hướng dẫn cấu hình `.env`** | Tham khảo [`huong_dan_cap_env.md`](../../../src/lab/lab_1/docs/huong_dan_cap_env.md) khi tải dữ liệu qua Kaggle API. |
+| **Hướng dẫn cấu hình `.env`** | Tham khảo [`ENV_SETUP_GUIDE.md`](../../../src/lab/lab_1/docs/ENV_SETUP_GUIDE.md) khi tải dữ liệu qua Kaggle API. |
 | **Deadline nhóm thực hành (Bài 1–5)** | **21:00 — 11/12/2026** |
 | **Deadline báo cáo tổng hợp (Bài 6)** | **21:00 — 12/12/2026** |
 
@@ -49,7 +49,7 @@
 
 | ID | Thành viên | Bài tập | Nhiệm vụ chi tiết | Trạng thái | Deadline |
 |---:|---|---|---|---|---|
-| `LAB1-EX1` | **Tuấn** | **Bài tập 1: Tính và phân tích ACF/PACF** | 1. Tải và xem trước dữ liệu (`head`, `info`, `plot`). Viết script tải dữ liệu dùng Kaggle API, kèm hướng dẫn cung cấp `.env`.<br/>2. Tính ACF, PACF đến **40 lags**.<br/>3. Kết luận:<br/>• Chuỗi có tự tương quan mạnh không?<br/>• Có xu hướng/mùa vụ thể hiện qua ACF/PACF không?<br/>• Lag nào quan trọng nhất? | `[~]` Đã có bản đầu, cần refactor lại ([script](../../../src/lab/lab_1/src/exercise_1_acf_pacf.py), [notebook](../../../src/lab/lab_1/notebook/lab1_exercise1_acf_pacf.ipynb), [test](../../../src/lab/lab_1/__tests__/test_exercise_1_acf_pacf.py), [report](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md)) | `21h - 11/12/2026` |
+| `LAB1-EX1` | **Tuấn** | **Bài tập 1: Tính và phân tích ACF/PACF** | 1. Tải và xem trước dữ liệu (`head`, `info`, `describe`, `plot`). Viết module tải dữ liệu dùng Kaggle API (cache-first), kèm hướng dẫn cung cấp `.env`.<br/>2. Tính ACF, PACF đến **40 lags**.<br/>3. Kết luận:<br/>• Chuỗi có tự tương quan mạnh không?<br/>• Có xu hướng/mùa vụ thể hiện qua ACF/PACF không?<br/>• Lag nào quan trọng nhất? | `[X]` Đã hoàn thành refactor ([notebook](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb), [src](../../../src/lab/lab_1/src/README.md), [tests](../../../src/lab/lab_1/__tests__/test_lab1_deliverables.py), [report](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md)) | `21h - 11/12/2026` |
 | `LAB1-EX2` | **Huy** | **Bài tập 2: Kiểm tra White Noise** | 1. Sinh dữ liệu white noise bằng NumPy (**1000 điểm**).<br/>2. Vẽ ACF → kiểm tra xem các lag có nằm trong ngưỡng tin cậy **95%** không.<br/>3. So sánh ACF của white noise với ACF của chuỗi `AirPassengers`.<br/>4. Viết **5 dòng** mô tả sự khác nhau. | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
 | `LAB1-EX3` | **Hưng** | **Bài tập 3: Phân rã chuỗi thời gian (Decomposition)** | 1. Sử dụng chuỗi dữ liệu theo tháng **`AirPassengers`**.<br/>2. Áp dụng **cả hai** phương pháp: **STL** và **Classical Decomposition** để đối chiếu.<br/>3. Vẽ 4 thành phần: `Observed`, `Trend`, `Seasonal`, `Residual`.<br/>4. Mô tả:<br/>• Xu hướng tăng/giảm?<br/>• Mùa vụ mạnh hay yếu?<br/>• Residual có giống white noise không? | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
 | `LAB1-EX4` | **Nhật** | **Bài tập 4: Kiểm tra và xử lý chất lượng dữ liệu** | 1. Tạo dữ liệu thiếu (`NaN`) **giả lập** trên chuỗi `AirPassengers`.<br/>2. Kiểm tra missing: `isna().sum()`.<br/>3. Xử lý missing bằng **2 cách**: `Forward-fill` và `Interpolation`.<br/>4. Phát hiện outliers bằng: **Rolling mean/variance** và **Z-score**.<br/>5. Vẽ biểu đồ trước và sau khi xử lý. | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
@@ -222,14 +222,14 @@ src/lab/lab_1/
 | `LAB1-EX5` | **Tú** | `notebook/05_visualization.ipynb` | `config_loader`, `data_loader`, `visualization`, `artifact_io` | `results/exercise_5_visualization/` (`4 PNG`, `summary.json`, `REPORT.md`) |
 | `LAB1-EX6` | **Khôi** | `results/exercise_6_final_report/LAB1_FINAL_REPORT.md` | Không viết code xử lý mới; đọc & tổng hợp từ `results/exercise_1..5/` | `results/exercise_6_final_report/LAB1_FINAL_REPORT.md` (đủ 7 mục báo cáo) |
 
-### 5.5 Lưu ý chuẩn hóa khi refactor Bài 1
+### 5.5 Kết quả chuẩn hóa sau khi refactor Bài 1
 
-Khi refactor bản cài đặt hiện tại của Bài 1 trong [`src/lab/lab_1/`](../../../src/lab/lab_1/README.md) về cấu trúc kỳ vọng ở trên, cần xử lý dứt điểm 4 điểm lệch quy ước sau:
+Bản cài đặt Bài 1 trong [`src/lab/lab_1/`](../../../src/lab/lab_1/README.md) đã hoàn tất chuẩn hóa theo 4 hạng mục:
 
-1. **Tách `exercise_1_acf_pacf.py` khỏi `src/`**: Chuyển logic tải Kaggle, làm sạch dữ liệu, tính ACF/PACF, vẽ hình và xuất file từ [`exercise_1_acf_pacf.py`](../../../src/lab/lab_1/src/exercise_1_acf_pacf.py) sang các module dùng chung (`src/config_loader.py`, `src/data_loader.py`, `src/autocorrelation.py`, `src/visualization.py`, `src/artifact_io.py`) và chuyển phần trình bày bài tập sang `notebook/01_acf_pacf.ipynb`.
-2. **Đổi tên notebook theo `NN_<purpose>.ipynb`**: Đổi [`lab1_exercise1_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/lab1_exercise1_acf_pacf.ipynb) thành `notebook/01_acf_pacf.ipynb` để đồng bộ với Bài 2–5 và [`NAMING_CONVENTION.md`](../../../.agents/rules/NAMING_CONVENTION.md).
-3. **Đổi tên tài liệu trong `docs/` theo `UPPER_SNAKE_CASE.md`**: Chuẩn hóa [`data.md`](../../../src/lab/lab_1/docs/data.md) → `docs/DATA_DESCRIPTION.md`, [`huong_dan_cap_env.md`](../../../src/lab/lab_1/docs/huong_dan_cap_env.md) → `docs/ENV_SETUP_GUIDE.md`, và [`audit_code.md`](../../../src/lab/lab_1/docs/audit_code.md) → `docs/AUDIT_REPORT.md`.
-4. **Không nhân bản dữ liệu thô trong `results/`**: Giữ `AirPassengers.csv` tại `data/raw/` và `AirPassengers_clean.csv` tại `data/processed/` làm nguồn dùng chung thay vì sao chép CSV dữ liệu vào `results/exercise_1_acf_pacf/`.
+1. **Tách script đơn khối sang thư viện hạ tầng `src/`**: Đã xóa `src/exercise_1_acf_pacf.py`, chuyển logic thành 5 module tái sử dụng ([`config_loader.py`](../../../src/lab/lab_1/src/config_loader.py), [`data_loader.py`](../../../src/lab/lab_1/src/data_loader.py), [`autocorrelation.py`](../../../src/lab/lab_1/src/autocorrelation.py), [`visualization.py`](../../../src/lab/lab_1/src/visualization.py), [`artifact_io.py`](../../../src/lab/lab_1/src/artifact_io.py)) kèm cấu hình trung tâm [`config/config.yaml`](../../../src/lab/lab_1/config/config.yaml).
+2. **Chuẩn hóa notebook theo `NN_<purpose>.ipynb`**: Đã chuyển sang [`notebook/01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) tuân thủ [`NAMING_CONVENTION.md`](../../../.agents/rules/NAMING_CONVENTION.md) và [`NOTEBOOK_HEADER_CONVENTION.md`](../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md).
+3. **Chuẩn hóa tài liệu `docs/` theo `UPPER_SNAKE_CASE.md`**: Đã chuyển sang [`DATA_DESCRIPTION.md`](../../../src/lab/lab_1/docs/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../src/lab/lab_1/docs/ENV_SETUP_GUIDE.md) và [`AUDIT_REPORT.md`](../../../src/lab/lab_1/docs/AUDIT_REPORT.md).
+4. **Không nhân bản dữ liệu thô trong `results/`**: Giữ `AirPassengers.csv` tại `data/raw/` và `AirPassengers_clean.csv` tại `data/processed/` làm nguồn dùng chung; giữ nguyên [`REPORT.md`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md).
 
 ---
 

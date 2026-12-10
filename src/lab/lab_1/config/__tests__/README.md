@@ -1,13 +1,13 @@
-# Lab 1 — Kiểm thử cấu hình
+# Lab 1 — Kiểm thử cấu hình (`config/__tests__/`)
 
-- **Motivation/Background**: Thư mục `config/__tests__/` là khung kiểm thử cho cấu hình của Lab 1.
-- **Purpose**: Ghi nhận trạng thái hiện tại — chưa có test riêng cho cấu hình.
-- **Overview Pipeline**: Kiểm thử tự động của Lab 1 hiện nằm tại [`../../__tests__/test_exercise_1_acf_pacf.py`](../../__tests__/test_exercise_1_acf_pacf.py); hướng dẫn `.env` tại [`../../docs/huong_dan_cap_env.md`](../../docs/huong_dan_cap_env.md).
-- **Detailed Plan**: Chạy pytest tại thư mục gốc của lab khi cần kiểm chứng cấu hình.
-- **References**: [`../../__tests__/test_exercise_1_acf_pacf.py`](../../__tests__/test_exercise_1_acf_pacf.py), [`../../docs/huong_dan_cap_env.md`](../../docs/huong_dan_cap_env.md).
+- **Motivation/Background**: Cấu hình YAML là nguồn tham số duy nhất cho các module trong `src/` và các notebook bài tập, nên cần kiểm thử tự động để phát hiện sớm khóa bị thiếu hoặc giá trị không hợp lệ.
+- **Purpose**: Mô tả bộ kiểm thử cấu hình tại [`test_config.py`](test_config.py).
+- **Overview Pipeline**: [`test_config.py`](test_config.py) nạp [`../config.yaml`](../config.yaml) thông qua [`../../src/config_loader.py`](../../src/config_loader.py) và xác thực toàn bộ schema cùng miền giá trị tham số.
+- **Detailed Plan**: Chạy `pytest src/lab/lab_1/config/__tests__/test_config.py -q` từ thư mục gốc repository.
+- **References**: [`test_config.py`](test_config.py), [`../config.yaml`](../config.yaml), [`../../src/config_loader.py`](../../src/config_loader.py).
 - **Created**: 2026-12-10T22:31:00+07:00
-- **Last Updated**: 2026-12-10T22:31:00+07:00
+- **Last Updated**: 2026-12-11T01:35:24+07:00
 
-[STATUS: ACTIVE]
+`[STATUS: ACTIVE]`
 
 ---

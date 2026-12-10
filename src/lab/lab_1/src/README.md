@@ -1,13 +1,13 @@
-# Lab 1 — Mã nguồn
+# Lab 1 — Thư viện hạ tầng tái sử dụng (`src/`)
 
-- **Motivation/Background**: Thư mục `src/` chứa script Python của Lab 1 theo khung thư mục chung của repo.
-- **Purpose**: Chỉ rõ script Bài tập 1 và cách chạy lại.
-- **Overview Pipeline**: Script [`exercise_1_acf_pacf.py`](exercise_1_acf_pacf.py) tải dữ liệu qua Kaggle API, tính ACF/PACF đến 40 lags và xuất kết quả vào [`../results/exercise_1_acf_pacf/REPORT.md`](../results/exercise_1_acf_pacf/REPORT.md).
-- **Detailed Plan**: Chạy `python src/lab/lab_1/src/exercise_1_acf_pacf.py` từ thư mục gốc repo sau khi tạo `.env` theo [`../docs/huong_dan_cap_env.md`](../docs/huong_dan_cap_env.md).
-- **References**: [`exercise_1_acf_pacf.py`](exercise_1_acf_pacf.py), [`../docs/huong_dan_cap_env.md`](../docs/huong_dan_cap_env.md).
+- **Motivation/Background**: Thư mục `src/` đóng vai trò tầng hạ tầng/thư viện nghiệp vụ dùng chung (*infrastructure-as-code / domain library*) cho các bài tập của Lab 1 thay vì viết script đơn khối cho từng bài.
+- **Purpose**: Cung cấp các module đơn nhiệm phục vụ nạp cấu hình, tải/làm sạch dữ liệu cache-first, phân tích tự tương quan ACF/PACF, trực quan hóa và lưu trữ artifact chuẩn hóa.
+- **Overview Pipeline**: Các notebook trong [`../notebook/`](../notebook/README.md) import hàm từ [`config_loader.py`](config_loader.py), [`data_loader.py`](data_loader.py), [`autocorrelation.py`](autocorrelation.py), [`visualization.py`](visualization.py) và [`artifact_io.py`](artifact_io.py) để thực thi bài tập và xuất kết quả sang `../results/`.
+- **Detailed Plan**: Duy trì 5 module hạ tầng hiện hành cho Bài 1 và mở rộng thêm module chuyên biệt cho Bài 2–4 theo [`LAB1-PLAN.MD`](../../../../docs/plan/plan_overview/LAB1-PLAN.MD); unit test đặt tại [`__tests__/`](__tests__/README.md).
+- **References**: [`config_loader.py`](config_loader.py), [`data_loader.py`](data_loader.py), [`autocorrelation.py`](autocorrelation.py), [`visualization.py`](visualization.py), [`artifact_io.py`](artifact_io.py).
 - **Created**: 2026-12-10T22:31:00+07:00
-- **Last Updated**: 2026-12-10T22:31:00+07:00
+- **Last Updated**: 2026-12-11T01:52:19+07:00
 
-[STATUS: ACTIVE]
+`[STATUS: ACTIVE]`
 
 ---
