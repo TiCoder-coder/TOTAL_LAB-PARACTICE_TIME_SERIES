@@ -16,7 +16,7 @@
 <div align="center">
 <table>
 <tr>
-<td align="center"><strong>9</strong><br/>Shared Rule Chapters</td>
+<td align="center"><strong>10</strong><br/>Shared Rule Chapters</td>
 <td align="center"><strong>10</strong><br/>Standard Templates</td>
 <td align="center"><strong>6</strong><br/>Engineering Lifecycle Stages</td>
 <td align="center"><strong>0</strong><br/>Evolving Project Memory Here</td>
@@ -39,13 +39,13 @@
 | **Document** | `README.md` |
 | **Purpose** | AI Agent constitution — immutable governance layer for AI coding agents |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `.agents/` directory; cross-references `docs/`, `agents/rules/`, `agents/templates/` |
+| **Integrated Source** | `.agents/` directory; cross-references `docs/`, `.agents/rules/`, `.agents/templates/` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
 
 > [!IMPORTANT]
-> `/agents` là **immutable constitution**, không phải nơi chứa tài liệu động. Mọi evolving project knowledge, research notes, phase specifications, experiment reports, bug reports và progress tracking PHẢI sống trong `/docs`, không phải ở đây. AI Agent phải đọc `.agents/rules/` và `.agents/templates/` trước khi thực hiện task.
+> `.agents/` là **immutable constitution**, không phải nơi chứa tài liệu động. Mọi evolving project knowledge, research notes, phase specifications, experiment reports, bug reports và progress tracking PHẢI sống trong `docs/`, không phải ở đây. AI Agent phải đọc `.agents/rules/` và `.agents/templates/` trước khi thực hiện task.
 
 ---
 
@@ -53,7 +53,7 @@
 
 | § | Topic | § | Topic |
 |---:|---|---:|---|
-| [1](#sec-1) | Constitutional Architecture | [2](#sec-2) | Distinction Between `/agents` and `/docs` |
+| [1](#sec-1) | Constitutional Architecture | [2](#sec-2) | Distinction Between `.agents/` and `docs/` |
 | [3](#sec-3) | Working Rules Summary | [4](#sec-4) | Document Inventory & Cross-References |
 | [5](#sec-5) | Acknowledgement & Signatures | | |
 
@@ -63,38 +63,40 @@
 
 ## 🧭 1. CONSTITUTIONAL ARCHITECTURE
 
-- **Motivation/Background**: This directory serves as the immutable project-wide governance layer for AI coding agents. Mixing dynamic project status, research notes, and experiment outputs into `/agents` causes severe drift, context overload, and high consolidation overhead.
+- **Motivation/Background**: This directory serves as the immutable project-wide governance layer for AI coding agents. Mixing dynamic project status, research notes, and experiment outputs into `.agents/` causes severe drift, context overload, and high consolidation overhead.
 - **Purpose**: Define permanent behavior rules, quality gates, coding standards, and document skeletons that remain stable across all project phases.
 - **Overview Pipeline**: Consulted at session initialization → enforced during implementation → verified before commits and merges.
-- **Detailed Plan**: §1 Constitutional Architecture; §2 Active Rules Directory; §3 Standard Document Templates; §4 Strict Boundary Between `/agents` and `/docs`.
-- **References**: `agents/rules/`, `agents/templates/`, `docs/`.
+- **Detailed Plan**: §1 Constitutional Architecture; §2 Active Rules Directory; §3 Standard Document Templates; §4 Strict Boundary Between `.agents/` and `docs/`.
+- **References**: `.agents/rules/`, `.agents/templates/`, `docs/`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-10T23:59:02+07:00
 
-Per verified engineering standards, `/agents` is strictly an **immutable constitution**, containing only universal rules and reusable templates:
+Per verified engineering standards, `.agents/` is strictly an **immutable constitution**, containing only universal rules and reusable templates:
 
 ```text
-agents/
-├── README.md                          # This file (governance index)
-├── rules/                             # What the AI agent MUST consistently do
-│   ├── AGENT_AI.md                    # Core behavior layer, 6-stage workflow & prompting rules
-│   ├── CODEBASE_AUDIT.md              # Drift audit procedure & gate
-│   ├── COMMIT_CONVENTION.md           # Commit messages & Companion-Doc standard
-│   ├── CREATE_FOLDER_STRUCTURE_TEMPLATE.md            # Canonical repository directory layout
-│   ├── LOGGING_CHECKPOINT_RULES.md    # Script-only training & full-state checkpoint rules
-│   ├── MD_CONVENTION.md               # Markdown formatting, timestamps & clickable link standards
-│   ├── NAMING_CONVENTION.md           # File, code, and experiment naming rules
-│   ├── NOTEBOOK_HEADER_CONVENTION.md  # Standardized notebook first-cell headers
-│   ├── PYTORCH_FRAMEWORK_RULES.md     # PyTorch device/seed/VRAM/eval rules
-│   └── RESULTS_REPORTING.md           # 5W1H empirical reporting protocol
-└── templates/                         # Standardized document skeletons
-    ├── BUG_TEMPLATE.md                # Bug report skeleton
-    ├── CODEBASE_AUDIT_TEMPLATE.md     # Audit report skeleton
-    ├── EXPERIMENT_TEMPLATE.md         # Experiment report skeleton
-    ├── PHASE_DOC_TEMPLATE.md          # Pipeline phase specification skeleton
-    ├── PROGRESS_STATUS_TEMPLATE.md    # Phase progress tracking skeleton
-    ├── PROJECT_ROADMAP_TEMPLATE.md    # Milestone & execution roadmap skeleton
-    └── SMOKE_TEST_CHECKLIST.md        # Pre-execution verification checklist
+.agents/
+├── README.md                                  # This file (governance index)
+├── rules/                                     # What the AI agent MUST consistently do
+│   ├── AGENT_AI.md                            # Core behavior layer, 6-stage workflow & prompting rules
+│   ├── CODEBASE_AUDIT.md                      # Drift audit procedure & gate
+│   ├── COMMIT_CONVENTION.md                   # Commit messages & Companion-Doc standard
+│   ├── LOGGING_CHECKPOINT_RULES.md            # Script-only training & full-state checkpoint rules
+│   ├── MD_CONVENTION.md                       # Markdown formatting, timestamps & clickable link standards
+│   ├── NAMING_CONVENTION.md                   # File, code, and experiment naming rules
+│   ├── NOTEBOOK_HEADER_CONVENTION.md          # Standardized notebook first-cell headers
+│   ├── PYTORCH_FRAMEWORK_RULES.md             # PyTorch device/seed/VRAM/eval rules
+│   └── RESULTS_REPORTING.md                   # 5W1H empirical reporting protocol
+└── templates/                                 # Standardized document skeletons
+    ├── BUG_TEMPLATE.md                        # Bug report skeleton
+    ├── CODEBASE_AUDIT_TEMPLATE.md             # Audit report skeleton
+    ├── CREATE_FOLDER_STRUCTURE_TEMPLATE.md    # Canonical repository directory layout
+    ├── EXPERIMENT_TEMPLATE.md                 # Experiment report skeleton
+    ├── MULTI_MD_TO_HTML_REPORT_SKILL_TEMPLATE.md # Offline HTML report skill skeleton
+    ├── PHASE_DOC_TEMPLATE.md                  # Pipeline phase specification skeleton
+    ├── PROGRESS_STATUS_TEMPLATE.md            # Phase progress tracking skeleton
+    ├── PROJECT_ROADMAP_TEMPLATE.md            # Milestone & execution roadmap skeleton
+    ├── REFERENCE_TEMPLATE.md                  # Reference guide skeleton
+    └── SMOKE_TEST_CHECKLIST.md                # Pre-execution verification checklist
 ```
 
 [⬆ Back to top](#readme--ai-agent-constitution-agents)
@@ -103,13 +105,13 @@ agents/
 
 <a id="sec-2"></a>
 
-## 🧭 2. DISTINCTION BETWEEN `/agents` AND `/docs`
+## 🧭 2. DISTINCTION BETWEEN `.agents/` AND `docs/`
 
 To keep projects clean, verifiable, and free of context rot:
 
 | Layer | Location | Content | Lifecycle |
 |---|---|---|---|
-| **Constitution** | `/agents` | ONLY universal rules and document templates that dictate what the agent MUST consistently do. | Immutable across phases; does NOT change or accumulate project outputs. |
+| **Constitution** | `.agents/` | ONLY universal rules and document templates that dictate what the agent MUST consistently do. | Immutable across phases; does NOT change or accumulate project outputs. |
 | **Memory** | `/docs` | All evolving project knowledge, research briefs, stage phase specifications, experiment reports, bug reports, and progress tracking files. | Continuously updated as the project progresses. |
 
 ### Document Type Mapping (in `/docs`)
@@ -123,7 +125,7 @@ To keep projects clean, verifiable, and free of context rot:
 | `docs/shared/` | Shared SOPs, setup manuals, handoffs | `HOW_TO_SETUP_AI_AGENT.md` |
 
 > [!TIP]
-> Khi bạn muốn viết một tài liệu mới cho dự án, hãy tự hỏi: "Tài liệu này có phải quy tắc vĩnh viễn cho mọi phase, hay là kết quả/đầu vào cụ thể cho phase hiện tại?" Nếu là quy tắc → `/agents`. Nếu là kết quả cụ thể → `/docs`.
+> Khi bạn muốn viết một tài liệu mới cho dự án, hãy tự hỏi: "Tài liệu này có phải quy tắc vĩnh viễn cho mọi phase, hay là kết quả/đầu vào cụ thể cho phase hiện tại?" Nếu là quy tắc → `.agents/`. Nếu là kết quả cụ thể → `docs/`.
 
 [⬆ Back to top](#readme--ai-agent-constitution-agents)
 
@@ -164,10 +166,13 @@ To keep projects clean, verifiable, and free of context rot:
 | [rules/RESULTS_REPORTING.md](rules/RESULTS_REPORTING.md) | Behavior rule | 5W1H empirical reporting |
 | [templates/BUG_TEMPLATE.md](templates/BUG_TEMPLATE.md) | Document skeleton | Bug report |
 | [templates/CODEBASE_AUDIT_TEMPLATE.md](templates/CODEBASE_AUDIT_TEMPLATE.md) | Document skeleton | Audit report |
+| [templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md) | Document skeleton | Repository directory layout |
 | [templates/EXPERIMENT_TEMPLATE.md](templates/EXPERIMENT_TEMPLATE.md) | Document skeleton | Experiment report |
+| [templates/MULTI_MD_TO_HTML_REPORT_SKILL_TEMPLATE.md](templates/MULTI_MD_TO_HTML_REPORT_SKILL_TEMPLATE.md) | Document skeleton | Offline HTML report skill |
 | [templates/PHASE_DOC_TEMPLATE.md](templates/PHASE_DOC_TEMPLATE.md) | Document skeleton | Phase specification |
 | [templates/PROGRESS_STATUS_TEMPLATE.md](templates/PROGRESS_STATUS_TEMPLATE.md) | Document skeleton | Phase progress tracking |
 | [templates/PROJECT_ROADMAP_TEMPLATE.md](templates/PROJECT_ROADMAP_TEMPLATE.md) | Document skeleton | Milestone roadmap |
+| [templates/REFERENCE_TEMPLATE.md](templates/REFERENCE_TEMPLATE.md) | Document skeleton | Reference guide |
 | [templates/SMOKE_TEST_CHECKLIST.md](templates/SMOKE_TEST_CHECKLIST.md) | Document skeleton | Pre-execution verification |
 
 [⬆ Back to top](#readme--ai-agent-constitution-agents)

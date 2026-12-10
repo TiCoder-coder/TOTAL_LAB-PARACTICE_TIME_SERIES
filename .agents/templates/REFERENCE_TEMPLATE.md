@@ -39,7 +39,7 @@
 | **Document** | `REFERENCE_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Reference guide (API quirks, tool configs, dataset formats, operational recipes) |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `docs/references/README.md`, `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md` |
+| **Integrated Source** | `docs/references/README.md`, `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -129,7 +129,7 @@ Document reusable architectural guides, external API quirks, tool configurations
 ## 🧭 5. RELATED DOCUMENTATION
 
 - Master References Index: [docs/references/README.md](../../docs/references/README.md)
-- Constitutional Rules: [agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md)
+- Constitutional Rules: [.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](CREATE_FOLDER_STRUCTURE_TEMPLATE.md)
 
 ---
 

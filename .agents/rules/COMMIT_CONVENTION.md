@@ -68,9 +68,9 @@
 - **Purpose**: Define the mandatory commit message conventions, the Companion Markdown Document rule (the "Documented-Commit" mandate), the tiered triggering policy, and the `Companion-Doc:` Git trailer standard for human and AI contributors.
 - **Overview Pipeline**: Formulated during project consolidation and audit hardening to ensure every commit in repository history provides an immediate, machine-parseable pointer to its authoritative documentation summary.
 - **Detailed Plan**: §1 Conventional Commit Message Anatomy; §2 The Companion Markdown Document Rule; §3 Tiered Documentation Scope Matrix; §4 Standard Git Trailer Specification (`Companion-Doc:`); §5 Machine Parseability & Audit Automation; §6 Concrete Good vs. Bad Examples; §7 Pre-Commit Quality Checklist.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `agents/rules/MD_CONVENTION.md`, `agents/rules/AGENT_AI.md`, `docs/references/GIT_AND_RELEASE_BEST_PRACTICES.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/rules/MD_CONVENTION.md`, `.agents/rules/AGENT_AI.md`, `docs/references/GIT_AND_RELEASE_BEST_PRACTICES.md`.
 - **Created**: 2026-09-08T11:05:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-10T23:59:02+07:00
 
 Every commit message in the repository MUST adhere to the Conventional Commits specification:
 
@@ -126,7 +126,7 @@ Companion-Doc: docs/<path_to_companion_document>.md
 |---:|---|
 | 1 | **Traceability for Future Agents & Humans**: When scanning `git log` months later, developers and autonomous agents can immediately inspect the companion report to understand *why* architectural decisions were made, *how* data was filtered, and *what* empirical validation was executed. |
 | 2 | **Preventing Code-Documentation Drift**: Committing code and documentation in separate commits leads to stranded documentation branches and uncommitted reports. Committing them atomically guarantees that repository documentation accurately mirrors the codebase state at every commit. |
-| 3 | **Dual-Paradigm Architectural Discipline**: Reinforces the separation between immutable agent governance (`/agents`) and project knowledge memory (`docs/`). Companion documents reside in `docs/`, never in `/agents`. |
+| 3 | **Dual-Paradigm Architectural Discipline**: Reinforces the separation between immutable agent governance (`.agents/`) and project knowledge memory (`docs/`). Companion documents reside in `docs/`, never in `.agents/`. |
 
 [⬆ Back to top](#commit_convention--git-commit-message--companion-document-standard)
 
@@ -168,11 +168,11 @@ Git trailers are standard key-value metadata pairs placed at the very end of the
 3. Target file must be committed within the same commit or exist on `main`.
 
 ```text
-refactor(docs): migrate project documentation from agents/ to docs/ hierarchy
+refactor(docs): migrate project documentation from .agents/ to docs/ hierarchy
 
 Reorganize repository layout to comply with Archetype A Dual-Paradigm rules.
 Move all evolving project specifications, research guides, and experiment reports
-into docs/, reserving /agents strictly for immutable rules and templates.
+into docs/, reserving .agents/ strictly for immutable rules and templates.
 
 Companion-Doc: docs/CREATE_FOLDER_STRUCTURE_TEMPLATE.md
 Report: docs/PR_05_AUDIT_AND_MERGE_REPORT.md
@@ -270,7 +270,7 @@ Before running `git commit`, verify:
 - [ ] The commit represents **one logical atomic change**.
 - [ ] Tier 1 changes include a companion Markdown document created or updated in `docs/`.
 - [ ] The commit message contains the `Companion-Doc: docs/<path>.md` Git trailer.
-- [ ] The companion document adheres to the 7-field header standard defined in `agents/rules/MD_CONVENTION.md`.
+- [ ] The companion document adheres to the 7-field header standard defined in `.agents/rules/MD_CONVENTION.md`.
 - [ ] No temporary files, credentials, or large binary weights are staged.
 
 [⬆ Back to top](#commit_convention--git-commit-message--companion-document-standard)
