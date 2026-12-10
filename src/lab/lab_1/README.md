@@ -2,11 +2,11 @@
 
 - **Motivation/Background**: Lab 1 thuộc Chương 2, gồm 6 bài tập về ACF/PACF, white noise, phân rã chuỗi, chất lượng dữ liệu, trực quan hóa và báo cáo tổng hợp trên Air Passengers.
 - **Purpose**: Là trang mục lục của Lab 1 — chỉ rõ bài nào đã hoàn thành, file nào nộp, và cách chạy lại.
-- **Overview Pipeline**: Mỗi bài tập gồm script trong [`src/`](src/), notebook đã thực thi trong [`notebook/`](notebook/), kết quả trong `results/<bài>/` và kiểm chứng trong [`__tests__/`](__tests__/).
+- **Overview Pipeline**: Mỗi bài tập gồm script trong [`src/`](src/), notebook đã thực thi trong [`notebook/`](notebook/), kết quả trong [`results/`](results/) và kiểm chứng trong [`__tests__/`](__tests__/).
 - **Detailed Plan**: Bài 1 — ACF/PACF 40 lags (hoàn thành, xem dưới); Bài 2–6 — chưa làm trong phạm vi nhiệm vụ này.
 - **References**: [statsmodels](https://www.statsmodels.org/), [Kaggle — Air Passengers](https://www.kaggle.com/datasets/chirag19/air-passengers).
 - **Created**: 2026-12-10T21:50:00+07:00
-- **Last Updated**: 2026-12-10T22:12:00+07:00
+- **Last Updated**: 2026-12-10T22:31:00+07:00
 
 [STATUS: ACTIVE]
 
