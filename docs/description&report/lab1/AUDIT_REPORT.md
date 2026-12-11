@@ -1,12 +1,12 @@
-# AUDIT_REPORT — BÁO CÁO KIỂM ĐỊNH KIẾN TRÚC & SỐ LIỆU (LAB 1, BÀI TẬP 1 & 4)
+# AUDIT_REPORT — BÁO CÁO KIỂM ĐỊNH KIẾN TRÚC & SỐ LIỆU (LAB 1, BÀI TẬP 1, 4 & 5)
 
-- **Motivation/Background**: Sau khi refactor Bài tập 1 từ script đơn khối sang kiến trúc phân tầng (`config/` + `src/` hạ tầng tái sử dụng + `notebook/01_acf_pacf.ipynb` trình bày bài tập + kiểm thử 4 tầng), cần kiểm định toàn bộ yêu cầu đề bài, tính chính xác số liệu và tính toàn vẹn của artifact. Bài tập 4 sau đó được triển khai trên cùng kiến trúc nên được bổ sung vào báo cáo này.
-- **Purpose**: Lưu vết bằng chứng đối chiếu yêu cầu đề bài, danh mục artifact, kết quả tái tính toán độc lập và kết quả chạy bộ kiểm thử tự động 4 tầng cho Bài 1 và Bài 4.
+- **Motivation/Background**: Sau khi refactor Bài tập 1 từ script đơn khối sang kiến trúc phân tầng (`config/` + `src/` hạ tầng tái sử dụng + `notebook/01_acf_pacf.ipynb` trình bày bài tập + kiểm thử 4 tầng), cần kiểm định toàn bộ yêu cầu đề bài, tính chính xác số liệu và tính toàn vẹn của artifact. Bài tập 4 và Bài tập 5 sau đó được triển khai trên cùng kiến trúc nên được bổ sung vào báo cáo này.
+- **Purpose**: Lưu vết bằng chứng đối chiếu yêu cầu đề bài, danh mục artifact, kết quả tái tính toán độc lập và kết quả chạy bộ kiểm thử tự động 4 tầng cho Bài 1, Bài 4 và Bài 5.
 - **Overview Pipeline**: Kiểm tra cấu hình [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml) → kiểm chứng các module trong [`../../../src/lab/lab_1/src/`](../../../src/lab/lab_1/src/README.md) → thực thi notebook → chạy `pytest` trên cả 4 tầng `__tests__/` → đối chiếu với `REPORT.md` và `summary.json` tương ứng.
-- **Detailed Plan**: §1 Đối chiếu yêu cầu đề bài & kế hoạch refactor; §2 Danh mục artifact chuẩn hóa; §3 Kiểm chứng số liệu định lượng; §4 Kiểm chứng bộ test 4 tầng; §5 Ghi chú kỹ thuật; §6 Kiểm định Bài tập 4.
-- **References**: [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml), [`../../../src/lab/lab_1/src/autocorrelation.py`](../../../src/lab/lab_1/src/autocorrelation.py), [`../../../src/lab/lab_1/src/data_quality.py`](../../../src/lab/lab_1/src/data_quality.py), [`../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb), [`../../../src/lab/lab_1/notebook/04_data_quality.ipynb`](../../../src/lab/lab_1/notebook/04_data_quality.ipynb), [`../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md), [`../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md`](../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md).
+- **Detailed Plan**: §1 Đối chiếu yêu cầu đề bài & kế hoạch refactor; §2 Danh mục artifact chuẩn hóa; §3 Kiểm chứng số liệu định lượng; §4 Kiểm chứng bộ test 4 tầng; §5 Ghi chú kỹ thuật; §6 Kiểm định Bài tập 4; §7 Kiểm định Bài tập 5.
+- **References**: [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml), [`../../../src/lab/lab_1/src/autocorrelation.py`](../../../src/lab/lab_1/src/autocorrelation.py), [`../../../src/lab/lab_1/src/data_quality.py`](../../../src/lab/lab_1/src/data_quality.py), [`../../../src/lab/lab_1/src/visualization.py`](../../../src/lab/lab_1/src/visualization.py), [`../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb), [`../../../src/lab/lab_1/notebook/04_data_quality.ipynb`](../../../src/lab/lab_1/notebook/04_data_quality.ipynb), [`../../../src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb`](../../../src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb), [`../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md), [`../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md`](../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md), [`../../../src/lab/lab_1/results/exercise_5_visualization/REPORT.md`](../../../src/lab/lab_1/results/exercise_5_visualization/REPORT.md).
 - **Created**: 2026-12-10T22:08:00+07:00
-- **Last Updated**: 2026-12-11T20:00:00+07:00
+- **Last Updated**: 2026-12-11T21:50:30+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -108,3 +108,44 @@ pytest src/lab/lab_1 -q
 - Smoke test notebook: [`../../../src/lab/lab_1/notebook/__tests__/test_04_data_quality_smoke.py`](../../../src/lab/lab_1/notebook/__tests__/test_04_data_quality_smoke.py) — 5 test.
 - Integration test: [`../../../src/lab/lab_1/__tests__/test_exercise_4_deliverables.py`](../../../src/lab/lab_1/__tests__/test_exercise_4_deliverables.py) — 12 test.
 - Notebook thực thi lại từ kernel sạch cho `summary.json` **giống hệt** (deterministic).
+
+---
+
+## 7. KIỂM ĐỊNH BÀI TẬP 5 (VISUALIZATION)
+
+### 7.1 Đối chiếu yêu cầu đề bài
+
+| # | Yêu cầu | Trạng thái | Bằng chứng xác thực |
+|---:|---|---|---|
+| 1 | Vẽ line chart toàn bộ chuỗi | `[PASS]` | `plot_full_timeseries_line`; `01_full_timeseries_line.png`; mục 4 notebook |
+| 2 | Rolling mean (`window=12`) và rolling std | `[PASS]` | `plot_rolling_mean_std`; `02_rolling_mean_std_w12.png`; `rolling_statistics_w12.csv`; mục 5 notebook |
+| 3 | Seasonal plot theo tháng | `[PASS]` | `plot_seasonal_by_month`; `03_monthly_seasonal_plot.png`; mục 6 notebook |
+| 4 | Heatmap seasonality (`month × year`) | `[PASS]` | `plot_seasonality_heatmap`; `04_seasonality_heatmap_month_year.png`; `seasonality_pivot_month_year.csv`; mục 7 notebook |
+| 5 | Kết luận xu hướng, mùa vụ, bất thường | `[PASS]` | Mục 10 notebook; `summary.json`; `REPORT.md` |
+
+### 7.2 Số liệu đã kiểm chứng (từ `summary.json`)
+
+| Chỉ số | Giá trị |
+|---|---:|
+| Quan sát gốc / khuyết gốc | 144 / 0 |
+| Trung bình năm đầu → cuối | 126.67 → 476.17 |
+| Tỷ số tăng trưởng | 3.7592 |
+| Tháng đỉnh / đáy (trung bình) | 7 (351.33) / 11 (232.83) |
+| Biên độ mùa vụ (đỉnh/đáy) | 1.5089 |
+| Rolling mean (đầu → cuối) | 126.67 → 476.17 |
+| Rolling std (đầu → cuối, max) | 13.72 → 77.74 (max 84.62) |
+| Z-score candidate (ngưỡng 2.5) | 2 (1960-07, 1960-08) |
+
+### 7.3 Kiểm chứng kiểm thử
+
+- Unit test module: [`../../../src/lab/lab_1/src/__tests__/test_visualization.py`](../../../src/lab/lab_1/src/__tests__/test_visualization.py) — thêm `test_exercise_5_visualization_builders`.
+- Smoke test notebook: [`../../../src/lab/lab_1/notebook/__tests__/test_05_visualization_smoke.py`](../../../src/lab/lab_1/notebook/__tests__/test_05_visualization_smoke.py) — 5 test.
+- Integration test: [`../../../src/lab/lab_1/__tests__/test_exercise_5_deliverables.py`](../../../src/lab/lab_1/__tests__/test_exercise_5_deliverables.py) — 11 test.
+- Kết quả chạy: `18 passed` (Bài 5) và `3 passed` (config regression sau khi thêm `anomaly_zscore_threshold`).
+- Notebook executed sạch: 8 code cell, 0 lỗi, 4 ảnh `image/png` inline.
+
+### 7.4 Ghi chú kỹ thuật
+
+- Bốn hàm vẽ Bài 5 từng bị định nghĩa trùng lặp hai lần trong `src/visualization.py`; bản trùng đã được xóa, giữ một định nghĩa duy nhất, chữ ký hàm không đổi.
+- Ngưỡng z-score được đưa vào `config.yaml` (`visualization.anomaly_zscore_threshold`) thay vì hardcode.
+- Các điểm bị z-score gắn cờ là *candidate* do trend, không phải lỗi dữ liệu đã xác minh; heatmap mỗi ô chỉ chứa một quan sát.

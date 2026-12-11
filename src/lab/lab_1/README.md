@@ -28,7 +28,7 @@
   <img src="https://img.shields.io/badge/Observations-144-6E7681?style=flat-square" alt="144 observations" />
   <img src="https://img.shields.io/badge/Frequency-Monthly%20(MS)-6E7681?style=flat-square" alt="Frequency: monthly" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/Exercises-3%20of%206-D29922?style=flat-square" alt="Exercises 3 of 6" />
+  <img src="https://img.shields.io/badge/Exercises-5%20of%206-D29922?style=flat-square" alt="Exercises 5 of 6" />
   <img src="https://img.shields.io/badge/Testing-4%20Layers-8957E5?style=flat-square" alt="Testing: 4 layers" />
 </p>
 
@@ -65,7 +65,7 @@
       <td align="center"><strong>1949 &ndash; 1960</strong></td>
       <td align="center"><strong>Monthly</strong> (<code>MS</code>)</td>
       <td align="center"><strong>06</strong></td>
-      <td align="center"><strong>03</strong></td>
+      <td align="center"><strong>05</strong></td>
       <td align="center"><strong>04</strong></td>
     </tr>
   </tbody>
@@ -98,7 +98,7 @@
 | **Detailed Plan** | §1 Project overview · §2 Problem statement · §3 Main features · §4 System architecture · §5 Folder structure · §6 Installation/Run/Test · §7 Example in–out · §8 Results · §9 Limitation · §10 Feature improvements. |
 | **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/lab1/AUDIT_REPORT.md). |
 | **Created** | 2026-12-10T21:50:00+07:00 |
-| **Last Updated** | 2026-12-11T18:53:00+07:00 |
+| **Last Updated** | 2026-12-11T21:50:30+07:00 |
 | **Status** | `[STATUS: ACTIVE]` |
 
 ---
@@ -182,7 +182,7 @@
     </tr>
     <tr>
       <td align="left"><strong>Exercise Progress</strong></td>
-      <td align="left">3 of 6 completed (Exercises 01&ndash;03)</td>
+      <td align="left">5 of 6 completed (Exercises 01&ndash;05)</td>
     </tr>
   </tbody>
 </table>
@@ -348,10 +348,10 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
     </tr>
     <tr>
       <td align="left"><strong>05</strong></td>
-      <td align="left">Advanced Visualization</td>
-      <td align="center">&mdash;</td>
-      <td align="center">&mdash;</td>
-      <td align="left">Planned</td>
+      <td align="left">Time Series Visualization</td>
+      <td align="center"><a href="notebook/05_time_series_data_visualization.ipynb">05_time_series_data_visualization.ipynb</a></td>
+      <td align="center"><a href="results/exercise_5_visualization/REPORT.md">REPORT</a> + 2 CSV + JSON + 4 PNG</td>
+      <td align="left">Completed</td>
     </tr>
     <tr>
       <td align="left"><strong>06</strong></td>
@@ -876,7 +876,7 @@ Kết luận: interpolation khôi phục tốt hơn forward-fill trên mask hi�
   </thead>
   <tbody>
     <tr>
-      <td align="left"><strong>Mới có Bài 1&ndash;4</strong>: Bài 5 (visualization đa chiều) và 6 (final report) chưa có notebook/artifact hoàn chỉnh</td>
+      <td align="left"><strong>Mới có Bài 1&ndash;5</strong>: Bài 6 (final report) chưa có artifact hoàn chỉnh</td>
       <td align="left">Báo cáo tổng hợp chưa thể hoàn tất</td>
       <td align="left">Verified Limitation</td>
     </tr>

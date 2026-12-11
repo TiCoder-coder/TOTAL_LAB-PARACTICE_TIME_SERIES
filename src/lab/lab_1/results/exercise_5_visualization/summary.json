@@ -1,0 +1,68 @@
+{
+  "dataset": {
+    "name": "AirPassengers",
+    "kaggle_slug": "chirag19/air-passengers",
+    "raw_filename": "AirPassengers.csv",
+    "raw_relative_path": "data\\raw\\AirPassengers.csv",
+    "n_observations": 144,
+    "time_range": [
+      "1949-01-01",
+      "1960-12-01"
+    ],
+    "frequency": "MS",
+    "baseline_missing": 0
+  },
+  "configuration": {
+    "rolling_window": 12,
+    "seasonal_period": 12,
+    "anomaly_zscore_threshold": 2.5,
+    "heatmap_cmap": "YlOrRd",
+    "dpi": 150
+  },
+  "trend": {
+    "first_year": 1949,
+    "last_year": 1960,
+    "first_year_mean": 126.67,
+    "last_year_mean": 476.17,
+    "growth_ratio": 3.7592
+  },
+  "seasonality": {
+    "peak_month": 7,
+    "peak_month_mean": 351.33,
+    "lowest_month": 11,
+    "lowest_month_mean": 232.83,
+    "amplitude_ratio": 1.5089
+  },
+  "rolling_statistics": {
+    "window": 12,
+    "rolling_mean_first_valid": 126.67,
+    "rolling_mean_last_valid": 476.17,
+    "rolling_std_first_valid": 13.72,
+    "rolling_std_last_valid": 77.74,
+    "rolling_std_max": 84.62
+  },
+  "anomaly_detection": {
+    "method": "global z-score",
+    "threshold": 2.5,
+    "n_flagged": 2,
+    "flagged_timestamps": [
+      "1960-07-01",
+      "1960-08-01"
+    ]
+  },
+  "artifacts": [
+    "01_full_timeseries_line.png",
+    "02_rolling_mean_std_w12.png",
+    "03_monthly_seasonal_plot.png",
+    "04_seasonality_heatmap_month_year.png",
+    "REPORT.md",
+    "rolling_statistics_w12.csv",
+    "seasonality_pivot_month_year.csv"
+  ],
+  "limitations": [
+    "Single univariate monthly series (AirPassengers)",
+    "Visual evidence only; no forecasting model or out-of-sample evaluation",
+    "Global z-score candidates are not verified data errors",
+    "Heatmap cells contain one observation per year-month pair"
+  ]
+}

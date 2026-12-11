@@ -52,7 +52,13 @@ data_quality:
 visualization:
   dpi: 150
   rolling_window: 12
+  seasonal_period: 12
+  anomaly_zscore_threshold: 2.5
+  heatmap_cmap: "YlOrRd"
   figsize_timeseries: [10.0, 4.0]
   figsize_acf_pacf: [10.0, 7.0]
   figsize_decomposition: [10.0, 8.5]
   figsize_residual_diagnostics: [12.0, 7.5]
+  figsize_rolling_mean_std: [10.0, 6.0]
+  figsize_seasonal_plot: [10.0, 5.0]
+  figsize_seasonality_heatmap: [10.0, 5.5]

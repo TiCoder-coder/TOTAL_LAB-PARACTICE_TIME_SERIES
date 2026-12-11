@@ -6,7 +6,7 @@
 - **Detailed Plan**: Xem bảng module; unit test đặt tại [`__tests__/`](__tests__/README.md).
 - **References**: [`../README.md`](../README.md), [`../config/README.md`](../config/README.md), [`../notebook/README.md`](../notebook/README.md).
 - **Created**: 2026-12-10T22:31:00+07:00
-- **Last Updated**: 2026-12-11T18:32:00+07:00
+- **Last Updated**: 2026-12-11T21:50:30+07:00
 
 ---
 
@@ -24,7 +24,7 @@ Chỉ chứa module chức năng độc lập dùng chung cho nhiều bài tập
 | [`white_noise.py`](white_noise.py) | Sinh white noise, Ljung-Box, đối chiếu ACF | `generate_white_noise`, `compute_series_acf`, `summarize_white_noise_check`, `build_acf_comparison` |
 | [`decomposition.py`](decomposition.py) | STL/Classical, sức mạnh thành phần, chẩn đoán phần dư | `decompose_stl`, `decompose_classical`, `compute_component_strengths`, `evaluate_residual_white_noise`, `build_components_dataframe`, `summarize_decomposition` |
 | [`data_quality.py`](data_quality.py) | Mô phỏng khuyết, imputation, rolling statistics, phát hiện dị biệt, treatment | `simulate_missing_values`, `summarize_missing_values`, `impute_forward_fill`, `impute_interpolation`, `evaluate_imputation`, `compute_rolling_statistics`, `detect_rolling_outliers`, `detect_zscore_outliers`, `detect_iqr_outliers`, `simulate_outliers`, `compare_outlier_detections`, `treat_outliers` |
-| [`visualization.py`](visualization.py) | 9 hàm vẽ chuẩn hóa | `plot_timeseries`, `plot_acf_pacf_panel`, `plot_white_noise_series`, `plot_acf_with_bound`, `plot_acf_comparison`, `plot_decomposition_components`, `plot_residual_diagnostics` |
+| [`visualization.py`](visualization.py) | 13 hàm vẽ chuẩn hóa (bao gồm 4 hàm Bài 5) | `plot_timeseries`, `plot_acf_pacf_panel`, `plot_white_noise_series`, `plot_acf_with_bound`, `plot_acf_comparison`, `plot_decomposition_components`, `plot_residual_diagnostics`, `plot_original_and_missing`, `plot_imputation_comparison`, `plot_imputation_errors`, `plot_rolling_statistics`, `plot_outlier_detection`, `plot_before_after_treatment`, `plot_full_timeseries_line`, `plot_rolling_mean_std`, `plot_seasonal_by_month`, `plot_seasonality_heatmap` |
 | [`artifact_io.py`](artifact_io.py) | Xuất artifact đồng nhất | `ensure_exercise_output_dir`, `save_figure`, `save_dataframe_csv`, `save_summary_json` |
 
 ## 3. QUY ƯỚC THIẾT KẾ
