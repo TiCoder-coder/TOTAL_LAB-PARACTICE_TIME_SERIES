@@ -26,6 +26,7 @@ white_noise:
   random_seed: 42
   mean: 0.0
   std: 1.0
+  ljung_box_lags: [10, 20, 40]
 
 decomposition:
   seasonal_period: 12
