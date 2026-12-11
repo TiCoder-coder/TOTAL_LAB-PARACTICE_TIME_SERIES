@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Định nghĩa bài toán; §2 Dataset sử dụng (`AirPassengers`); §3 Tổng quan cấu trúc thư mục & kiến trúc Lab 1; §4 Kết luận dự kiến: Dataset có dự báo được không & Chiến lược dự báo; §5 Trạng thái các bài tập & Hướng dẫn chạy lại.
 - **References**: [`../../../docs/plan/plan_overview/LAB1-PLAN.MD`](../../../docs/plan/plan_overview/LAB1-PLAN.MD), [`docs/DATA_DESCRIPTION.md`](docs/DATA_DESCRIPTION.md), [`docs/ENV_SETUP_GUIDE.md`](docs/ENV_SETUP_GUIDE.md), [`docs/AUDIT_REPORT.md`](docs/AUDIT_REPORT.md).
 - **Created**: 2026-12-10T21:50:00+07:00
-- **Last Updated**: 2026-12-11T01:52:19+07:00
+- **Last Updated**: 2026-12-11T18:15:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -67,16 +67,24 @@ src/lab/lab_1/
 │   ├── config_loader.py                       # Nạp config.yaml, .env & giải quyết đường dẫn
 │   ├── data_loader.py                         # Cache-first Kaggle loader & làm sạch chuỗi AirPassengers
 │   ├── autocorrelation.py                     # Tính ACF/PACF, ngưỡng 95% CI & kiểm chứng đỉnh mùa vụ
+│   ├── white_noise.py                         # Sinh white noise, kiểm định 95% CI & Ljung-Box
+│   ├── decomposition.py                       # Phân rã STL / Classical & chẩn đoán residual
 │   ├── visualization.py                       # Các hàm vẽ biểu đồ chuẩn hóa dùng chung
 │   ├── artifact_io.py                         # Xuất PNG, CSV, summary.json đồng nhất
 │   └── __tests__/                             # Unit test cho từng module trong src/
-├── notebook/                                  # Lớp trình bày bài tập (Bài 1 đã hoàn thành; Bài 2–5 sẽ mở rộng)
+├── notebook/                                  # Lớp trình bày bài tập (Bài 1–3 đã hoàn thành; Bài 4–5 sẽ mở rộng)
 │   ├── 01_acf_pacf.ipynb                      # Bài tập 1: Xem trước dữ liệu (head/info/describe/plot) & ACF/PACF 40 lags
-│   └── __tests__/test_notebooks_smoke.py      # Kiểm thử trạng thái thực thi & hình ảnh inline của notebook
+│   ├── 02_white_noise.ipynb                   # Bài tập 2: Kiểm tra White Noise & đối chiếu AirPassengers
+│   ├── 03_decomposition.ipynb                 # Bài tập 3: Phân rã STL & Classical Decomposition
+│   └── __tests__/                             # Smoke tests thực thi notebook & hình ảnh inline
 ├── results/                                   # Kho lưu trữ kết quả chuẩn hóa của từng bài tập
-│   └── exercise_1_acf_pacf/                   # PNG, acf_pacf_40lags.csv, summary.json & REPORT.md
+│   ├── exercise_1_acf_pacf/                   # PNG, acf_pacf_40lags.csv, summary.json & REPORT.md
+│   ├── exercise_2_white_noise/                # PNG, white_noise_acf.csv, summary.json & REPORT.md
+│   └── exercise_3_decomposition/              # PNG, decomposition_components.csv, summary.json & REPORT.md
 └── __tests__/
-    └── test_lab1_deliverables.py              # Kiểm thử tính đầy đủ và khớp số liệu của artifact bàn giao
+    ├── test_lab1_deliverables.py              # Kiểm thử artifact Bài 1
+    ├── test_exercise_2_deliverables.py        # Kiểm thử artifact Bài 2
+    └── test_exercise_3_deliverables.py        # Kiểm thử artifact Bài 3
 ```
 
 ---
@@ -93,7 +101,11 @@ src/lab/lab_1/
   - Notebook trình bày (đã thực thi): [`notebook/01_acf_pacf.ipynb`](notebook/01_acf_pacf.ipynb)
   - Báo cáo kết luận & số liệu: [`results/exercise_1_acf_pacf/REPORT.md`](results/exercise_1_acf_pacf/REPORT.md), [`results/exercise_1_acf_pacf/summary.json`](results/exercise_1_acf_pacf/summary.json), [`results/exercise_1_acf_pacf/acf_pacf_40lags.csv`](results/exercise_1_acf_pacf/acf_pacf_40lags.csv)
   - Biểu đồ: [`results/exercise_1_acf_pacf/01_airpassengers_timeseries.png`](results/exercise_1_acf_pacf/01_airpassengers_timeseries.png), [`results/exercise_1_acf_pacf/02_acf_pacf_40lags.png`](results/exercise_1_acf_pacf/02_acf_pacf_40lags.png)
-- **Bài tập 2–6**: Chưa triển khai trong nhánh hiện tại; sẽ tái sử dụng trực tiếp [`config/config.yaml`](config/config.yaml) và các module hạ tầng trong [`src/`](src/README.md) theo lộ trình tại [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/LAB1-PLAN.MD).
+- **Bài tập 3 — Phân rã chuỗi thời gian (Decomposition) (Hưng)**: **Đã hoàn thành**
+  - Notebook trình bày (đã thực thi): [`notebook/03_decomposition.ipynb`](notebook/03_decomposition.ipynb)
+  - Báo cáo kết luận & số liệu: [`results/exercise_3_decomposition/REPORT.md`](results/exercise_3_decomposition/REPORT.md), [`results/exercise_3_decomposition/summary.json`](results/exercise_3_decomposition/summary.json), [`results/exercise_3_decomposition/decomposition_components.csv`](results/exercise_3_decomposition/decomposition_components.csv)
+  - Biểu đồ: [`results/exercise_3_decomposition/01_stl_decomposition.png`](results/exercise_3_decomposition/01_stl_decomposition.png), [`results/exercise_3_decomposition/02_classical_decomposition.png`](results/exercise_3_decomposition/02_classical_decomposition.png), [`results/exercise_3_decomposition/03_residual_diagnostics.png`](results/exercise_3_decomposition/03_residual_diagnostics.png)
+- **Các bài tập khác (Bài 2, 4–6)**: Xem trạng thái thực tế trong nhánh và lộ trình tại [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/LAB1-PLAN.MD).
 
 ### 5.2 Lệnh cài đặt & kiểm chứng (từ thư mục gốc repository)
 

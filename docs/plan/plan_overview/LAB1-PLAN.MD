@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 At a Glance & Tiến độ; §2 Tổng quan & Nguyên tắc chung; §3 Phân công chi tiết (Bài 1–6); §4 Phụ thuộc & Luồng thực hiện; §5 Cấu trúc thư mục kỳ vọng & Kiến trúc triển khai; §6 Đầu ra cuối cùng của Lab 1.
 - **References**: [`.agents/rules/MD_CONVENTION.md`](../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/templates/PROJECT_ROADMAP_TEMPLATE.md`](../../../.agents/templates/PROJECT_ROADMAP_TEMPLATE.md), [`.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`](../../../.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [`src/lab/lab_1/README.md`](../../../src/lab/lab_1/README.md).
 - **Created**: 2026-12-11T00:15:20+07:00
-- **Last Updated**: 2026-12-11T01:52:19+07:00
+- **Last Updated**: 2026-12-11T18:15:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -22,7 +22,7 @@
 
 1. **Bài tập 1 — Tính và phân tích ACF/PACF** (`Tuấn`) — `[X]` Đã hoàn thành & refactor ([`01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb))
 2. **Bài tập 2 — Kiểm tra White Noise** (`Huy`) — `[ ]` Chưa triển khai
-3. **Bài tập 3 — Phân rã chuỗi thời gian (Decomposition)** (`Hưng`) — `[ ]` Chưa triển khai
+3. **Bài tập 3 — Phân rã chuỗi thời gian (Decomposition)** (`Hưng`) — `[X]` Đã hoàn thành ([`03_decomposition.ipynb`](../../../src/lab/lab_1/notebook/03_decomposition.ipynb), [`decomposition.py`](../../../src/lab/lab_1/src/decomposition.py), [`REPORT.md`](../../../src/lab/lab_1/results/exercise_3_decomposition/REPORT.md))
 4. **Bài tập 4 — Kiểm tra và xử lý chất lượng dữ liệu** (`Nhật`) — `[ ]` Chưa triển khai
 5. **Bài tập 5 — Trực quan hóa dữ liệu chuỗi thời gian** (`Tú`) — `[ ]` Chưa triển khai
 6. **Bài tập 6 — Viết báo cáo tổng hợp** (`Khôi`) — `[ ]` Chưa triển khai (phụ thuộc Bài 1–5)
@@ -51,7 +51,7 @@
 |---:|---|---|---|---|---|
 | `LAB1-EX1` | **Tuấn** | **Bài tập 1: Tính và phân tích ACF/PACF** | 1. Tải và xem trước dữ liệu (`head`, `info`, `describe`, `plot`). Viết module tải dữ liệu dùng Kaggle API (cache-first), kèm hướng dẫn cung cấp `.env`.<br/>2. Tính ACF, PACF đến **40 lags**.<br/>3. Kết luận:<br/>• Chuỗi có tự tương quan mạnh không?<br/>• Có xu hướng/mùa vụ thể hiện qua ACF/PACF không?<br/>• Lag nào quan trọng nhất? | `[X]` Đã hoàn thành refactor ([notebook](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb), [src](../../../src/lab/lab_1/src/README.md), [tests](../../../src/lab/lab_1/__tests__/test_lab1_deliverables.py), [report](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md)) | `21h - 11/12/2026` |
 | `LAB1-EX2` | **Huy** | **Bài tập 2: Kiểm tra White Noise** | 1. Sinh dữ liệu white noise bằng NumPy (**1000 điểm**).<br/>2. Vẽ ACF → kiểm tra xem các lag có nằm trong ngưỡng tin cậy **95%** không.<br/>3. So sánh ACF của white noise với ACF của chuỗi `AirPassengers`.<br/>4. Viết **5 dòng** mô tả sự khác nhau. | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
-| `LAB1-EX3` | **Hưng** | **Bài tập 3: Phân rã chuỗi thời gian (Decomposition)** | 1. Sử dụng chuỗi dữ liệu theo tháng **`AirPassengers`**.<br/>2. Áp dụng **cả hai** phương pháp: **STL** và **Classical Decomposition** để đối chiếu.<br/>3. Vẽ 4 thành phần: `Observed`, `Trend`, `Seasonal`, `Residual`.<br/>4. Mô tả:<br/>• Xu hướng tăng/giảm?<br/>• Mùa vụ mạnh hay yếu?<br/>• Residual có giống white noise không? | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
+| `LAB1-EX3` | **Hưng** | **Bài tập 3: Phân rã chuỗi thời gian (Decomposition)** | 1. Sử dụng chuỗi dữ liệu theo tháng **`AirPassengers`**.<br/>2. Áp dụng **cả hai** phương pháp: **STL** và **Classical Decomposition** để đối chiếu.<br/>3. Vẽ 4 thành phần: `Observed`, `Trend`, `Seasonal`, `Residual`.<br/>4. Mô tả:<br/>• Xu hướng tăng/giảm?<br/>• Mùa vụ mạnh hay yếu?<br/>• Residual có giống white noise không? | `[X]` Đã hoàn thành ([notebook](../../../src/lab/lab_1/notebook/03_decomposition.ipynb), [src](../../../src/lab/lab_1/src/decomposition.py), [tests](../../../src/lab/lab_1/__tests__/test_exercise_3_deliverables.py), [report](../../../src/lab/lab_1/results/exercise_3_decomposition/REPORT.md)) | `21h - 11/12/2026` |
 | `LAB1-EX4` | **Nhật** | **Bài tập 4: Kiểm tra và xử lý chất lượng dữ liệu** | 1. Tạo dữ liệu thiếu (`NaN`) **giả lập** trên chuỗi `AirPassengers`.<br/>2. Kiểm tra missing: `isna().sum()`.<br/>3. Xử lý missing bằng **2 cách**: `Forward-fill` và `Interpolation`.<br/>4. Phát hiện outliers bằng: **Rolling mean/variance** và **Z-score**.<br/>5. Vẽ biểu đồ trước và sau khi xử lý. | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
 | `LAB1-EX5` | **Tú** | **Bài tập 5: Trực quan hóa dữ liệu chuỗi thời gian** | 1. Vẽ line chart toàn bộ chuỗi `AirPassengers`.<br/>2. Vẽ rolling mean (`window=12`) và rolling std.<br/>3. Vẽ seasonal plot theo tháng.<br/>4. Vẽ heatmap seasonality (`month × year`).<br/>5. Kết luận: Xu hướng chung, các mùa vụ nổi bật, bất thường (nếu có). | `[ ]` Chưa triển khai | `21h - 11/12/2026` |
 | `LAB1-EX6` | **Khôi** | **Bài tập 6: Viết báo cáo tổng hợp** | Tổng hợp kết quả từ Bài 1–5 thành báo cáo hoàn chỉnh gồm:<br/>1. Mô tả dataset<br/>2. Kiểm tra ACF/PACF<br/>3. Kiểm tra white noise<br/>4. Phân rã chuỗi<br/>5. Vấn đề chất lượng dữ liệu<br/>6. Ý nghĩa trực quan hóa<br/>7. Kết luận: dữ liệu có phù hợp để dự báo không? | `[ ]` Chưa triển khai | `21h - 12/12/2026` |

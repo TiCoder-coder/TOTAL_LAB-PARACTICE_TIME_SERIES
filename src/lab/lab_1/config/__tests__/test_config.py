@@ -35,3 +35,14 @@ def test_config_acf_pacf_and_dataset_defaults() -> None:
     assert cfg["acf_pacf"]["seasonal_period"] == 12
     assert cfg["white_noise"]["n_samples"] == 1000
     assert cfg["visualization"]["rolling_window"] == 12
+
+
+def test_config_decomposition_defaults() -> None:
+    cfg = load_config(LAB_DIR / "config" / "config.yaml")
+    decomp = cfg["decomposition"]
+    assert decomp["seasonal_period"] == 12
+    assert isinstance(decomp["stl_robust"], bool)
+    assert isinstance(decomp["stl_include_log"], bool)
+    assert decomp["classical_model"] in {"additive", "multiplicative"}
+    assert len(cfg["visualization"]["figsize_decomposition"]) == 2
+    assert len(cfg["visualization"]["figsize_residual_diagnostics"]) == 2

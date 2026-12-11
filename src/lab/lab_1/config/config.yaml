@@ -31,6 +31,7 @@ white_noise:
 decomposition:
   seasonal_period: 12
   stl_robust: true
+  stl_include_log: true
   classical_model: "multiplicative"
 
 data_quality:
@@ -44,3 +45,5 @@ visualization:
   rolling_window: 12
   figsize_timeseries: [10.0, 4.0]
   figsize_acf_pacf: [10.0, 7.0]
+  figsize_decomposition: [10.0, 8.5]
+  figsize_residual_diagnostics: [12.0, 7.5]

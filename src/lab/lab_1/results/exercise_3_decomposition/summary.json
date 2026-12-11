@@ -1,0 +1,301 @@
+{
+  "exercise": "LAB1-EX3",
+  "dataset": "chirag19/air-passengers",
+  "n_observations": 144,
+  "period": "1949-01 -> 1960-12",
+  "config": {
+    "seasonal_period": 12,
+    "stl_robust": true,
+    "stl_include_log": true,
+    "classical_model": "multiplicative",
+    "max_lags": 40,
+    "alpha": 0.05,
+    "ljung_box_lags": [
+      10,
+      20,
+      40
+    ]
+  },
+  "observed_yearly_growth": {
+    "first_year": 1949,
+    "last_year": 1960,
+    "first_year_mean": 126.67,
+    "last_year_mean": 476.17,
+    "mean_growth_ratio": 3.76,
+    "first_year_amplitude": 44.0,
+    "last_year_amplitude": 232.0,
+    "amplitude_growth_ratio": 5.27
+  },
+  "methods": {
+    "stl_raw": {
+      "model_type": "additive",
+      "strengths": {
+        "n_valid": 144,
+        "trend_strength": 0.996177,
+        "seasonal_strength": 0.975291
+      },
+      "trend_dynamics": {
+        "start_date": "1949-01",
+        "end_date": "1960-12",
+        "start_value": 122.5517,
+        "end_value": 500.7108,
+        "net_change": 378.1591,
+        "ratio": 4.0857,
+        "increasing_steps": 143,
+        "total_steps": 143,
+        "increasing_share": 1.0
+      },
+      "seasonal_profile": {
+        "peak_month": 7,
+        "peak_mean": 71.1367,
+        "trough_month": 11,
+        "trough_mean": -59.7036,
+        "monthly_means": {
+          "1": -23.4772,
+          "2": -31.4567,
+          "3": -6.431,
+          "4": -5.6432,
+          "5": -5.0132,
+          "6": 32.6845,
+          "7": 71.1367,
+          "8": 70.5328,
+          "9": 15.0979,
+          "10": -22.3393,
+          "11": -59.7036,
+          "12": -33.8657
+        },
+        "peak_to_trough_spread": 130.8403,
+        "first_year": 1949,
+        "last_year": 1960,
+        "first_year_amplitude": 48.5348,
+        "last_year_amplitude": 250.8576,
+        "amplitude_growth_ratio": 5.1686
+      },
+      "residual_diagnostics": {
+        "n_observations": 144,
+        "mean": 0.27414228540366903,
+        "std": 6.9164016563446244,
+        "confidence_bound_95pct": 0.16333333333333333,
+        "n_lags_tested": 40,
+        "n_lags_outside": 4,
+        "lags_outside": [
+          1,
+          2,
+          10,
+          11
+        ],
+        "expected_lags_outside_by_chance": 2.0,
+        "max_abs_acf": 0.2483,
+        "ljung_box_p_values": {
+          "10": 0.0029821662154025192,
+          "20": 0.0015496666778072484,
+          "40": 0.033897462889981175
+        },
+        "n_dropped_nan": 0,
+        "acf_at_lags": {
+          "1": 0.2483,
+          "12": -0.0592,
+          "24": 0.0812,
+          "36": -0.0479,
+          "40": -0.1012
+        }
+      }
+    },
+    "stl_log": {
+      "model_type": "additive",
+      "strengths": {
+        "n_valid": 144,
+        "trend_strength": 0.996069,
+        "seasonal_strength": 0.959339
+      },
+      "trend_dynamics": {
+        "start_date": "1949-01",
+        "end_date": "1960-12",
+        "start_value": 4.7985,
+        "end_value": 6.1925,
+        "net_change": 1.394,
+        "ratio": 1.2905,
+        "increasing_steps": 143,
+        "total_steps": 143,
+        "increasing_share": 1.0
+      },
+      "seasonal_profile": {
+        "peak_month": 7,
+        "peak_mean": 0.2172,
+        "trough_month": 11,
+        "trough_mean": -0.2131,
+        "monthly_means": {
+          "1": -0.0775,
+          "2": -0.099,
+          "3": 0.0035,
+          "4": -0.0102,
+          "5": -0.0166,
+          "6": 0.1116,
+          "7": 0.2172,
+          "8": 0.2072,
+          "9": 0.063,
+          "10": -0.0739,
+          "11": -0.2131,
+          "12": -0.1013
+        },
+        "peak_to_trough_spread": 0.4303,
+        "first_year": 1949,
+        "last_year": 1960,
+        "first_year_amplitude": 0.3788,
+        "last_year_amplitude": 0.4856,
+        "amplitude_growth_ratio": 1.2822
+      },
+      "residual_diagnostics": {
+        "n_observations": 144,
+        "mean": 0.00029039494545268156,
+        "std": 0.02652660295381055,
+        "confidence_bound_95pct": 0.16333333333333333,
+        "n_lags_tested": 40,
+        "n_lags_outside": 4,
+        "lags_outside": [
+          1,
+          2,
+          11,
+          35
+        ],
+        "expected_lags_outside_by_chance": 2.0,
+        "max_abs_acf": 0.3747,
+        "ljung_box_p_values": {
+          "10": 0.0002590309831288816,
+          "20": 0.000549333522627564,
+          "40": 0.0016868220387273182
+        },
+        "n_dropped_nan": 0,
+        "acf_at_lags": {
+          "1": 0.3747,
+          "12": -0.1336,
+          "24": 0.0635,
+          "36": -0.1016,
+          "40": -0.1071
+        }
+      }
+    },
+    "classical_multiplicative": {
+      "model_type": "multiplicative",
+      "strengths": {
+        "n_valid": 132,
+        "trend_strength": 0.992729,
+        "seasonal_strength": 0.933661
+      },
+      "trend_dynamics": {
+        "start_date": "1949-07",
+        "end_date": "1960-06",
+        "start_value": 126.7917,
+        "end_value": 475.0417,
+        "net_change": 348.25,
+        "ratio": 3.7466,
+        "increasing_steps": 127,
+        "total_steps": 131,
+        "increasing_share": 0.9695
+      },
+      "seasonal_profile": {
+        "peak_month": 7,
+        "peak_mean": 1.2266,
+        "trough_month": 11,
+        "trough_mean": 0.8012,
+        "monthly_means": {
+          "1": 0.9102,
+          "2": 0.8836,
+          "3": 1.0074,
+          "4": 0.9759,
+          "5": 0.9814,
+          "6": 1.1128,
+          "7": 1.2266,
+          "8": 1.2199,
+          "9": 1.0605,
+          "10": 0.9218,
+          "11": 0.8012,
+          "12": 0.8988
+        },
+        "peak_pct_above_baseline": 22.66,
+        "trough_pct_below_baseline": 19.88,
+        "peak_to_trough_ratio": 1.5309
+      },
+      "residual_diagnostics": {
+        "n_observations": 132,
+        "mean": 0.9982356582764101,
+        "std": 0.033388395802509976,
+        "confidence_bound_95pct": 0.17059610283658388,
+        "n_lags_tested": 40,
+        "n_lags_outside": 15,
+        "lags_outside": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          18,
+          19,
+          23,
+          24,
+          25
+        ],
+        "expected_lags_outside_by_chance": 2.0,
+        "max_abs_acf": 0.4034,
+        "ljung_box_p_values": {
+          "10": 8.634426328520798e-12,
+          "20": 2.0091915572924295e-18,
+          "40": 3.6704029904058886e-19
+        },
+        "n_dropped_nan": 12,
+        "acf_at_lags": {
+          "1": 0.4034,
+          "12": 0.2939,
+          "24": 0.2201,
+          "36": 0.0243,
+          "40": -0.0026
+        }
+      },
+      "residual_log_diagnostics": {
+        "n_observations": 132,
+        "mean": -0.00232068581776553,
+        "std": 0.03343956020257214,
+        "confidence_bound_95pct": 0.17059610283658388,
+        "n_lags_tested": 40,
+        "n_lags_outside": 15,
+        "lags_outside": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          18,
+          19,
+          23,
+          24,
+          25
+        ],
+        "expected_lags_outside_by_chance": 2.0,
+        "max_abs_acf": 0.3995,
+        "ljung_box_p_values": {
+          "10": 1.5299989649514222e-11,
+          "20": 6.892397469621323e-18,
+          "40": 1.3606239670872664e-18
+        },
+        "n_dropped_nan": 12,
+        "acf_at_lags": {
+          "1": 0.3995,
+          "12": 0.2872,
+          "24": 0.2186,
+          "36": 0.0246,
+          "40": -0.003
+        }
+      }
+    }
+  }
+}
