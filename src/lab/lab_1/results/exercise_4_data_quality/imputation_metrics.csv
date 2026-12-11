@@ -1,0 +1,3 @@
+,n_masked,n_recovered,n_remaining_missing,recovery_coverage,n_evaluated,mae,rmse
+Forward-fill,12.0,12.0,0.0,1.0,12.0,19.5,27.31605144721079
+Interpolation,12.0,12.0,0.0,1.0,12.0,16.557434935630273,21.090173757164262

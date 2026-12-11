@@ -65,4 +65,4 @@ python -m pytest src/lab/lab_1 -q
 python -m nbconvert --to notebook --execute --inplace src/lab/lab_1/notebook/02_white_noise.ipynb
 ```
 
-AirPassengers được đọc qua [data_loader.py](../../src/data_loader.py): dùng file `data/raw/AirPassengers.csv` nếu đã có, nếu chưa thì tải từ Kaggle. Máy chưa có file này cần cấu hình token theo [ENV_SETUP_GUIDE.md](../../docs/ENV_SETUP_GUIDE.md).
+AirPassengers được đọc qua [data_loader.py](../../src/data_loader.py): dùng file `data/raw/AirPassengers.csv` nếu đã có, nếu chưa thì tải từ Kaggle. Máy chưa có file này cần cấu hình token theo [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).

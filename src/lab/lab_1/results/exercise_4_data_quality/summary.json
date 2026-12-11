@@ -1,0 +1,111 @@
+{
+  "dataset": {
+    "name": "AirPassengers",
+    "kaggle_slug": "chirag19/air-passengers",
+    "raw_filename": "AirPassengers.csv",
+    "raw_relative_path": "data/raw/AirPassengers.csv",
+    "n_observations": 144,
+    "time_range": [
+      "1949-01-01",
+      "1960-12-01"
+    ],
+    "frequency": "MS",
+    "baseline_missing": 0
+  },
+  "configuration": {
+    "random_seed": 42,
+    "missing_ratio": 0.08,
+    "preserve_boundaries": true,
+    "interpolation_method": "time",
+    "interpolation_limit_area": "inside",
+    "rolling_window": 12,
+    "rolling_min_periods": 12,
+    "rolling_ddof": 1,
+    "zscore_threshold": 2.5,
+    "iqr_multiplier": 1.5,
+    "inject_outliers": true,
+    "outlier_count": 3,
+    "outlier_magnitude_std": 5.0
+  },
+  "missing_simulation": {
+    "missing_ratio": 0.08333333333333333,
+    "n_observations": 144,
+    "n_missing": 12,
+    "missing_percentage": 8.333333333333332,
+    "n_injected": 12
+  },
+  "imputation": {
+    "Forward-fill": {
+      "n_masked": 12.0,
+      "n_recovered": 12.0,
+      "n_remaining_missing": 0.0,
+      "recovery_coverage": 1.0,
+      "n_evaluated": 12.0,
+      "mae": 19.5,
+      "rmse": 27.31605144721079
+    },
+    "Interpolation": {
+      "n_masked": 12.0,
+      "n_recovered": 12.0,
+      "n_remaining_missing": 0.0,
+      "recovery_coverage": 1.0,
+      "n_evaluated": 12.0,
+      "mae": 16.557434935630273,
+      "rmse": 21.090173757164262
+    }
+  },
+  "rolling_statistics": {
+    "window": 12,
+    "ddof": 1,
+    "rolling_variance_first_valid": 188.2424242424243,
+    "rolling_variance_last_valid": 6043.060606060754
+  },
+  "outlier_detection": {
+    "zscore_threshold": 2.5,
+    "iqr_multiplier": 1.5,
+    "rolling_candidates": 6,
+    "zscore_candidates": 2,
+    "iqr_candidates": 0,
+    "rolling_evaluable": 132
+  },
+  "synthetic_anomaly_experiment": {
+    "n_injected": 3,
+    "injected_timestamps": [
+      "1953-10-01 00:00:00",
+      "1954-12-01 00:00:00",
+      "1956-09-01 00:00:00"
+    ],
+    "magnitude_in_std": 5.0,
+    "detected_by": {
+      "rolling": 3,
+      "zscore": 3,
+      "iqr": 3
+    }
+  },
+  "treatment": {
+    "mae_before_treatment": 12.49649134822325,
+    "mae_after_treatment": 0.8194444444444444,
+    "n_changed": 8
+  },
+  "artifacts": [
+    "00_baseline_timeseries.png",
+    "01_original_and_missing_series.png",
+    "02_imputation_comparison.png",
+    "03_imputation_error_comparison.png",
+    "04_rolling_statistics.png",
+    "05_outlier_detection.png",
+    "06_before_after_treatment.png",
+    "REPORT.md",
+    "imputation_metrics.csv",
+    "missing_value_comparison.csv",
+    "outlier_diagnostics.csv",
+    "rolling_statistics.csv",
+    "treatment_comparison.csv"
+  ],
+  "limitations": [
+    "Single univariate monthly series (AirPassengers)",
+    "No verified natural anomaly labels",
+    "Interpolation may leak future information in real-time forecasting",
+    "No forecasting model or out-of-sample evaluation performed"
+  ]
+}

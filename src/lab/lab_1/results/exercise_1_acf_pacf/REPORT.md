@@ -16,7 +16,7 @@
 
 ```powershell
 pip install -r src/lab/lab_1/requirements.txt
-# Tạo .env theo hướng dẫn trong src/lab/lab_1/docs/huong_dan_cap_env.md (KAGGLE_API_TOKEN)
+# Tạo .env theo hướng dẫn trong docs/description&report/lab1/ENV_SETUP_GUIDE.md (KAGGLE_API_TOKEN)
 # rồi đặt tại src/lab/lab_1/.env (dùng riêng cho Lab 1)
 python src/lab/lab_1/src/exercise_1_acf_pacf.py
 ```

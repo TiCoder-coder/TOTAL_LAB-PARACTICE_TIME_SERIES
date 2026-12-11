@@ -1,10 +1,10 @@
 # ENV_SETUP_GUIDE — HƯỚNG DẪN CẤU HÌNH KAGGLE API VÀ `.env` (LAB 1)
 
-- **Motivation/Background**: Khi chạy Lab 1 trên máy mới chưa có sẵn `data/raw/AirPassengers.csv`, tầng hạ tầng [`../src/data_loader.py`](../src/data_loader.py) cần thông tin xác thực Kaggle API để tự động tải dữ liệu gốc về máy.
+- **Motivation/Background**: Khi chạy Lab 1 trên máy mới chưa có sẵn `data/raw/AirPassengers.csv`, tầng hạ tầng [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py) cần thông tin xác thực Kaggle API để tự động tải dữ liệu gốc về máy.
 - **Purpose**: Hướng dẫn cấu hình file `.env` cục bộ tại `src/lab/lab_1/.env` an toàn, không lộ thông tin xác thực lên Git.
-- **Overview Pipeline**: Khởi tạo API Token trên Kaggle → sao chép [`.env.example`](../.env.example) thành `.env` tại `src/lab/lab_1/.env` → [`../src/config_loader.py`](../src/config_loader.py) nạp biến môi trường tự động khi cần tải dữ liệu.
+- **Overview Pipeline**: Khởi tạo API Token trên Kaggle → sao chép [`.env.example`](../../../src/lab/lab_1/.env.example) thành `.env` tại `src/lab/lab_1/.env` → [`../../../src/lab/lab_1/src/config_loader.py`](../../../src/lab/lab_1/src/config_loader.py) nạp biến môi trường tự động khi cần tải dữ liệu.
 - **Detailed Plan**: §1 Lấy API Token trên Kaggle; §2 Tạo file `.env` cục bộ; §3 Cơ chế Cache-First & Kiểm tra; §4 Xử lý sự cố thường gặp.
-- **References**: [Kaggle Account Settings](https://www.kaggle.com/settings), [`../.env.example`](../.env.example), [`../src/config_loader.py`](../src/config_loader.py), [`../src/data_loader.py`](../src/data_loader.py).
+- **References**: [Kaggle Account Settings](https://www.kaggle.com/settings), [`../../../src/lab/lab_1/.env.example`](../../../src/lab/lab_1/.env.example), [`../../../src/lab/lab_1/src/config_loader.py`](../../../src/lab/lab_1/src/config_loader.py), [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py).
 - **Created**: 2026-12-10T22:08:00+07:00
 - **Last Updated**: 2026-12-11T01:35:24+07:00
 
@@ -20,7 +20,7 @@
 
 ## 2. TẠO FILE `.env` CỤC BỘ CHO LAB 1
 
-Sao chép file mẫu [`../.env.example`](../.env.example) thành `src/lab/lab_1/.env`:
+Sao chép file mẫu [`../../../src/lab/lab_1/.env.example`](../../../src/lab/lab_1/.env.example) thành `src/lab/lab_1/.env`:
 
 ```bash
 cp src/lab/lab_1/.env.example src/lab/lab_1/.env
@@ -43,7 +43,7 @@ KAGGLE_KEY="<khoa_api_kaggle>"
 
 ## 3. CƠ CHẾ CACHE-FIRST & CÁCH KIỂM TRA
 
-Module [`../src/data_loader.py`](../src/data_loader.py) hoạt động theo cơ chế **cache-first**:
+Module [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py) hoạt động theo cơ chế **cache-first**:
 - Nếu `src/lab/lab_1/data/raw/AirPassengers.csv` đã tồn tại và khác rỗng, hệ thống đọc trực tiếp từ đĩa cứng mà không cần gọi mạng hay Kaggle API.
 - Nếu file chưa tồn tại (hoặc truyền `force_download=True`), hệ thống tự nạp `src/lab/lab_1/.env` và tải dataset `chirag19/air-passengers` về `data/raw/AirPassengers.csv`.
 

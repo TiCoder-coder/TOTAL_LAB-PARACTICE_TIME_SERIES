@@ -27,7 +27,7 @@ def _download_from_kaggle(kaggle_slug: str, raw_filename: str, lab_dir: Path) ->
             "Tải dữ liệu từ Kaggle API thất bại.\n"
             f"  Chi tiết lỗi: {exc}\n"
             "  -> Kiểm tra file `src/lab/lab_1/.env` (KAGGLE_API_TOKEN hoặc KAGGLE_USERNAME/KAGGLE_KEY)\n"
-            "  -> Xem hướng dẫn tại `src/lab/lab_1/docs/ENV_SETUP_GUIDE.md`."
+            "  -> Xem hướng dẫn tại `docs/description&report/lab1/ENV_SETUP_GUIDE.md`."
         ) from exc
 
     csv_files = list(downloaded_dir.glob("*.csv"))

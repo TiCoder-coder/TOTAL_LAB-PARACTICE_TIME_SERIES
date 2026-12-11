@@ -73,4 +73,4 @@ Chạy từ thư mục gốc repository (sử dụng `.venv` cục bộ):
 .venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace src/lab/lab_1/notebook/03_decomposition.ipynb
 ```
 
-Dữ liệu được nạp cache-first qua [data_loader.py](../../src/data_loader.py); trên máy chưa có `data/raw/AirPassengers.csv`, xem hướng dẫn tạo `.env` tại [ENV_SETUP_GUIDE.md](../../docs/ENV_SETUP_GUIDE.md).
+Dữ liệu được nạp cache-first qua [data_loader.py](../../src/data_loader.py); trên máy chưa có `data/raw/AirPassengers.csv`, xem hướng dẫn tạo `.env` tại [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).

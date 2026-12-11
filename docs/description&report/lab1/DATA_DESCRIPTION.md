@@ -2,11 +2,11 @@
 
 - **Motivation/Background**: Toàn bộ 6 bài tập của Lab 1 sử dụng chung một chuỗi thời gian theo tháng có cả xu hướng (trend) và mùa vụ (seasonality) để đảm bảo tính thống nhất khi phân tích và tổng hợp báo cáo.
 - **Purpose**: Ghi nhận nguồn gốc, schema dữ liệu gốc, quy trình làm sạch chuẩn hóa và thống kê mô tả cơ bản (`describe()`) của tập dữ liệu `AirPassengers`.
-- **Overview Pipeline**: Module [`../src/data_loader.py`](../src/data_loader.py) kiểm tra cache cục bộ tại `data/raw/AirPassengers.csv` trước khi gọi Kaggle API (`kagglehub`) → chuẩn hóa `DatetimeIndex` đầu tháng (`MS`) → xuất chuỗi sạch dùng chung tại `data/processed/AirPassengers_clean.csv`.
+- **Overview Pipeline**: Module [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py) kiểm tra cache cục bộ tại `data/raw/AirPassengers.csv` trước khi gọi Kaggle API (`kagglehub`) → chuẩn hóa `DatetimeIndex` đầu tháng (`MS`) → xuất chuỗi sạch dùng chung tại `data/processed/AirPassengers_clean.csv`.
 - **Detailed Plan**: §1 Nguồn dữ liệu; §2 Cấu trúc gốc; §3 Quy trình làm sạch & chuẩn hóa; §4 Thống kê mô tả (`describe()`); §5 Vị trí lưu trữ artifact dữ liệu.
-- **References**: [Kaggle — Air Passengers (`chirag19/air-passengers`)](https://www.kaggle.com/datasets/chirag19/air-passengers), [`../config/config.yaml`](../config/config.yaml), [`../src/data_loader.py`](../src/data_loader.py), [`ENV_SETUP_GUIDE.md`](ENV_SETUP_GUIDE.md).
+- **References**: [Kaggle — Air Passengers (`chirag19/air-passengers`)](https://www.kaggle.com/datasets/chirag19/air-passengers), [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml), [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py), [`ENV_SETUP_GUIDE.md`](ENV_SETUP_GUIDE.md).
 - **Created**: 2026-12-10T22:08:00+07:00
-- **Last Updated**: 2026-12-11T01:52:19+07:00
+- **Last Updated**: 2026-12-11T20:00:00+07:00
 
 `[STATUS: ACTIVE]`
 
@@ -43,7 +43,7 @@ File `AirPassengers.csv` gồm 2 cột:
 
 ## 3. QUY TRÌNH LÀM SẠCH & CHUẨN HÓA (`clean_air_passengers`)
 
-Trong [`../src/data_loader.py`](../src/data_loader.py), dữ liệu gốc được chuẩn hóa dựa trên cấu hình [`../config/config.yaml`](../config/config.yaml):
+Trong [`../../../src/lab/lab_1/src/data_loader.py`](../../../src/lab/lab_1/src/data_loader.py), dữ liệu gốc được chuẩn hóa dựa trên cấu hình [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml):
 
 1. Đổi tên cột giá trị từ `#Passengers` sang `Passengers` và chuyển cột `Month` sang `DatetimeIndex` theo định dạng `%Y-%m`.
 2. Ép kiểu số (`pd.to_numeric(..., errors="coerce")`) và sắp xếp tăng dần theo thời gian.
@@ -69,4 +69,4 @@ Trong [`../src/data_loader.py`](../src/data_loader.py), dữ liệu gốc đư�
 - **Dữ liệu gốc (bất biến, read-only)**: `src/lab/lab_1/data/raw/AirPassengers.csv`
 - **Dữ liệu sạch dùng chung cho Bài 1–5**: `src/lab/lab_1/data/processed/AirPassengers_clean.csv`
 - **Quy tắc Git**: Thư mục `data/` được `.gitignore` bỏ qua (chỉ giữ `.gitkeep`), không sao chép CSV dữ liệu vào `results/`.
-- **Biểu đồ chuỗi thời gian Bài 1**: [`../results/exercise_1_acf_pacf/01_airpassengers_timeseries.png`](../results/exercise_1_acf_pacf/01_airpassengers_timeseries.png)
+- **Biểu đồ chuỗi thời gian Bài 1**: [`../../../src/lab/lab_1/results/exercise_1_acf_pacf/01_airpassengers_timeseries.png`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/01_airpassengers_timeseries.png)

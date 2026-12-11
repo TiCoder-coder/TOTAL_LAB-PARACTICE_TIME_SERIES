@@ -4,7 +4,7 @@
 - **Purpose**: Chốt phần dùng lại, phần viết mới và phần sửa file chung trước khi code.
 - **Overview Pipeline**: Đọc commit refactor, chạy test của nó làm mốc (15 test qua), chạy thử hàm ACF mới, rồi lập kế hoạch này.
 - **Detailed Plan**: §1 Dùng lại; §2 Viết mới; §3 Sửa file chung; §4 Kiểm chứng; §5 Giả định và rủi ro; §6 Duyệt và nhật ký.
-- **References**: [LAB1-PLAN.MD](../plan_overview/LAB1-PLAN.MD), [config.yaml](../../../src/lab/lab_1/config/config.yaml), [rule_code.md](<../../rule_for_human&AI/rule_code/rule_code.md>), NumPy, statsmodels.
+- **References**: [LAB1-PLAN.MD](../../plan_overview/lab1/LAB1-PLAN.MD), [config.yaml](../../../../src/lab/lab_1/config/config.yaml), [rule_code.md](<../../rule_for_human&AI/rule_code/rule_code.md>), NumPy, statsmodels.
 - **Created**: 2026-12-11T10:18:38+07:00
 - **Last Updated**: 2026-12-11T10:23:37+07:00
 
@@ -18,17 +18,17 @@
 
 | Cần gì | Dùng |
 |---|---|
-| Đọc cấu hình | [config_loader.py](../../../src/lab/lab_1/src/config_loader.py) |
-| Dữ liệu AirPassengers | `load_or_prepare_dataset` trong [data_loader.py](../../../src/lab/lab_1/src/data_loader.py) |
-| ACF và ngưỡng 95% cho cả hai chuỗi | `compute_acf_pacf_table` trong [autocorrelation.py](../../../src/lab/lab_1/src/autocorrelation.py) |
-| Lưu hình, bảng, JSON | [artifact_io.py](../../../src/lab/lab_1/src/artifact_io.py) |
-| Cách import | Thêm `src/lab/lab_1/src` vào `sys.path`, như [01_acf_pacf.ipynb](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) |
+| Đọc cấu hình | [config_loader.py](../../../../src/lab/lab_1/src/config_loader.py) |
+| Dữ liệu AirPassengers | `load_or_prepare_dataset` trong [data_loader.py](../../../../src/lab/lab_1/src/data_loader.py) |
+| ACF và ngưỡng 95% cho cả hai chuỗi | `compute_acf_pacf_table` trong [autocorrelation.py](../../../../src/lab/lab_1/src/autocorrelation.py) |
+| Lưu hình, bảng, JSON | [artifact_io.py](../../../../src/lab/lab_1/src/artifact_io.py) |
+| Cách import | Thêm `src/lab/lab_1/src` vào `sys.path`, như [01_acf_pacf.ipynb](../../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) |
 
 ---
 
 ## 2. Viết mới
 
-Trong [src/lab/lab_1/](../../../src/lab/lab_1/README.md):
+Trong [src/lab/lab_1/](../../../../src/lab/lab_1/README.md):
 
 - `src/white_noise.py`: sinh white noise, tóm tắt ACF và Ljung-Box, bảng so sánh hai chuỗi.
 - `notebook/02_white_noise.ipynb`: 4 yêu cầu của đề, phần lý thuyết và 5 dòng nhận xét.
@@ -41,9 +41,9 @@ Trong [src/lab/lab_1/](../../../src/lab/lab_1/README.md):
 
 | File | Sửa gì | Vì sao |
 |---|---|---|
-| [config.yaml](../../../src/lab/lab_1/config/config.yaml) | Thêm `ljung_box_lags: [10, 20, 40]` vào mục `white_noise` | Tham số không được viết cứng trong code |
-| [visualization.py](../../../src/lab/lab_1/src/visualization.py) | Thêm hàm vẽ chuỗi white noise, ACF với ngưỡng ±1.96/√n và hình so sánh; không đổi hàm cũ | Hàm ACF hiện có vẽ dải tin cậy mặc định của statsmodels, khác ngưỡng đề cần |
-| [src/README.md](../../../src/lab/lab_1/src/README.md), [notebook/README.md](../../../src/lab/lab_1/notebook/README.md) | Thêm dòng cho Bài 2 | Hai file này liệt kê module và notebook |
+| [config.yaml](../../../../src/lab/lab_1/config/config.yaml) | Thêm `ljung_box_lags: [10, 20, 40]` vào mục `white_noise` | Tham số không được viết cứng trong code |
+| [visualization.py](../../../../src/lab/lab_1/src/visualization.py) | Thêm hàm vẽ chuỗi white noise, ACF với ngưỡng ±1.96/√n và hình so sánh; không đổi hàm cũ | Hàm ACF hiện có vẽ dải tin cậy mặc định của statsmodels, khác ngưỡng đề cần |
+| [src/README.md](../../../../src/lab/lab_1/src/README.md), [notebook/README.md](../../../../src/lab/lab_1/notebook/README.md) | Thêm dòng cho Bài 2 | Hai file này liệt kê module và notebook |
 
 Không sửa: `LAB1-PLAN.MD` (để Khôi cập nhật), phần của Bài 1, `.agents/`, `main`.
 
@@ -76,7 +76,7 @@ Huy duyệt ngày 2026-12-11, gồm các sửa đổi ở §3, và yêu cầu pu
 | Mục | Nội dung |
 |---|---|
 | Thay đổi so với kế hoạch | Không có file ngoài §2 và §3. |
-| Bằng chứng | Toàn bộ test của [lab_1](../../../src/lab/lab_1/README.md) qua; notebook chạy từ đầu không lỗi; số liệu khớp mốc ở §4. |
-| Kết quả | [REPORT.md](../../../src/lab/lab_1/results/exercise_2_white_noise/REPORT.md) |
+| Bằng chứng | Toàn bộ test của [lab_1](../../../../src/lab/lab_1/README.md) qua; notebook chạy từ đầu không lỗi; số liệu khớp mốc ở §4. |
+| Kết quả | [REPORT.md](../../../../src/lab/lab_1/results/exercise_2_white_noise/REPORT.md) |
 | Chưa kiểm tra | Chạy notebook trong VS Code; tải dữ liệu qua Kaggle trên máy chưa có file cache. |
 | Quyết định | Chờ Huy review. |

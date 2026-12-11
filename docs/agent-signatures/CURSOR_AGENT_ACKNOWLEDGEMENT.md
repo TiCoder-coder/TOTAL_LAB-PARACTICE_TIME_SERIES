@@ -1,35 +1,37 @@
 # Cursor AI Agent — Rules Acknowledgement
 
-**Agent:** Cursor AI Agent (Principal Multidisciplinary Engineering Agent)
+- **Motivation/Background**: Mỗi project cần một record xác nhận rằng agent đã đọc bộ quản trị hiện hành trước khi làm việc, tách biệt với các record lịch sử của project khác.
+- **Purpose**: Ghi nhận phạm vi rule đã đọc và cam kết tuân thủ cho `TOTAL_LAB-PARACTICE_TIME_SERIES`.
+- **Overview Pipeline**: Đọc rule sources hiện hành → xác nhận phạm vi đọc → cam kết.
+- **Detailed Plan**: Rule Sources, Reading Coverage, Compliance Commitment, Limitations, Signature.
+- **References**: [working_rule.md](../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md), [rule_code.md](../rule_for_human&AI/rule_code/rule_code.md), [architecture_rule.md](../rule_for_human&AI/architecture_rule/architecture_rule.md), [archive/](archive/README.md)
+- **Created**: 2026-12-11T18:22:00+07:00
+- **Last Updated**: 2026-12-11T18:22:00+07:00
 
-**Repository:** SGOD-SAM-V2 (`/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`)
+---
 
-**Branch:** `dev.Nhat10112026`
+**Agent:** Cursor AI Agent (Main Agent)
 
-**Commit:** `af44e638572c7c4a86c9fd6a516b579725de20b8`
+**Repository:** `TOTAL_LAB-PARACTICE_TIME_SERIES`
 
-**Acknowledgement Date:** `2026-11-11T07:56:00+07:00`
+**Branch:** `lab1.v3`
+
+**Acknowledgement Date:** `2026-12-11T18:22:00+07:00`
 
 **Rule Sources Reviewed:**
-- `docs/rule_for_human&AI/working_rule_between_human&Agent/working_rule.md` (Fully Read — 38 Core Chapters)
-- `docs/rule_for_human&AI/rule_code/rule_code.md` (Fully Read — 136 Governance Rules, 17 Phase Gates, 36 Hard Rules)
-- `docs/rule_for_human&AI/rule_for_agent_write_test_case/workflow&rule_to_write&run_test_case.md` (Fully Read — 16 Testing Layers, 10 Test Design Steps, 20 Master Rules)
-- `docs/rule_for_human&AI/architecture_rule/architecture_rule.md` (Inspected — 0 bytes / empty file placeholder)
-- `docs/rule_for_human&AI/architecture_rule/flow_to_code_architecture.md` (Inspected — 0 bytes / empty file placeholder)
-- `.agents/rules/` (9 rule files: `AGENT_AI.md`, `CODEBASE_AUDIT.md`, `COMMIT_CONVENTION.md`, `LOGGING_CHECKPOINT_RULES.md`, `MD_CONVENTION.md`, `NAMING_CONVENTION.md`, `NOTEBOOK_HEADER_CONVENTION.md`, `PYTORCH_FRAMEWORK_RULES.md`, `RESULTS_REPORTING.md`)
-- `.agents/templates/` (10 templates)
-- `.agents/SIGNATURE.md` & `.agents/rules/SIGNATURE.md`
-- `.cursor/SIGNATURE.md`, `.cursor/agents/`, `.cursor/commands/`, `.cursor/skills/`
-- `.claude/SIGNATURE.md`, `.codex/SIGNATURE.md`, `.gemini/SIGNATURE.md`
+- [working_rule.md](../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md) (fully read; §37–§38 + Appendix A archived)
+- [rule_code.md](../rule_for_human&AI/rule_code/rule_code.md) (fully read — 136 rules)
+- [architecture_rule.md](../rule_for_human&AI/architecture_rule/architecture_rule.md) (fully read — rewritten for this project)
+- [flow_to_code_architecture.md](../rule_for_human&AI/architecture_rule/flow_to_code_architecture.md) (fully read)
+- `.agents/rules/` (9 rule files) and `.agents/templates/` (10 templates)
+- `.agents/SIGNATURE.md`, `.claude/SIGNATURE.md`, `.codex/SIGNATURE.md`, `.cursor/SIGNATURE.md`, `.gemini/SIGNATURE.md`
 
 **Reading Coverage:**
-- `FULL` (đối với tất cả rule sources hiện hữu có nội dung). Hai file architecture trong `docs/rule_for_human&AI/architecture_rule/` được xác nhận là rỗng (0 bytes) tại thời điểm audit.
+- `FULL` for all rule sources present on disk.
 
 **Compliance Commitment:**
 
-I acknowledge that I have reviewed the rule sources listed above within the documented coverage and will follow their applicable instructions during authorized work.
-
-I will preserve project architecture, respect code ownership, avoid unsupported assumptions, protect stable code, and report verification results accurately.
+I acknowledge that I have reviewed the rule sources listed above and will follow their applicable instructions during authorized work. I will preserve project architecture, respect code ownership, avoid unsupported assumptions, protect stable code, and report verification results accurately.
 
 Execution mode discipline:
 - Never transition autonomously from `READ ONLY` or `PLAN ONLY` to `IMPLEMENTATION AUTHORIZED`.
@@ -37,9 +39,7 @@ Execution mode discipline:
 - Strictly adhere to Sequential Execution: `READ → UNDERSTAND → VERIFY → ANALYZE → DOCUMENT → PLAN → USER APPROVAL → EXECUTE SEQUENTIALLY → VALIDATE → REGRESSION CHECK → REPORT`.
 
 **Limitations:**
-- Hai file `docs/rule_for_human&AI/architecture_rule/architecture_rule.md` và `flow_to_code_architecture.md` hiện có dung lượng 0 bytes trên đĩa; quy tắc kiến trúc tạm thời được dẫn xuất từ `rule_code.md`, `working_rule.md` và cấu trúc Nx Monorepo thực tế.
-- Backend implementation chi tiết chưa thể xác minh do chỉ nằm trong phạm vi client monorepo.
+- Historical acknowledgements from other repositories were archived, not deleted, under [archive/](archive/README.md).
 
 **Signature Status:**
 - `ACKNOWLEDGED`
-

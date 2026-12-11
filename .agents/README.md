@@ -16,7 +16,7 @@
 <div align="center">
 <table>
 <tr>
-<td align="center"><strong>10</strong><br/>Shared Rule Chapters</td>
+<td align="center"><strong>9</strong><br/>Shared Rule Chapters</td>
 <td align="center"><strong>10</strong><br/>Standard Templates</td>
 <td align="center"><strong>6</strong><br/>Engineering Lifecycle Stages</td>
 <td align="center"><strong>0</strong><br/>Evolving Project Memory Here</td>
@@ -69,7 +69,7 @@
 - **Detailed Plan**: §1 Constitutional Architecture; §2 Active Rules Directory; §3 Standard Document Templates; §4 Strict Boundary Between `.agents/` and `docs/`.
 - **References**: `.agents/rules/`, `.agents/templates/`, `docs/`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-12-10T23:59:02+07:00
+- **Last Updated**: 2026-12-11T18:22:00+07:00
 
 Per verified engineering standards, `.agents/` is strictly an **immutable constitution**, containing only universal rules and reusable templates:
 
@@ -142,7 +142,7 @@ To keep projects clean, verifiable, and free of context rot:
 | 3 | **Script-Only Training**: Training loops must run from `src/` scripts with full-state checkpointing; notebooks are strictly for testing, visualization, and analysis. | [→](rules/LOGGING_CHECKPOINT_RULES.md) |
 | 4 | **Markdown Timestamps & Links**: All `.md` files must carry 7-field headers with ISO 8601 timestamps and active cross-reference links. | [→](rules/MD_CONVENTION.md) |
 | 5 | **5W1H Results Reporting**: Every reported metric must include What, Why, When, Where, Who, and How context. | [→](rules/RESULTS_REPORTING.md) |
-| 6 | **PyTorch Framework Hygiene**: Enforce `set_seed()`, device-agnostic execution, `weights_only=True`, and VRAM targets. | [→](rules/PYTORCH_FRAMEWORK_RULES.md) |
+| 6 | **PyTorch Framework Hygiene**: Enforce `set_seed()`, device-agnostic execution, `weights_only=True`, and VRAM targets. Áp dụng khi project dùng PyTorch/training; project time-series Python thuần có thể bỏ qua. | [→](rules/PYTORCH_FRAMEWORK_RULES.md) |
 
 [⬆ Back to top](#readme--ai-agent-constitution-agents)
 

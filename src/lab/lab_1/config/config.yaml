@@ -37,8 +37,17 @@ decomposition:
 data_quality:
   random_seed: 42
   missing_ratio: 0.08
+  preserve_boundaries: true
+  interpolation_method: "time"
+  interpolation_limit_area: "inside"
   rolling_window: 12
+  rolling_min_periods: 12
+  rolling_ddof: 1
   zscore_threshold: 2.5
+  iqr_multiplier: 1.5
+  inject_outliers: true
+  outlier_count: 3
+  outlier_magnitude_std: 5.0
 
 visualization:
   dpi: 150
