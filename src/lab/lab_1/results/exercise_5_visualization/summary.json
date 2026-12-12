@@ -3,7 +3,7 @@
     "name": "AirPassengers",
     "kaggle_slug": "chirag19/air-passengers",
     "raw_filename": "AirPassengers.csv",
-    "raw_relative_path": "data\\raw\\AirPassengers.csv",
+    "raw_relative_path": "data/raw/AirPassengers.csv",
     "n_observations": 144,
     "time_range": [
       "1949-01-01",

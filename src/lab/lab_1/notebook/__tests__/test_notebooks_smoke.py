@@ -53,4 +53,4 @@ def test_01_acf_pacf_executed_cleanly_with_inline_figures() -> None:
         for o in c.get("outputs", [])
         if "image/png" in (o.get("data") or {})
     )
-    assert inline_png_count == 2
+    assert inline_png_count == 3

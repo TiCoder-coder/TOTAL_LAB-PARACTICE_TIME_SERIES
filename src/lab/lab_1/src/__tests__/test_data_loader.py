@@ -46,3 +46,25 @@ def test_clean_air_passengers_invariants() -> None:
     assert float(desc["mean"]) == pytest.approx(280.30, abs=0.05)
     assert float(desc["min"]) == 104.0
     assert float(desc["max"]) == 622.0
+
+
+def test_univariate_and_raw_vs_preprocessed_comparison() -> None:
+    cfg = load_config()
+    raw_df, clean_df = data_loader.load_or_prepare_dataset(cfg, LAB_DIR, force_download=False)
+
+    uni = data_loader.summarize_univariate_distribution(raw_df, "#Passengers")
+    assert len(uni) == 10
+    assert any("Skewness" in item for item in uni["Chỉ tiêu phân phối đơn biến"])
+
+    comp = data_loader.compare_raw_vs_preprocessed(raw_df, clean_df)
+    assert len(comp) == 6
+    assert list(comp.columns) == [
+        "Tiêu chí đối chiếu",
+        "Dữ liệu gốc (Raw)",
+        "Sau tiền xử lý (Cleaned + Normalized)",
+    ]
+
+    direct_clean = data_loader.load_preprocessed_dataset(cfg, LAB_DIR)
+    assert len(direct_clean) == 144
+    assert direct_clean.index.freqstr == "MS"
+    assert list(direct_clean.columns) == ["Passengers"]

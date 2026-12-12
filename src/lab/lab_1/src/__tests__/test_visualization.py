@@ -20,12 +20,17 @@ from visualization import (  # noqa: E402
     plot_seasonal_by_month,
     plot_seasonality_heatmap,
     plot_timeseries,
+    plot_univariate_distribution,
 )
 
 
 def test_visualization_builders_return_valid_figures() -> None:
     cfg = load_config()
-    _, clean_df = load_or_prepare_dataset(cfg, LAB_DIR, force_download=False)
+    raw_df, clean_df = load_or_prepare_dataset(cfg, LAB_DIR, force_download=False)
+
+    fig_uni = plot_univariate_distribution(raw_df, col="#Passengers")
+    assert len(fig_uni.axes) == 2
+    plt.close(fig_uni)
 
     fig_ts = plot_timeseries(clean_df)
     assert len(fig_ts.axes) == 1

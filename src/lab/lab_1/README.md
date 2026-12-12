@@ -28,7 +28,7 @@
   <img src="https://img.shields.io/badge/Observations-144-6E7681?style=flat-square" alt="144 observations" />
   <img src="https://img.shields.io/badge/Frequency-Monthly%20(MS)-6E7681?style=flat-square" alt="Frequency: monthly" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/Exercises-5%20of%206-D29922?style=flat-square" alt="Exercises 5 of 6" />
+  <img src="https://img.shields.io/badge/Exercises-6%20of%206-2EA043?style=flat-square" alt="Exercises 6 of 6" />
   <img src="https://img.shields.io/badge/Testing-4%20Layers-8957E5?style=flat-square" alt="Testing: 4 layers" />
 </p>
 
@@ -65,7 +65,7 @@
       <td align="center"><strong>1949 &ndash; 1960</strong></td>
       <td align="center"><strong>Monthly</strong> (<code>MS</code>)</td>
       <td align="center"><strong>06</strong></td>
-      <td align="center"><strong>05</strong></td>
+      <td align="center"><strong>06</strong></td>
       <td align="center"><strong>04</strong></td>
     </tr>
   </tbody>
@@ -84,6 +84,7 @@
 [Source Modules](src/README.md) &nbsp;·&nbsp;
 [Notebooks](notebook/README.md) &nbsp;·&nbsp;
 [Results](results/exercise_1_acf_pacf/REPORT.md) &nbsp;·&nbsp;
+[Final Report](results/exercise_6_final_report/LAB1-REPORT.MD) &nbsp;·&nbsp;
 [Tests](__tests__/README.md)
 
 </div>
@@ -98,8 +99,8 @@
 | **Detailed Plan** | §1 Project overview · §2 Problem statement · §3 Main features · §4 System architecture · §5 Folder structure · §6 Installation/Run/Test · §7 Example in–out · §8 Results · §9 Limitation · §10 Feature improvements. |
 | **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/lab1/AUDIT_REPORT.md). |
 | **Created** | 2026-12-10T21:50:00+07:00 |
-| **Last Updated** | 2026-12-11T21:50:30+07:00 |
-| **Status** | `[STATUS: ACTIVE]` |
+| **Last Updated** | 2026-12-12T20:04:36+07:00 |
+| **Status** | `[STATUS: COMPLETED]` |
 
 ---
 
@@ -182,14 +183,14 @@
     </tr>
     <tr>
       <td align="left"><strong>Exercise Progress</strong></td>
-      <td align="left">5 of 6 completed (Exercises 01&ndash;05)</td>
+      <td align="left">6 of 6 completed (Exercises 01&ndash;06)</td>
     </tr>
   </tbody>
 </table>
 
 - **Ngôn ngữ**: Python 3.10+ (`pandas`, `numpy`, `matplotlib`, `statsmodels`, `kagglehub`, `python-dotenv`, `pyyaml`).
 - **Tầng**: hạ tầng tái sử dụng `src/` + lớp trình bày `notebook/` + artifact `results/` + kiểm thử 4 tầng.
-- **Bài tập**: 6 bài con (Bài 1–4 đã có đủ notebook + artifact; Bài 5–6 theo lộ trình [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD)).
+- **Bài tập**: Hoàn thành `6 / 6` bài (Bài 1–5 có notebook + artifact + test; Bài 6 tổng hợp tại [`LAB1-REPORT.MD`](results/exercise_6_final_report/LAB1-REPORT.MD), theo lộ trình [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD)).
 
 ### 1.1 Technology Stack
 
@@ -228,7 +229,7 @@ Cho chuỗi $Y_t$ (lượt khách hàng không quốc tế theo tháng), cần t
 | 1 | Có tự tương quan không, ở lag nào? | ACF/PACF 40 lags, ngưỡng 95% CI, kiểm chứng đỉnh mùa vụ | Hệ số vượt ngưỡng $\pm 1.96/\sqrt{n}$ tại các lag quan trọng | Verified (Bài 1) |
 | 2 | Khác biệt với nhiễu trắng thế nào? | White noise đối chứng + Ljung-Box | Khác biệt rõ về ACF và $p$-value | Verified (Bài 2) |
 | 3 | Cấu thành từ đâu? | STL, Classical decomposition, FPP3 strengths, chẩn đoán phần dư | $F_T$, $F_S$, ACF phần dư | Verified (Bài 3) |
-| 4 | Có dự báo được không? | Tổng hợp bằng chứng Bài 1–4 | Cấu trúc dự báo được xác nhận | Diagnostic only — chưa có mô hình dự báo |
+| 4 | Có dự báo được không? | Tổng hợp bằng chứng Bài 1–5 | Cấu trúc dự báo được xác nhận | Verified (Bài 6 — `LAB1-REPORT.MD`) |
 
 Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất biến; kết quả phải tái lập được bằng artifact.
 
@@ -322,7 +323,7 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
       <td align="left"><strong>01</strong></td>
       <td align="left">ACF/PACF Analysis</td>
       <td align="center"><a href="notebook/01_acf_pacf.ipynb">01_acf_pacf.ipynb</a></td>
-      <td align="center"><a href="results/exercise_1_acf_pacf/REPORT.md">REPORT</a> + CSV + JSON + 2 PNG</td>
+      <td align="center"><a href="results/exercise_1_acf_pacf/REPORT.md">REPORT</a> + CSV + JSON + 3 PNG</td>
       <td align="left">Completed</td>
     </tr>
     <tr>
@@ -343,7 +344,7 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
       <td align="left"><strong>04</strong></td>
       <td align="left">Data Quality</td>
       <td align="center"><a href="notebook/04_data_quality.ipynb">04_data_quality.ipynb</a></td>
-      <td align="center"><a href="results/exercise_4_data_quality/REPORT.md">REPORT</a> + 6 PNG + 5 CSV + JSON</td>
+      <td align="center"><a href="results/exercise_4_data_quality/REPORT.md">REPORT</a> + 7 PNG + 5 CSV + JSON</td>
       <td align="left">Completed</td>
     </tr>
     <tr>
@@ -357,13 +358,13 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
       <td align="left"><strong>06</strong></td>
       <td align="left">Final Report</td>
       <td align="center">&mdash;</td>
-      <td align="center">&mdash;</td>
-      <td align="left">Planned</td>
+      <td align="center"><a href="results/exercise_6_final_report/LAB1-REPORT.MD">LAB1-REPORT.MD</a> (7 sections)</td>
+      <td align="left">Completed</td>
     </tr>
   </tbody>
 </table>
 
-> Trạng thái được phân định theo 4 mức riêng biệt: **Infrastructure Implemented** (module/khóa config có sẵn), **Notebook Available**, **Artifact Available**, **Exercise Completed**. Bài 4 đã có module, notebook đã thực thi và artifact đầy đủ. Bài 5 có các hàm vẽ tái sử dụng nhưng chưa có notebook. Nguồn trạng thái: [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD).
+> Trạng thái được phân định theo 4 mức riêng biệt: **Infrastructure Implemented**, **Notebook Available**, **Artifact Available**, **Exercise Completed**. Toàn bộ 6 bài tập (Bài 01–05 có module, notebook đã thực thi, artifact và kiểm thử 4 tầng; Bài 06 hoàn tất báo cáo tổng hợp 7 mục tại [`LAB1-REPORT.MD`](results/exercise_6_final_report/LAB1-REPORT.MD)) đều đã hoàn thành. Nguồn trạng thái: [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD).
 
 ---
 
@@ -512,17 +513,22 @@ src/lab/lab_1/
 │   ├── 02_white_noise.ipynb
 │   ├── 03_decomposition.ipynb
 │   ├── 04_data_quality.ipynb
-│   └── __tests__/                  # 4 smoke test + README
-├── results/                        # 4 thư mục exercise_*
+│   ├── 05_time_series_data_visualization.ipynb
+│   └── __tests__/                  # 5 smoke test + README
+├── results/                        # 6 thư mục exercise_*
 │   ├── exercise_1_acf_pacf/
 │   ├── exercise_2_white_noise/
 │   ├── exercise_3_decomposition/
-│   └── exercise_4_data_quality/
+│   ├── exercise_4_data_quality/
+│   ├── exercise_5_visualization/
+│   └── exercise_6_final_report/    # LAB1-REPORT.MD (báo cáo tổng hợp 7 mục)
 └── __tests__/
     ├── README.md
     ├── test_lab1_deliverables.py
     ├── test_exercise_2_deliverables.py
-    └── test_exercise_3_deliverables.py
+    ├── test_exercise_3_deliverables.py
+    ├── test_exercise_4_deliverables.py
+    └── test_exercise_5_deliverables.py
 ```
 
 > Tài liệu đặc tả dữ liệu, hướng dẫn `.env` và báo cáo kiểm định nằm ở `docs/description&report/lab1/` (cấp repository).
@@ -624,6 +630,8 @@ Nếu `src/lab/lab_1/data/raw/AirPassengers.csv` đã có sẵn, hệ thống đ
 | 01 | [`01_acf_pacf.ipynb`](notebook/01_acf_pacf.ipynb) | `jupyter notebook src/lab/lab_1/notebook/01_acf_pacf.ipynb` |
 | 02 | [`02_white_noise.ipynb`](notebook/02_white_noise.ipynb) | `jupyter notebook src/lab/lab_1/notebook/02_white_noise.ipynb` |
 | 03 | [`03_decomposition.ipynb`](notebook/03_decomposition.ipynb) | `jupyter notebook src/lab/lab_1/notebook/03_decomposition.ipynb` |
+| 04 | [`04_data_quality.ipynb`](notebook/04_data_quality.ipynb) | `jupyter notebook src/lab/lab_1/notebook/04_data_quality.ipynb` |
+| 05 | [`05_time_series_data_visualization.ipynb`](notebook/05_time_series_data_visualization.ipynb) | `jupyter notebook src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb` |
 
 ### 6.5 Kiểm thử (4 tầng)
 
@@ -663,8 +671,7 @@ pytest src/lab/lab_1/__tests__ -q
     <tr><td align="left">Command documented</td><td align="left">Đã có trong README/plan</td></tr>
     <tr><td align="left">Path verified</td><td align="left">Đường dẫn tồn tại trên filesystem</td></tr>
     <tr><td align="left">Dependency verified</td><td align="left">Thư viện cần thiết có trong requirements hoặc môi trường</td></tr>
-    <tr><td align="left">Command execution verified</td><td align="left">Đã chạy thành công trong phiên hiện tại</td></tr>
-    <tr><td align="left">Not run in current task</td><td align="left">Chưa thực thi trong nhiệm vụ tài liệu này &mdash; kiểm tra cú pháp không phải bằng chứng đã chạy</td></tr>
+    <tr><td align="left">Command execution verified</td><td align="left">Đã chạy thành công <code>pytest src/lab/lab_1 -q</code> (<strong>96 passed</strong>) và thực thi sạch cả 5 notebook (<code>01</code>&ndash;<code>05</code>)</td></tr>
   </tbody>
 </table>
 
@@ -856,9 +863,22 @@ Kết luận: interpolation khôi phục tốt hơn forward-fill trên mask hi�
   <img src="results/exercise_4_data_quality/05_outlier_detection.png" alt="Outlier candidates from rolling, Z-score and IQR detectors" width="850" />
 </p>
 
-### 8.5 Có dự báo được không?
+### 8.5 Bài 5 — Time Series Visualization
 
-**Có.** Bằng chứng: ACF giảm chậm có mùa vụ lặp ở 12/24/36, Ljung-Box bác bỏ mạnh giả thuyết không tự tương quan, $F_T$ và $F_S$ đều > 0.93. Chiến lược: biến đổi `log` để ổn định phương sai nhân → sai phân mùa vụ (12) → mô hình SARIMA; kiểm tra phần dư sau cùng.
+| Chỉ số | Giá trị đo được | Kết luận |
+|---|---:|---|
+| Trung bình năm đầu → cuối | `126.67` → `476.17` | Tăng trưởng dài hạn `3.76` lần |
+| Rolling std (`window=12`, đầu → cuối / max) | `13.72` → `77.74` / `84.62` | Phương sai phình to theo mức nền |
+| Đỉnh / Đáy mùa vụ trung bình | Tháng 7 (`351.33`) / Tháng 11 (`232.83`) | Biên độ mùa vụ `1.51` lần |
+| Z-score toàn cục (`> 2.5`) | `2` điểm (`1960-07`, `1960-08`) | Do xu hướng tăng, không phải lỗi dữ liệu |
+
+<p align="center">
+  <img src="results/exercise_5_visualization/02_rolling_mean_std_w12.png" alt="Rolling mean and rolling std window 12" width="850" />
+</p>
+
+### 8.6 Bài 6 — Báo cáo tổng hợp & Có dự báo được không?
+
+**Có — hoàn toàn phù hợp để dự báo 12 tháng tiếp theo** (chi tiết tổng hợp đầy đủ 7 mục tại [`LAB1-REPORT.MD`](results/exercise_6_final_report/LAB1-REPORT.MD)). Bằng chứng: `ACF(1) = PACF(1) = +0.9480` (`40/40` độ trễ ACF vượt ngưỡng 95%), khác biệt hoàn toàn với White Noise, xu hướng tăng bền vững (`0.9962`) và mùa vụ chu kỳ 12 tháng cực mạnh (`0.9753`). Chiến lược triển khai: biến đổi `log` để ổn định phương sai nhân → sai phân bậc 1 & sai phân mùa vụ (`12`) → mô hình SARIMA hoặc Holt–Winters Multiplicative; kiểm chứng phần dư sau cùng đạt White Noise.
 
 > Đây là *hướng mô hình hóa được đề xuất*, chưa được triển khai hay đánh giá trong Lab 1.
 
@@ -875,11 +895,6 @@ Kết luận: interpolation khôi phục tốt hơn forward-fill trên mask hi�
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td align="left"><strong>Mới có Bài 1&ndash;5</strong>: Bài 6 (final report) chưa có artifact hoàn chỉnh</td>
-      <td align="left">Báo cáo tổng hợp chưa thể hoàn tất</td>
-      <td align="left">Verified Limitation</td>
-    </tr>
     <tr>
       <td align="left"><strong>Chỉ một chuỗi</strong>: kết luận gắn với <code>AirPassengers</code></td>
       <td align="left">Chưa kiểm chứng trên dữ liệu nhiều tần suất hoặc đa biến</td>
@@ -931,9 +946,9 @@ Kết luận: interpolation khôi phục tốt hơn forward-fill trên mask hi�
   <tbody>
     <tr>
       <td align="left">Hoàn thiện Bài 5&ndash;6</td>
-      <td align="left">Visualization nâng cao và final report tự động tổng hợp từ artifact</td>
-      <td align="left">Đủ 6 bài tập và báo cáo tổng hợp đầy đủ bằng chứng</td>
-      <td align="center">PLANNED</td>
+      <td align="left">Visualization nâng cao và báo cáo tổng hợp 7 mục từ artifact</td>
+      <td align="left">Đủ 6 bài tập và báo cáo tổng hợp đầy đủ bằng chứng (<code>LAB1-REPORT.MD</code>)</td>
+      <td align="center">COMPLETED</td>
     </tr>
     <tr>
       <td align="left">Thêm kiểm định nghiệm đơn vị (ADF/KPSS)</td>

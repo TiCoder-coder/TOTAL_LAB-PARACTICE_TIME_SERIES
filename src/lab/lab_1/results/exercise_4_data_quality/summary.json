@@ -58,7 +58,7 @@
     "window": 12,
     "ddof": 1,
     "rolling_variance_first_valid": 188.2424242424243,
-    "rolling_variance_last_valid": 6043.060606060754
+    "rolling_variance_last_valid": 6043.060606060757
   },
   "outlier_detection": {
     "zscore_threshold": 2.5,

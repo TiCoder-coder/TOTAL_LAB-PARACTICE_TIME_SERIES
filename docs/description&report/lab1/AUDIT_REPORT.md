@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Đối chiếu yêu cầu đề bài & kế hoạch refactor; §2 Danh mục artifact chuẩn hóa; §3 Kiểm chứng số liệu định lượng; §4 Kiểm chứng bộ test 4 tầng; §5 Ghi chú kỹ thuật; §6 Kiểm định Bài tập 4; §7 Kiểm định Bài tập 5.
 - **References**: [`../../../src/lab/lab_1/config/config.yaml`](../../../src/lab/lab_1/config/config.yaml), [`../../../src/lab/lab_1/src/autocorrelation.py`](../../../src/lab/lab_1/src/autocorrelation.py), [`../../../src/lab/lab_1/src/data_quality.py`](../../../src/lab/lab_1/src/data_quality.py), [`../../../src/lab/lab_1/src/visualization.py`](../../../src/lab/lab_1/src/visualization.py), [`../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb), [`../../../src/lab/lab_1/notebook/04_data_quality.ipynb`](../../../src/lab/lab_1/notebook/04_data_quality.ipynb), [`../../../src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb`](../../../src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb), [`../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md), [`../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md`](../../../src/lab/lab_1/results/exercise_4_data_quality/REPORT.md), [`../../../src/lab/lab_1/results/exercise_5_visualization/REPORT.md`](../../../src/lab/lab_1/results/exercise_5_visualization/REPORT.md).
 - **Created**: 2026-12-10T22:08:00+07:00
-- **Last Updated**: 2026-12-11T21:50:30+07:00
+- **Last Updated**: 2026-12-12T20:00:31+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -149,3 +149,14 @@ pytest src/lab/lab_1 -q
 - Bốn hàm vẽ Bài 5 từng bị định nghĩa trùng lặp hai lần trong `src/visualization.py`; bản trùng đã được xóa, giữ một định nghĩa duy nhất, chữ ký hàm không đổi.
 - Ngưỡng z-score được đưa vào `config.yaml` (`visualization.anomaly_zscore_threshold`) thay vì hardcode.
 - Các điểm bị z-score gắn cờ là *candidate* do trend, không phải lỗi dữ liệu đã xác minh; heatmap mỗi ô chỉ chứa một quan sát.
+
+---
+
+## 8. KIỂM ĐỊNH BÀI TẬP 6 & HOÀN TẤT LAB 1 (`LAB1-REPORT.MD`)
+
+| # | Hạng mục kiểm tra | Trạng thái | Bằng chứng xác thực |
+|---:|---|---|---|
+| 1 | Tổng hợp đầy đủ 7 mục báo cáo (Mục 1–7) | `[PASS]` | [`../../../src/lab/lab_1/results/exercise_6_final_report/LAB1-REPORT.MD`](../../../src/lab/lab_1/results/exercise_6_final_report/LAB1-REPORT.MD) |
+| 2 | Chuẩn hóa luồng Raw → Univariate → Cleaning + Normalization → So sánh ở Mục 1 | `[PASS]` | Mục 1.1–1.3 trong `LAB1-REPORT.MD` & [`01_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) |
+| 3 | Tách sạch `raw_df` khỏi Bài 2–5 (nạp trực tiếp chuỗi đã tiền xử lý) | `[PASS]` | [`02_white_noise.ipynb`](../../../src/lab/lab_1/notebook/02_white_noise.ipynb) → [`05_time_series_data_visualization.ipynb`](../../../src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb) |
+| 4 | Toàn bộ bộ kiểm thử tự động 4 tầng của Lab 1 | `[PASS]` | `pytest src/lab/lab_1 -q` đạt **96 passed**; 0 broken links, 0 emojis |
