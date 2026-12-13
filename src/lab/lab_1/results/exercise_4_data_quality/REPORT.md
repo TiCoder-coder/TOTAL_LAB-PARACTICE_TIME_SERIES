@@ -1,8 +1,18 @@
 # Exercise 4 - Time Series Data Quality Report
 
+- **Motivation/Background**: Exercise 4 of Lab 1 needs a scientific record of missing-value simulation, imputation comparison, rolling statistics and outlier treatment on the AirPassengers series.
+- **Purpose**: Summarize the measured data-quality results computed in `04_data_quality.ipynb` so Exercise 6 can integrate them.
+- **Overview Pipeline**: Notebook simulates missing values, imputes with forward-fill/interpolation, compares MAE/RMSE, computes rolling statistics, runs three outlier detectors and a controlled anomaly treatment, then writes this report from the computed values.
+- **Detailed Plan**: §1 Objective; §2 Baseline; §3 Missing simulation; §4 Imputation comparison; §5 Rolling statistics; §6 Outlier detection; §7 Controlled anomaly experiment; §8 Treatment; §9 Discussion; §10 Limitations; §11 Artifact references.
+- **References**: [`../../config/config.yaml`](../../config/config.yaml), [`../../src/data_quality.py`](../../src/data_quality.py), [`../../src/visualization.py`](../../src/visualization.py).
+- **Created**: 2026-12-11T20:14:56+07:00
+- **Last Updated**: 2026-12-12T23:35:00+07:00
+
 - **Dataset**: AirPassengers (`chirag19/air-passengers`), 144 monthly observations, 1949-01 to 1960-12.
 - **Raw data**: `data/raw/AirPassengers.csv`, read-only, unmodified by this notebook.
-- **Notebook**: [`../notebook/04_data_quality.ipynb`](../notebook/04_data_quality.ipynb).
+- **Notebook**: [`../../notebook/04_data_quality.ipynb`](../../notebook/04_data_quality.ipynb).
+
+- **Raw data**: `data/raw/AirPassengers.csv`, read-only, unmodified by this notebook.
 
 ## 1. Objective
 

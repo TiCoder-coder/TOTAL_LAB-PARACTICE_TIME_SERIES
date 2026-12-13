@@ -99,7 +99,7 @@
 | **Detailed Plan** | §1 Project overview · §2 Problem statement · §3 Main features · §4 System architecture · §5 Folder structure · §6 Installation/Run/Test · §7 Example in–out · §8 Results · §9 Limitation · §10 Feature improvements. |
 | **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/lab1/AUDIT_REPORT.md). |
 | **Created** | 2026-12-10T21:50:00+07:00 |
-| **Last Updated** | 2026-12-12T20:04:36+07:00 |
+| **Last Updated** | 2026-12-12T23:35:00+07:00 |
 | **Status** | `[STATUS: COMPLETED]` |
 
 ---
@@ -287,7 +287,7 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
     </tr>
     <tr>
       <td align="left"><strong>Visualization</strong></td>
-      <td align="left">7 hàm vẽ công khai (chuỗi, ACF/PACF panel, ACF + bound, so sánh, phân rã, chẩn đoán phần dư) + 1 helper nội bộ</td>
+      <td align="left">18 hàm vẽ công khai (chuỗi, ACF/PACF panel, ACF + bound, so sánh, phân rã, chẩn đoán phần dư, missing/imputation/rolling/outlier, 4 hàm Bài 5) + 1 helper nội bộ `_draw_acf_with_bound`</td>
       <td align="left"><a href="src/visualization.py"><code>src/visualization.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
@@ -562,7 +562,7 @@ src/lab/lab_1/
     <tr>
       <td align="left"><code>results/</code></td>
       <td align="left">Artifact chuẩn hóa theo bài tập</td>
-      <td align="left"><a href="results/exercise_1_acf_pacf/REPORT.md">Exercise 1</a>, <a href="results/exercise_2_white_noise/REPORT.md">Exercise 2</a>, <a href="results/exercise_3_decomposition/REPORT.md">Exercise 3</a>, <a href="results/exercise_4_data_quality/REPORT.md">Exercise 4</a></td>
+      <td align="left"><a href="results/exercise_1_acf_pacf/REPORT.md">Exercise 1</a>, <a href="results/exercise_2_white_noise/REPORT.md">Exercise 2</a>, <a href="results/exercise_3_decomposition/REPORT.md">Exercise 3</a>, <a href="results/exercise_4_data_quality/REPORT.md">Exercise 4</a>, <a href="results/exercise_5_visualization/REPORT.md">Exercise 5</a>, <a href="results/exercise_6_final_report/LAB1-REPORT.MD">Exercise 6</a></td>
     </tr>
     <tr>
       <td align="left"><code>__tests__/</code></td>
@@ -686,7 +686,7 @@ AirPassengers CSV  →  Statistical Diagnostics  →  CSV / JSON / PNG artifacts
 ### 7.1 Input — `data/raw/AirPassengers.csv` (trích)
 
 ```csv
-Month,Passengers
+Month,#Passengers
 1949-01,112
 1949-02,118
 1949-03,132
@@ -697,11 +697,11 @@ Month,Passengers
 ### 7.2 Output Bài 1 — `results/exercise_1_acf_pacf/acf_pacf_40lags.csv` (trích)
 
 ```csv
-lag,acf,pacf,ci_bound
-0,1.0000,1.0000,0.1633
-1,0.9480,0.9480,0.1633
-12,0.7604,-0.0753,0.1633
-24,0.5322,-0.0266,0.1633
+lag,ACF,PACF,ACF_significant_95pct,PACF_significant_95pct
+0,1.0000,1.0000,True,True
+1,0.9480,0.9480,True,True
+12,0.7604,-0.1354,True,False
+24,0.5322,0.0480,True,False
 ```
 
 ### 7.3 Output Bài 1 — [`summary.json`](results/exercise_1_acf_pacf/summary.json) (trích)

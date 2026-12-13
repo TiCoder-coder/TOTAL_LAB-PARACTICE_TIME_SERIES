@@ -4,9 +4,9 @@
 - **Purpose**: Cung cấp script tải dữ liệu bằng Kaggle API kèm hướng dẫn `.env`, notebook đã thực thi và báo cáo kết luận có số liệu kiểm chứng.
 - **Overview Pipeline**: Kaggle API (`kagglehub`) tải `AirPassengers.csv` (lưu `data/raw/`) → pandas làm sạch theo tháng (lưu `data/processed/`) → vẽ chuỗi → `statsmodels` tính ACF/PACF 40 lags → lưu bảng/hình/`summary.json`, kèm bản sao nộp bài trong `results/` → notebook thực thi lại toàn bộ.
 - **Detailed Plan**: §0 Cách chạy · §1 Xem trước dữ liệu · §2 ACF/PACF 40 lags · §3 Kết luận · §4 Lưu ý phương pháp.
-- **References**: [Kaggle dataset](https://www.kaggle.com/datasets/chirag19/air-passengers), [statsmodels](https://www.statsmodels.org/), [`../../src/exercise_1_acf_pacf.py`](../../src/exercise_1_acf_pacf.py), [`../../notebook/lab1_exercise1_acf_pacf.ipynb`](../../notebook/lab1_exercise1_acf_pacf.ipynb), [`../../docs/huong_dan_cap_env.md`](../../docs/huong_dan_cap_env.md).
+- **References**: [Kaggle dataset](https://www.kaggle.com/datasets/chirag19/air-passengers), [statsmodels](https://www.statsmodels.org/), [`../../src/README.md`](../../src/README.md), [`../../src/autocorrelation.py`](../../src/autocorrelation.py), [`../../notebook/01_acf_pacf.ipynb`](../../notebook/01_acf_pacf.ipynb), [`ENV_SETUP_GUIDE.md`](../../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).
 - **Created**: 2026-12-10T21:45:00+07:00
-- **Last Updated**: 2026-12-10T22:22:00+07:00
+- **Last Updated**: 2026-12-12T23:35:00+07:00
 
 [STATUS: COMPLETED]
 
@@ -18,10 +18,10 @@
 pip install -r src/lab/lab_1/requirements.txt
 # Tạo .env theo hướng dẫn trong docs/description&report/lab1/ENV_SETUP_GUIDE.md (KAGGLE_API_TOKEN)
 # rồi đặt tại src/lab/lab_1/.env (dùng riêng cho Lab 1)
-python src/lab/lab_1/src/exercise_1_acf_pacf.py
+python -m nbconvert --to notebook --execute --inplace src/lab/lab_1/notebook/01_acf_pacf.ipynb
 ```
 
-Notebook nộp bài: [`../../notebook/lab1_exercise1_acf_pacf.ipynb`](../../notebook/lab1_exercise1_acf_pacf.ipynb) (đã thực thi, có output + hình inline).
+Notebook nộp bài: [`../../notebook/01_acf_pacf.ipynb`](../../notebook/01_acf_pacf.ipynb) (đã thực thi, có output + hình inline).
 
 ## 1. Xem trước dữ liệu
 
@@ -71,4 +71,4 @@ Hàm ý cho các bài sau: ACF giảm chậm ⇒ cần differencing bậc 1 đ�
 
 ## 4. Lưu ý phương pháp
 
-PACF mặc định Yule-Walker của statsmodels nổ tung với chuỗi này (PACF(39) = 37.1, vô nghĩa vì PACF phải nằm trong [−1, 1]). Script và notebook dùng `method="ldb"` (Levinson–Durbin) cho kết quả ổn định, có assert kiểm tra `|PACF| ≤ 1`. Script cũng assert không có NaN/inf trước khi kết luận.
+PACF mặc định Yule-Walker của statsmodels nổ tung với chuỗi này (PACF(39) = 37.1, vô nghĩa vì PACF phải nằm trong [−1, 1]). Module [`autocorrelation.py`](../../src/autocorrelation.py) và notebook dùng `method="ldb"` (Levinson–Durbin) cho kết quả ổn định, có assert kiểm tra `|PACF| ≤ 1`. Script cũng assert không có NaN/inf trước khi kết luận.

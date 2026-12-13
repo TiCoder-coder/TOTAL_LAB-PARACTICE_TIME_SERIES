@@ -87,7 +87,7 @@ Cấu trúc của [`src/lab/lab_1/`](../../../../src/lab/lab_1/README.md) đư�
 | `notebook/` | **Homework Presentation Layer** — mỗi bài tập thực hành (`Bài 1`–`Bài 5`) tương ứng đúng một notebook mỏng (`01_*.ipynb`–`05_*.ipynb`). | Notebook chỉ làm nhiệm vụ: đọc cấu hình từ `config/config.yaml`, `import` các module từ `src/`, thực thi pipeline theo từng bước đề bài, hiển thị bảng/biểu đồ trực quan, xuất artifact sang `results/` và trình bày nhận xét/kết luận. |
 | `config/` | **Cấu hình tập trung** (`config/config.yaml`) — khai báo toàn bộ tham số dùng chung và tham số từng bài. | Không hardcode các hằng số như `dataset_slug`, `random_seed`, `max_lags=40`, `white_noise_n=1000`, `alpha=0.05`, `seasonal_period=12`, `rolling_window=12`, tỷ lệ giả lập `NaN` hay ngưỡng `Z-score` trong code hoặc notebook. |
 | `data/` | **Kho dữ liệu cục bộ** tách làm hai vùng `data/raw/` và `data/processed/`. | `data/raw/` là read-only (lưu bản tải nguyên vẹn từ Kaggle API); `data/processed/*` là chuỗi chuẩn hóa/dùng cho quá trình mô phỏng NaN values theo mục đích của lab 1. Thư mục `data/` bị `.gitignore` bỏ qua (chỉ giữ `.gitkeep`). |
-| `results/` | **Đầu ra thực nghiệm chuẩn hóa** theo từng bài tập (`exercise_1_acf_pacf/` đến `exercise_6_final_report/`). | Mỗi bài 1–5 xuất đồng bộ biểu đồ `.png`, bảng số liệu `.csv`, metadata `summary.json` và báo cáo con `REPORT.md` để Bài 6 (`LAB1_FINAL_REPORT.md`) tích hợp nhất quán. |
+| `results/` | **Đầu ra thực nghiệm chuẩn hóa** theo từng bài tập (`exercise_1_acf_pacf/` đến `exercise_6_final_report/`). | Mỗi bài 1–5 xuất đồng bộ biểu đồ `.png`, bảng số liệu `.csv`, metadata `summary.json` và báo cáo con `REPORT.md` để Bài 6 ([`LAB1-REPORT.MD`](../../../../src/lab/lab_1/results/exercise_6_final_report/LAB1-REPORT.MD)) tích hợp nhất quán. |
 | `__tests__/` | **Kiểm thử 4 tầng** khớp sẵn với khung thư mục hiện có của Lab 1. | Tách biệt kiểm thử cấu hình (`config/__tests__/`), unit test module hạ tầng (`src/__tests__/`), smoke test thực thi notebook (`notebook/__tests__/`), và kiểm thử đầy đủ đầu ra tích hợp cho Bài 6 (`__tests__/` ở gốc Lab 1). |
 
 ### 5.2 Cây thư mục kỳ vọng (`src/lab/lab_1/`)
@@ -147,7 +147,7 @@ src/lab/lab_1/
 │   ├── 02_white_noise.ipynb                       # Bài 2 (Huy): Sinh white noise 1000 điểm & đối chiếu ACF với AirPassengers
 │   ├── 03_decomposition.ipynb                     # Bài 3 (Hưng): Phân rã STL & Classical Decomposition (4 thành phần)
 │   ├── 04_data_quality.ipynb                      # Bài 4 (Nhật): Giả lập NaN, ffill vs interpolation, rolling & Z-score outliers
-│   ├── 05_visualization.ipynb                     # Bài 5 (Tú): Line chart, rolling mean/std (w=12), seasonal plot & heatmap
+│   ├── 05_time_series_data_visualization.ipynb    # Bài 5 (Tú): Line chart, rolling mean/std (w=12), seasonal plot & heatmap
 │   └── __tests__/
 │       ├── .gitkeep
 │       ├── README.md
@@ -197,12 +197,12 @@ src/lab/lab_1/
 │   │   ├── summary.json
 │   │   └── REPORT.md
 │   └── exercise_6_final_report/                   # Đầu ra cuối cùng do Khôi tổng hợp
-│       └── LAB1_FINAL_REPORT.md                   # Tích hợp kết quả Bài 1–5 theo đúng 7 mục của Bài 6
+│       └── LAB1-REPORT.MD                        # Tích hợp kết quả Bài 1–5 theo đúng 7 mục của Bài 6
 │
 └── __tests__/                                     # Kiểm thử tích hợp toàn Lab 1
     ├── .gitkeep
     ├── README.md
-    └── test_lab1_deliverables.py                  # Kiểm tra toàn bộ artifact Bài 1–5 & liên kết trong LAB1_FINAL_REPORT.md
+    └── test_lab1_deliverables.py                  # Kiểm tra toàn bộ artifact Bài 1–5 & liên kết trong LAB1-REPORT.MD
 ```
 
 ### 5.3 Trách nhiệm từng module trong `src/`
@@ -226,14 +226,14 @@ src/lab/lab_1/
 | `LAB1-EX2` | **Huy** | `notebook/02_white_noise.ipynb` | `config_loader`, `data_loader`, `white_noise`, `autocorrelation`, `visualization`, `artifact_io` | `results/exercise_2_white_noise/` (`3 PNG`, `white_noise_acf.csv`, `summary.json`, `REPORT.md`) |
 | `LAB1-EX3` | **Hưng** | `notebook/03_decomposition.ipynb` | `config_loader`, `data_loader`, `decomposition`, `autocorrelation`, `white_noise`, `visualization`, `artifact_io` | `results/exercise_3_decomposition/` (`3 PNG`, `decomposition_components.csv`, `summary.json`, `REPORT.md`) |
 | `LAB1-EX4` | **Nhật** | `notebook/04_data_quality.ipynb` | `config_loader`, `data_loader`, `data_quality`, `visualization`, `artifact_io` | `results/exercise_4_data_quality/` (`7 PNG`, `5 CSV`, `summary.json`, `REPORT.md`) |
-| `LAB1-EX5` | **Tú** | `notebook/05_visualization.ipynb` | `config_loader`, `data_loader`, `visualization`, `artifact_io` | `results/exercise_5_visualization/` (`4 PNG`, `summary.json`, `REPORT.md`) |
+| `LAB1-EX5` | **Tú** | `notebook/05_time_series_data_visualization.ipynb` | `config_loader`, `data_loader`, `visualization`, `artifact_io` | `results/exercise_5_visualization/` (`4 PNG`, `summary.json`, `REPORT.md`) |
 | `LAB1-EX6` | **Khôi** | `results/exercise_6_final_report/LAB1-REPORT.MD` | Không viết code xử lý mới; đọc & tổng hợp từ `results/exercise_1..5/` | `results/exercise_6_final_report/LAB1-REPORT.MD` (đủ 7 mục báo cáo) |
 
 ### 5.5 Kết quả chuẩn hóa sau khi refactor Bài 1
 
 Bản cài đặt Bài 1 trong [`src/lab/lab_1/`](../../../../src/lab/lab_1/README.md) đã hoàn tất chuẩn hóa theo 4 hạng mục:
 
-1. **Tách script đơn khối sang thư viện hạ tầng `src/`**: Đã xóa `src/exercise_1_acf_pacf.py`, chuyển logic thành 5 module tái sử dụng ([`config_loader.py`](../../../../src/lab/lab_1/src/config_loader.py), [`data_loader.py`](../../../../src/lab/lab_1/src/data_loader.py), [`autocorrelation.py`](../../../../src/lab/lab_1/src/autocorrelation.py), [`visualization.py`](../../../../src/lab/lab_1/src/visualization.py), [`artifact_io.py`](../../../../src/lab/lab_1/src/artifact_io.py)) kèm cấu hình trung tâm [`config/config.yaml`](../../../../src/lab/lab_1/config/config.yaml).
+1. **Tách script đơn khối sang thư viện hạ tầng `src/`**: Đã xóa `src/exercise_1_acf_pacf.py`, chuyển logic thành các module tái sử dụng trong `src/` ([`config_loader.py`](../../../../src/lab/lab_1/src/config_loader.py), [`data_loader.py`](../../../../src/lab/lab_1/src/data_loader.py), [`autocorrelation.py`](../../../../src/lab/lab_1/src/autocorrelation.py), [`visualization.py`](../../../../src/lab/lab_1/src/visualization.py), [`artifact_io.py`](../../../../src/lab/lab_1/src/artifact_io.py)) kèm cấu hình trung tâm [`config/config.yaml`](../../../../src/lab/lab_1/config/config.yaml).
 2. **Chuẩn hóa notebook theo `NN_<purpose>.ipynb`**: Đã chuyển sang [`notebook/01_acf_pacf.ipynb`](../../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) tuân thủ [`NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md) và [`NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md).
 3. **Chuẩn hóa tài liệu `docs/` theo `UPPER_SNAKE_CASE.md`**: Đã chuyển sang [`DATA_DESCRIPTION.md`](../../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) và [`AUDIT_REPORT.md`](../../../../docs/description&report/lab1/AUDIT_REPORT.md).
 4. **Không nhân bản dữ liệu thô trong `results/`**: Giữ `AirPassengers.csv` tại `data/raw/` và `AirPassengers_clean.csv` tại `data/processed/` làm nguồn dùng chung; giữ nguyên [`REPORT.md`](../../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md).

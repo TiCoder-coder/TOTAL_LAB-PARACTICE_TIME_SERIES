@@ -1,5 +1,16 @@
 # Báo cáo nội dung bài tập Lab 1
 
+- **Motivation/Background**: Bài tập 6 của Lab 1 yêu cầu tổng hợp kết quả Bài 1–5 thành một báo cáo hoàn chỉnh trả lời câu hỏi nghiệp vụ về khả năng dự báo 12 tháng tiếp theo từ tập `AirPassengers`.
+- **Purpose**: Trình bày đầy đủ 7 mục (mô tả dataset, ACF/PACF, white noise, phân rã, chất lượng dữ liệu, trực quan hóa, kết luận) với số liệu đã kiểm chứng từ `results/exercise_1..5/`.
+- **Overview Pipeline**: Đọc artifact `REPORT.md`/`summary.json`/CSV của Bài 1–5 → đối chiếu chéo số liệu → viết báo cáo tổng hợp → rà soát mục lục và liên kết.
+- **Detailed Plan**: §1 Mô tả dataset · §2 ACF/PACF · §3 White noise · §4 Phân rã · §5 Chất lượng dữ liệu · §6 Trực quan hóa · §7 Kết luận (7.1 trả lời câu hỏi nghiệp vụ, 7.2 lưu ý kỹ thuật khi triển khai dự báo).
+- **References**: [MD_CONVENTION.md](../../../../../.agents/rules/MD_CONVENTION.md), [exercise_1 REPORT](../exercise_1_acf_pacf/REPORT.md), [exercise_2 REPORT](../exercise_2_white_noise/REPORT.md), [exercise_3 REPORT](../exercise_3_decomposition/REPORT.md), [exercise_4 REPORT](../exercise_4_data_quality/REPORT.md), [exercise_5 REPORT](../exercise_5_visualization/REPORT.md).
+- **Created**: 2026-12-12T20:08:40+07:00
+- **Last Updated**: 2026-12-12T23:35:00+07:00
+
+---
+
+
 Trong lĩnh vực hàng không, việc dự đoán số lượng hành khách theo thời gian có ý nghĩa quan trọng trong việc lập kế hoạch và phân bổ nguồn lực. Tuy nhiên, trước khi xây dựng mô hình dự báo, cần đánh giá liệu dữ liệu lịch sử có cung cấp đủ thông tin và thể hiện những đặc điểm phù hợp để dự đoán xu hướng trong tương lai hay không.
 
 Bài thực hành sử dụng AirPassengers Dataset, ghi nhận tổng số hành khách hàng tháng trong giai đoạn 1949–1960, nhằm phân tích đặc điểm và đánh giá chất lượng dữ liệu. Từ đó, giải quyết câu hỏi nghiệp vụ: **Liệu tập dữ liệu này có phù hợp để sử dụng trong bài toán dự báo tổng số hành khách hàng tháng trong 12 tháng tiếp theo hay không?**
@@ -100,8 +111,8 @@ Khảo sát sâu hơn phân phối đơn biến của lượng hành khách hàn
 | **Trung bình so với Trung vị** | `280.30` so với `265.50` | Trung bình lớn hơn trung vị, đuôi phân phối kéo về phía giá trị cao |
 | **Khoảng tứ phân vị (IQR = Q75 − Q25)** | `180.50` (`180.00` – `360.50`) | 50% số tháng ở vùng giữa trải trên biên độ rộng 180.5 nghìn lượt |
 | **Hệ số biến thiên (CV)** | `42.80%` | Mức độ biến động tổng thể lớn so với giá trị trung bình |
-| **Hệ số bất đối xứng (Skewness)** | `+0.5835` | Phân phối lệch phải rõ rệt |
-| **Độ nhọn (Kurtosis)** | `-0.3938` | Phân phối bẹt và trải rộng, không tập trung nhọn quanh một mức đơn lẻ |
+| **Hệ số bất đối xứng (Skewness)** | `+0.5832` | Phân phối lệch phải rõ rệt |
+| **Độ nhọn (Kurtosis)** | `-0.3649` | Phân phối bẹt và trải rộng, không tập trung nhọn quanh một mức đơn lẻ |
 | **Kiểm tra ngoại lệ theo ngưỡng 1.5 × IQR** | `0` điểm vượt `[-90.75, 631.25]` | Không có điểm dị biệt cực đoan tách rời khỏi tập dữ liệu |
 
 ![Phân phối đơn biến của số lượng hành khách](../exercise_1_acf_pacf/00_passengers_univariate_distribution.png)
@@ -206,7 +217,7 @@ Quan sát biểu đồ ACF của chuỗi White Noise qua 40 độ trễ:
 | **Ngưỡng tin cậy 95% (±)** | `±0.0620` | `±0.1633` |
 | **Số độ trễ vượt ngưỡng (trên 40)** | `1 / 40` | `40 / 40` |
 | **Biên độ cực đại \|ACF\|** | `0.0871` (`Lag 1`) | `0.9480` (`Lag 1`) |
-| **Giá trị tại các mốc xa (`Lag 12` / `Lag 40`)** | `-0.0074` / `-0.0024` | `+0.7604` / `+0.1722` |
+| **Giá trị tại các mốc xa (`Lag 12` / `Lag 40`)** | `-0.0074` / `-0.0022` | `+0.7604` / `+0.1722` |
 
 **5 câu mô tả sự khác nhau giữa ACF của White Noise và ACF của chuỗi AirPassengers:**
 
@@ -308,7 +319,7 @@ Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm t
 
 ![Biểu đồ mùa vụ theo tháng qua từng năm](../exercise_5_visualization/03_monthly_seasonal_plot.png)
 
-- **Insight rút ra**: Các đường biểu diễn của 12 năm xếp lớp gần như song song từ dưới lên trên và giữ nguyên cùng một hình dáng qua mọi năm — khẳng định pha mùa vụ ổn định tuyệt đối, trong đó nhu cầu bay bùng nổ vào **Tháng 6–Tháng 8** (đỉnh cao nhất Tháng 7) và chùng xuống rõ rệt vào **Tháng 11 và Tháng 2**.
+- **Insight rút ra**: Các đường biểu diễn của 12 năm xếp lớp giữ nguyên cùng một hình dáng (pha mùa vụ ổn định) nhưng xòe rộng dần ra (fan out) theo thời gian: khoảng cách giữa đường năm sau và năm trước mở rộng dần vì phương sai tăng theo mức (tính chất nhân) của chuỗi. Nhu cầu bay bùng nổ vào **Tháng 6–Tháng 8** (đỉnh cao nhất Tháng 7) và chùng xuống rõ rệt vào **Tháng 11 và Tháng 2**.
 
 **4. Bản đồ nhiệt mùa vụ (`Heatmap month × year`)**
 
@@ -324,6 +335,8 @@ Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm t
 
 ## 7. Kết luận
 
+### 7.1. Trả lời câu hỏi nghiệp vụ
+
 Từ toàn bộ kết quả phân tích ở 6 phần trên, câu trả lời cho câu hỏi nghiệp vụ đặt ra ban đầu là: **CÓ — Tập dữ liệu `AirPassengers` hoàn toàn phù hợp và có nền tảng cấu trúc rất tốt để sử dụng cho bài toán dự báo tổng số hành khách hàng tháng trong 12 tháng tiếp theo.**
 
 Kết luận này được bảo chứng đồng thời bởi 4 trụ cột bằng chứng thực nghiệm:
@@ -334,3 +347,13 @@ Kết luận này được bảo chứng đồng thời bởi 4 trụ cột bằ
 | **Tín hiệu tự tương quan vượt trội** | `ACF(1) = PACF(1) = +0.9480`; `40/40` độ trễ ACF vượt ngưỡng tin cậy 95% (`±0.1633`), cặp `Lag 1` và `Lag 2` (`PACF(2) = -0.2294`) chi phối động lực ngắn hạn mạnh mẽ. | Quá khứ chứa lượng thông tin dự báo rất lớn cho giá trị tương lai trong ngắn hạn và trung hạn. |
 | **Khác biệt bản chất với White Noise** | Khác biệt hoàn toàn so với chuỗi White Noise đối chứng (`1/40` vượt ngưỡng, Ljung–Box `p > 0.05`). | Loại bỏ rủi ro chuỗi biến động ngẫu nhiên không thể dự đoán; mô hình có cấu trúc thực chất để học và ngoại suy. |
 | **Xu hướng & mùa vụ 12 tháng bền vững** | Xu hướng tăng đơn điệu (`Trend Strength = 0.9962`, trung bình năm tăng `3.76` lần); mùa vụ chu kỳ 12 tháng cực mạnh (`Seasonal Strength = 0.9753`), đỉnh cố định Tháng 7–8 và đáy Tháng 11, Tháng 2. | Khung thời gian dự báo **12 tháng tiếp theo** trùng khớp đúng 1 chu kỳ mùa vụ hoàn chỉnh, giúp mô hình nắm bắt chính xác cả đà tăng trưởng lẫn nhịp lên–xuống theo từng tháng trong năm. |
+
+### 7.2. Lưu ý kỹ thuật khi triển khai dự báo 12 tháng tiếp theo
+
+- **Ổn định phương sai trước khi mô hình hóa**: chuỗi có phương sai tăng theo mức (nhân tính), nên biến đổi `log` trước khi fit mô hình để tránh phần dư phình to ở giai đoạn cuối (xem kết luận §4.2: phần dư STL loe rộng dần 1957–1960).
+- **Mô hình đề xuất**: `SARIMA(log(y), order=(p,1,q), seasonal_order=(P,1,Q,12))` sau khi khử trend bằng sai phân và khử mùa vụ bằng sai phân mùa vụ 12; hoặc STL + mô hình phần dư nếu ưu tiên tính diễn giải.
+- **Chọn (p,q,P,Q)**: đọc lại ACF/PACF sau khi sai phân (đừng đọc trên chuỗi gốc vì trend chi phối), và dùng tiêu chí AIC/BIC để so sánh.
+- **Khoảng tin cậy**: ngưỡng `±0.1633` chỉ dùng cho chuỗi gốc 144 điểm; sau khi sai phân, ngưỡng 95% vẫn là `±1.96/√144` nhưng ACF cần được đọc lại trên chuỗi mới.
+- **Phương sai của dự báo 12 bước**: sai số dự báo tích lũy qua các bước (đặc biệt khi có sai phân và sai phân mùa vụ), nên khoảng tin cậy ở tháng 12 sẽ rộng hơn đáng kể so với tháng 1.
+- **Kiểm chứng ngoài mẫu**: giữ lại ít nhất 12 tháng cuối làm hold-out (backtesting) và đánh giá MAE/RMSE/MASE trước khi tin tưởng dự báo 12 tháng tiếp theo; không dùng Interpolation cho dữ liệu tương lai (rò rỉ thông tin).
+- **Phần dư phải gần white noise**: nếu Ljung–Box trên phần dư vẫn có p < 0.05 (như hiện tại với STL), mô hình chưa khai thác hết cấu trúc và các khoảng tin cậy dự báo sẽ bị đánh giá thấp.

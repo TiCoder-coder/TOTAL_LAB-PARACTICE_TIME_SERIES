@@ -4,7 +4,7 @@
 - **Purpose**: Kế hoạch thực hiện Bài tập 1 của Lab 1, ghi lại mục tiêu, các bước, sản phẩm bàn giao và tiêu chí nghiệm thu trước khi bắt tay làm.
 - **Overview Pipeline**: Kaggle API tải dữ liệu → làm sạch bằng pandas → xem trước (head/info/plot) → statsmodels tính ACF/PACF 40 lags → kết luận có số liệu → đóng gói script, notebook đã chạy, test và báo cáo.
 - **Detailed Plan**: §1 Mục tiêu · §2 Phạm vi & dữ liệu · §3 Các bước thực hiện · §4 Sản phẩm bàn giao · §5 Tiêu chí nghiệm thu · §6 Rủi ro & cách xử lý · §7 Trạng thái.
-- **References**: [Kaggle dataset](https://www.kaggle.com/datasets/chirag19/air-passengers), [statsmodels ACF/PACF](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.acf.html), [`../../src/lab/lab_1`](../../../src/lab/lab_1), [`CHƯƠNG 2`](../../../src/lab/lab_1/README.md).
+- **References**: [Kaggle dataset](https://www.kaggle.com/datasets/chirag19/air-passengers), [statsmodels ACF/PACF](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.acf.html), [`../../src/lab/lab_1`](../../../../src/lab/lab_1), [`CHƯƠNG 2`](../../../../src/lab/lab_1/README.md).
 - **Created**: 2026-12-11T18:08:00+07:00
 - **Last Updated**: 2026-12-11T18:08:00+07:00
 
@@ -39,7 +39,7 @@ Không nằm trong phạm vi: các Bài tập 2–6 của Lab 1 (white noise, de
 
 | # | Bước | Chi tiết | Kết quả |
 |---:|---|---|---|
-| 1 | Cấu hình `.env` | Tạo `src/lab/lab_1/.env` chứa `KAGGLE_API_TOKEN`; hướng dẫn ghi tại [`../../../src/lab/lab_1/docs/huong_dan_cap_env.md`](../../../src/lab/lab_1/docs/huong_dan_cap_env.md) | Script đọc được credential, `.env` bị `.gitignore` |
+| 1 | Cấu hình `.env` | Tạo `src/lab/lab_1/.env` chứa `KAGGLE_API_TOKEN`; hướng dẫn ghi tại [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) | Script đọc được credential, `.env` bị `.gitignore` |
 | 2 | Tải dữ liệu | `kagglehub.dataset_download("chirag19/air-passengers")` | `AirPassengers.csv` trong cache Kaggle |
 | 3 | Làm sạch | Chuẩn hóa `Month` về đầu tháng (`MS`), ép kiểu số, bỏ trùng, `asfreq("MS")` | DataFrame 144 dòng, 0 missing |
 | 4 | Lưu trữ | Gốc → `data/raw/`, sạch → `data/processed/`; bản sao nộp bài trong `results/` (vì `data/` bị gitignore) | Các file CSV tương ứng |
@@ -47,20 +47,20 @@ Không nằm trong phạm vi: các Bài tập 2–6 của Lab 1 (white noise, de
 | 6 | Tính ACF/PACF | `acf(..., nlags=40)`, `pacf(..., nlags=40, method="ldb")`; ngưỡng 95% ±1.96/√n | `acf_pacf_40lags.csv`, `02_acf_pacf_40lags.png` |
 | 7 | Kết luận | Định lượng: lag 1 lớn nhất, ACF giảm chậm, đỉnh tại lag 12/24/36 | `summary.json` + mục kết luận trong `REPORT.md` |
 | 8 | Notebook | Thực thi lại toàn bộ quy trình trong notebook, có output + hình inline | `lab1_exercise1_acf_pacf.ipynb` |
-| 9 | Kiểm chứng | Viết test đối chiếu số liệu, dữ liệu, CSV và trạng thái notebook | `test_exercise_1_acf_pacf.py` — 5 tests |
+| 9 | Kiểm chứng | Viết test đối chiếu số liệu, dữ liệu, CSV và trạng thái notebook | `test_lab1_deliverables.py` — 5 tests |
 
 ## 4. Sản phẩm bàn giao
 
-Tất cả nằm trong [`../../../src/lab/lab_1`](../../../src/lab/lab_1):
+Tất cả nằm trong [`../../../src/lab/lab_1`](../../../../src/lab/lab_1):
 
-- Script: [`exercise_1_acf_pacf.py`](../../../src/lab/lab_1/src/exercise_1_acf_pacf.py)
-- Notebook đã thực thi: [`lab1_exercise1_acf_pacf.ipynb`](../../../src/lab/lab_1/notebook/lab1_exercise1_acf_pacf.ipynb)
-- Báo cáo kết quả: [`REPORT.md`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md)
-- Bảng ACF/PACF: [`acf_pacf_40lags.csv`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/acf_pacf_40lags.csv)
-- Tóm tắt số liệu: [`summary.json`](../../../src/lab/lab_1/results/exercise_1_acf_pacf/summary.json)
+- Script: [`src/README.md`](../../../../src/lab/lab_1/src/README.md) (`autocorrelation.py`, `visualization.py`, `artifact_io.py`, ...)
+- Notebook đã thực thi: [`01_acf_pacf.ipynb`](../../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb)
+- Báo cáo kết quả: [`REPORT.md`](../../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md)
+- Bảng ACF/PACF: [`acf_pacf_40lags.csv`](../../../../src/lab/lab_1/results/exercise_1_acf_pacf/acf_pacf_40lags.csv)
+- Tóm tắt số liệu: [`summary.json`](../../../../src/lab/lab_1/results/exercise_1_acf_pacf/summary.json)
 - Hình: `01_airpassengers_timeseries.png`, `02_acf_pacf_40lags.png`
-- Tài liệu: [`data.md`](../../../src/lab/lab_1/docs/data.md), [`audit_code.md`](../../../src/lab/lab_1/docs/audit_code.md), [`huong_dan_cap_env.md`](../../../src/lab/lab_1/docs/huong_dan_cap_env.md)
-- Test: [`test_exercise_1_acf_pacf.py`](../../../src/lab/lab_1/__tests__/test_exercise_1_acf_pacf.py)
+- Tài liệu: [`DATA_DESCRIPTION.md`](../../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`AUDIT_REPORT.md`](../../../../docs/description&report/lab1/AUDIT_REPORT.md), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md)
+- Test: [`test_lab1_deliverables.py`](../../../../src/lab/lab_1/__tests__/test_lab1_deliverables.py)
 
 ## 5. Tiêu chí nghiệm thu
 
@@ -87,5 +87,5 @@ Kết quả chốt (đã kiểm chứng lại): ACF(1) = PACF(1) = 0.948, ngư�
 
 - [x] Kế hoạch được ghi nhận.
 - [x] Các bước 1–9 hoàn thành.
-- [x] Nghiệm thu đạt (xem [`audit_code.md`](../../../src/lab/lab_1/docs/audit_code.md)).
+- [x] Nghiệm thu đạt (xem [`AUDIT_REPORT.md`](../../../../docs/description&report/lab1/AUDIT_REPORT.md)).
 - [ ] Commit và nộp trước deadline 21h ngày 11/12/2026.
