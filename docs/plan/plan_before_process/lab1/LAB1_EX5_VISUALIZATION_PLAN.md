@@ -42,7 +42,7 @@
 | `src/lab/lab_1/__tests__/test_exercise_5_deliverables.py` | 11 integration test cho artifact Bài 5 |
 | `src/lab/lab_1/notebook/README.md`, `src/lab/lab_1/src/README.md`, `src/lab/lab_1/__tests__/README.md`, `src/lab/lab_1/README.md` | Cập nhật danh mục/trạng thái Bài 5 |
 | `docs/plan/plan_overview/lab1/LAB1-PLAN.MD`, file này | Cập nhật trạng thái Bài 5 |
-| `docs/description&report/lab1/AUDIT_REPORT.md` | Thêm mục kiểm định Bài 5 |
+| `docs/description&report/labs/lab1/AUDIT_REPORT.md` | Thêm mục kiểm định Bài 5 |
 
 ### 3.3 Files tuyệt đối không thay đổi
 

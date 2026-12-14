@@ -37,9 +37,9 @@
 
 | Hạng mục | Quy ước đã thống nhất |
 |---|---|
-| **Dataset dùng chung** | Toàn bộ Lab 1 (Bài 1–6) sử dụng chung một tập dữ liệu theo tháng **`AirPassengers`** (tải cache-first qua Kaggle API trong [`data_loader.py`](../../../../src/lab/lab_1/src/data_loader.py); đặc tả tại [`DATA_DESCRIPTION.md`](../../../../docs/description&report/lab1/DATA_DESCRIPTION.md)). |
+| **Dataset dùng chung** | Toàn bộ Lab 1 (Bài 1–6) sử dụng chung một tập dữ liệu theo tháng **`AirPassengers`** (tải cache-first qua Kaggle API trong [`data_loader.py`](../../../../src/lab/lab_1/src/data_loader.py); đặc tả tại [`DATA_DESCRIPTION.md`](../../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md)). |
 | **Tính độc lập khi làm việc** | Các bài tập 1–5 không phụ thuộc kết quả phân tích lẫn nhau nên được thực hiện **độc lập, song song** (cùng dùng chung nguồn dữ liệu `AirPassengers`). |
-| **Hướng dẫn cấu hình `.env`** | Tham khảo [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) khi tải dữ liệu qua Kaggle API. |
+| **Hướng dẫn cấu hình `.env`** | Tham khảo [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) khi tải dữ liệu qua Kaggle API. |
 | **Deadline nhóm thực hành (Bài 1–5)** | **21:00 — 11/12/2026** |
 | **Deadline báo cáo tổng hợp (Bài 6)** | **21:00 — 12/12/2026** |
 
@@ -235,7 +235,7 @@ Bản cài đặt Bài 1 trong [`src/lab/lab_1/`](../../../../src/lab/lab_1/READ
 
 1. **Tách script đơn khối sang thư viện hạ tầng `src/`**: Đã xóa `src/exercise_1_acf_pacf.py`, chuyển logic thành 5 module tái sử dụng ([`config_loader.py`](../../../../src/lab/lab_1/src/config_loader.py), [`data_loader.py`](../../../../src/lab/lab_1/src/data_loader.py), [`autocorrelation.py`](../../../../src/lab/lab_1/src/autocorrelation.py), [`visualization.py`](../../../../src/lab/lab_1/src/visualization.py), [`artifact_io.py`](../../../../src/lab/lab_1/src/artifact_io.py)) kèm cấu hình trung tâm [`config/config.yaml`](../../../../src/lab/lab_1/config/config.yaml).
 2. **Chuẩn hóa notebook theo `NN_<purpose>.ipynb`**: Đã chuyển sang [`notebook/01_acf_pacf.ipynb`](../../../../src/lab/lab_1/notebook/01_acf_pacf.ipynb) tuân thủ [`NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md) và [`NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md).
-3. **Chuẩn hóa tài liệu `docs/` theo `UPPER_SNAKE_CASE.md`**: Đã chuyển sang [`DATA_DESCRIPTION.md`](../../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) và [`AUDIT_REPORT.md`](../../../../docs/description&report/lab1/AUDIT_REPORT.md).
+3. **Chuẩn hóa tài liệu `docs/` theo `UPPER_SNAKE_CASE.md`**: Đã chuyển sang [`DATA_DESCRIPTION.md`](../../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) và [`AUDIT_REPORT.md`](../../../../docs/description&report/labs/lab1/AUDIT_REPORT.md).
 4. **Không nhân bản dữ liệu thô trong `results/`**: Giữ `AirPassengers.csv` tại `data/raw/` và `AirPassengers_clean.csv` tại `data/processed/` làm nguồn dùng chung; giữ nguyên [`REPORT.md`](../../../../src/lab/lab_1/results/exercise_1_acf_pacf/REPORT.md).
 
 ---

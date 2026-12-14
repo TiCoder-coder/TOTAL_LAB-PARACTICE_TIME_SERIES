@@ -446,7 +446,9 @@ TOTAL_LAB-PARACTICE_TIME_SERIES/
 │   │   ├── README.md
 │   │   └── adr/                 ADR-001 .. ADR-006
 │   ├── agent-signatures/        Agent acknowledgements and archive
-│   ├── description&report/lab1/ DATA_DESCRIPTION, ENV_SETUP_GUIDE, AUDIT_REPORT
+│   ├── description&report/
+│   │   ├── labs/lab1/ .. lab4/  DATA_DESCRIPTION, ENV_SETUP_GUIDE, AUDIT_REPORT + Lab slide deck
+│   │   └── presentations/       Topic presentation decks (HTML)
 │   ├── plan/
 │   │   ├── plan_overview/lab1/  LAB1-PLAN.MD
 │   │   ├── plan_before_process/lab1/  Per-exercise plans
@@ -582,7 +584,7 @@ cp src/lab/lab_1/.env.example src/lab/lab_1/.env
 # Then edit .env and set KAGGLE_API_TOKEN
 ```
 
-See [ENV_SETUP_GUIDE.md](docs/description&report/lab1/ENV_SETUP_GUIDE.md) for the detailed Kaggle token procedure. The `.env` file is gitignored and must never be committed.
+See [ENV_SETUP_GUIDE.md](docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) for the detailed Kaggle token procedure. The `.env` file is gitignored and must never be committed.
 
 ### 6.4 Repository acquisition
 

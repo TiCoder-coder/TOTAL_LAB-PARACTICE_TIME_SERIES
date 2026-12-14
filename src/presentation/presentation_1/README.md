@@ -30,7 +30,7 @@ python src/train.py
 python src/lab1_recap.py
 ```
 
-`train.py` huấn luyện 4 cấu hình × 5 seed, ghi kết quả vào `results/part_1_lstm_transformer/` và vẽ hình. Dữ liệu `AirPassengers` lấy qua loader của Lab 1 (cache `src/lab/lab_1/data/`; máy mới cần cấu hình Kaggle theo [ENV_SETUP_GUIDE.md](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md)).
+`train.py` huấn luyện 4 cấu hình × 5 seed, ghi kết quả vào `results/part_1_lstm_transformer/` và vẽ hình. Dữ liệu `AirPassengers` lấy qua loader của Lab 1 (cache `src/lab/lab_1/data/`; máy mới cần cấu hình Kaggle theo [ENV_SETUP_GUIDE.md](../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md)).
 
 Test (từ gốc repo): `pytest src/lab/lab_1 src/presentation`.
 

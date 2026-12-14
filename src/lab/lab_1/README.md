@@ -78,9 +78,9 @@
 <div align="center">
 
 [Lab Plan](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD) &nbsp;·&nbsp;
-[Data Description](../../../docs/description&report/lab1/DATA_DESCRIPTION.md) &nbsp;·&nbsp;
-[Environment Setup](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) &nbsp;·&nbsp;
-[Audit Report](../../../docs/description&report/lab1/AUDIT_REPORT.md) &nbsp;·&nbsp;
+[Data Description](../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md) &nbsp;·&nbsp;
+[Environment Setup](../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) &nbsp;·&nbsp;
+[Audit Report](../../../docs/description&report/labs/lab1/AUDIT_REPORT.md) &nbsp;·&nbsp;
 [Source Modules](src/README.md) &nbsp;·&nbsp;
 [Notebooks](notebook/README.md) &nbsp;·&nbsp;
 [Results](results/exercise_1_acf_pacf/REPORT.md) &nbsp;·&nbsp;
@@ -97,7 +97,7 @@
 | **Purpose** | Tài liệu tổng quan duy nhất của Lab 1: mô tả bài toán, kiến trúc phân tầng, cấu trúc thư mục, cách cài đặt/chạy/kiểm thử, ví dụ vào–ra, kết quả đã đo, giới hạn và hướng cải tiến. |
 | **Overview Pipeline** | [`config/config.yaml`](config/config.yaml) → hạ tầng tái sử dụng [`src/`](src/README.md) → notebook trình bày [`notebook/`](notebook/README.md) → artifact chuẩn hóa `results/` → kiểm thử 4 tầng. |
 | **Detailed Plan** | §1 Project overview · §2 Problem statement · §3 Main features · §4 System architecture · §5 Folder structure · §6 Installation/Run/Test · §7 Example in–out · §8 Results · §9 Limitation · §10 Feature improvements. |
-| **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/lab1/AUDIT_REPORT.md). |
+| **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/labs/lab1/AUDIT_REPORT.md). |
 | **Created** | 2026-12-10T21:50:00+07:00 |
 | **Last Updated** | 2026-12-12T20:04:36+07:00 |
 | **Status** | `[STATUS: COMPLETED]` |
@@ -531,7 +531,7 @@ src/lab/lab_1/
     └── test_exercise_5_deliverables.py
 ```
 
-> Tài liệu đặc tả dữ liệu, hướng dẫn `.env` và báo cáo kiểm định nằm ở `docs/description&report/lab1/` (cấp repository).
+> Tài liệu đặc tả dữ liệu, hướng dẫn `.env` và báo cáo kiểm định nằm ở `docs/description&report/labs/lab1/` (cấp repository).
 
 ### 5.3 Directory Responsibilities
 
@@ -597,7 +597,7 @@ src/lab/lab_1/
     <tr><td align="left">01</td><td align="left">Create virtual environment</td><td align="left"><code>python -m venv venv</code></td></tr>
     <tr><td align="left">02</td><td align="left">Activate environment</td><td align="left"><code>source venv/bin/activate</code></td></tr>
     <tr><td align="left">03</td><td align="left">Install dependencies</td><td align="left"><a href="requirements.txt">requirements.txt</a> (7 packages)</td></tr>
-    <tr><td align="left">04</td><td align="left">Prepare dataset access (optional)</td><td align="left"><code>.env.example</code> + <a href="../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md">ENV_SETUP_GUIDE.md</a></td></tr>
+    <tr><td align="left">04</td><td align="left">Prepare dataset access (optional)</td><td align="left"><code>.env.example</code> + <a href="../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md">ENV_SETUP_GUIDE.md</a></td></tr>
     <tr><td align="left">05</td><td align="left">Run notebooks</td><td align="left"><a href="notebook/README.md">notebook/</a></td></tr>
     <tr><td align="left">06</td><td align="left">Run tests</td><td align="left"><code>pytest src/lab/lab_1 -q</code></td></tr>
   </tbody>
@@ -618,7 +618,7 @@ pip install -r src/lab/lab_1/requirements.txt
 
 ```bash
 cp src/lab/lab_1/.env.example src/lab/lab_1/.env
-# Điền KAGGLE_API_TOKEN theo docs/description&report/lab1/ENV_SETUP_GUIDE.md
+# Điền KAGGLE_API_TOKEN theo docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md
 ```
 
 Nếu `src/lab/lab_1/data/raw/AirPassengers.csv` đã có sẵn, hệ thống đọc trực tiếp, không gọi mạng.
