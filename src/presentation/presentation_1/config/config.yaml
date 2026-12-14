@@ -1,0 +1,109 @@
+lab1:
+  lab_dir: "../../lab/lab_1"
+
+paths:
+  results_dir: "results"
+  part1_subdir: "part_1_lstm_transformer"
+  part2_subdir: "part_2_lab1_recap"
+  checkpoints_subdir: "checkpoints"
+  live_demo_subdir: "live_demo"
+
+data:
+  input_window: 24
+  horizon: 12
+  test_months: 12
+  seasonal_period: 12
+  rolling_window: 12
+
+features:
+  univariate: ["passengers"]
+  multivariate: ["passengers", "month_sin", "month_cos", "year", "rolling_mean_12"]
+
+training:
+  seeds: [42, 43, 44, 45, 46]
+  headline_seed: 42
+  epochs: 200
+  batch_size: 16
+  learning_rate: 0.003
+  weight_decay: 0.0
+  grad_clip: 1.0
+
+models:
+  lstm:
+    hidden_size: 32
+    num_layers: 1
+    dropout: 0.0
+  transformer:
+    d_model: 32
+    nhead: 4
+    num_layers: 2
+    dim_feedforward: 64
+    dropout: 0.1
+    max_len: 512
+
+benchmark:
+  window_lengths: [24, 48, 96, 192, 384]
+  batch_size: 16
+  warmup: 3
+  repeats: 20
+
+visualization:
+  dpi: 300
+  figsize_forecast: [18.0, 6.6]
+  figsize_metrics: [17.0, 7.0]
+  figsize_training: [11.0, 7.0]
+  figsize_gates: [18.0, 11.5]
+  figsize_attention: [21.0, 7.0]
+  figsize_cost: [16.0, 6.6]
+  figsize_diagram: [19.0, 10.6]
+  colors:
+    lstm: "#0F4D92"
+    transformer: "#B64342"
+    naive: "#CFCECE"
+    naive_line: "#767676"
+    actual: "#272727"
+    teal: "#42949E"
+    violet: "#9A4D8E"
+  sequential_cmap_lstm: "Blues"
+  sequential_cmap_transformer: "Reds"
+
+part2:
+  final_report: "exercise_6_final_report/LAB1-REPORT.MD"
+  conclusion_heading: "## 7. Kết luận"
+  live_check_lags: [1, 12]
+  exercises:
+    - key: "exercise_1_acf_pacf"
+      title: "Bài 1: ACF và PACF"
+      figures: ["02_acf_pacf_40lags.png"]
+      findings:
+        - {label: "Số quan sát", path: "n_observations"}
+        - {label: "Ngưỡng tin cậy 95%", path: "confidence_bound_95pct"}
+        - {label: "ACF lag 1", path: "acf_lag1"}
+        - {label: "ACF lag 12", path: "acf_lag12"}
+        - {label: "Số lag ACF vượt ngưỡng (trên 40)", path: "n_significant_acf_of_40"}
+    - key: "exercise_2_white_noise"
+      title: "Bài 2: White noise"
+      figures: ["03_acf_comparison_wn_vs_airpassengers.png"]
+      findings:
+        - {label: "White noise: số lag vượt ngưỡng (trên 40)", path: "white_noise.n_lags_outside"}
+        - {label: "AirPassengers: số lag vượt ngưỡng (trên 40)", path: "airpassengers.n_lags_outside"}
+    - key: "exercise_3_decomposition"
+      title: "Bài 3: Phân rã chuỗi"
+      figures: ["01_stl_decomposition.png"]
+      findings:
+        - {label: "Trend strength (STL)", path: "methods.stl_raw.strengths.trend_strength"}
+        - {label: "Seasonal strength (STL)", path: "methods.stl_raw.strengths.seasonal_strength"}
+        - {label: "Hệ số tăng trung bình năm cuối so với năm đầu", path: "observed_yearly_growth.mean_growth_ratio"}
+    - key: "exercise_4_data_quality"
+      title: "Bài 4: Chất lượng dữ liệu"
+      figures: ["02_imputation_comparison.png", "06_before_after_treatment.png"]
+      findings:
+        - {label: "MAE điền khuyết Forward-fill", path: "imputation.Forward-fill.mae"}
+        - {label: "MAE điền khuyết Interpolation", path: "imputation.Interpolation.mae"}
+    - key: "exercise_5_visualization"
+      title: "Bài 5: Trực quan hóa"
+      figures: ["02_rolling_mean_std_w12.png", "04_seasonality_heatmap_month_year.png"]
+      findings:
+        - {label: "Tháng đỉnh mùa vụ", path: "seasonality.peak_month"}
+        - {label: "Tháng đáy mùa vụ", path: "seasonality.lowest_month"}
+        - {label: "Hệ số tăng xu hướng", path: "trend.growth_ratio"}
