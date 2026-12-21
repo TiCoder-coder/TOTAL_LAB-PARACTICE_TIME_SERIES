@@ -76,7 +76,7 @@ Khi tiếp nhận bộ dữ liệu gốc, bảng dữ liệu gồm **144 bản g
 | Trường thông tin gốc | Dạng dữ liệu ban đầu | Số bản ghi hợp lệ | Ý nghĩa thực tế |
 |---|---|---:|---|
 | `Month` | Văn bản năm–tháng (`YYYY-MM`) | `144 / 144` | Thời điểm tháng ghi nhận số liệu (từ `1949-01` đến `1960-12`) |
-| `#Passengers` | Số nguyên | `144 / 144` | Tổng số lượng hành khách trong tháng (đơn vị: nghìn lượt hành khách) |
+| `#Passengers` | Số nguyên | `144 / 144` | Tổng số lượng hành khách trong tháng (đơn vị: lượt hành khách) |
 
 5 bản ghi đầu tiên của tập dữ liệu gốc:
 
@@ -92,7 +92,7 @@ Thống kê mô tả tổng quát trên dữ liệu gốc:
 
 | Chỉ tiêu | Số quan sát | Trung bình | Độ lệch chuẩn | Nhỏ nhất (`1949-11`) | Tứ phân vị 25% | Trung vị (50%) | Tứ phân vị 75% | Lớn nhất (`1960-07`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Số hành khách (nghìn lượt)** | 144 | 280.30 | 119.97 | 104.00 | 180.00 | 265.50 | 360.50 | 622.00 |
+| **Số hành khách (lượt)** | 144 | 280.30 | 119.97 | 104.00 | 180.00 | 265.50 | 360.50 | 622.00 |
 
 **Kết luận sơ bộ về hiện trạng tập dữ liệu gốc:**
 
@@ -109,7 +109,7 @@ Khảo sát sâu hơn phân phối đơn biến của lượng hành khách hàn
 | Chỉ tiêu phân phối đơn biến | Giá trị ghi nhận | Nhận định |
 |---|---:|---|
 | **Trung bình so với Trung vị** | `280.30` so với `265.50` | Trung bình lớn hơn trung vị, đuôi phân phối kéo về phía giá trị cao |
-| **Khoảng tứ phân vị (IQR = Q75 − Q25)** | `180.50` (`180.00` – `360.50`) | 50% số tháng ở vùng giữa trải trên biên độ rộng 180.5 nghìn lượt |
+| **Khoảng tứ phân vị (IQR = Q75 − Q25)** | `180.50` (`180.00` – `360.50`) | 50% số tháng ở vùng giữa trải trên biên độ rộng 180.5 lượt |
 | **Hệ số biến thiên (CV)** | `42.80%` | Mức độ biến động tổng thể lớn so với giá trị trung bình |
 | **Hệ số bất đối xứng (Skewness)** | `+0.5832` | Phân phối lệch phải rõ rệt |
 | **Độ nhọn (Kurtosis)** | `-0.3649` | Phân phối bẹt và trải rộng, không tập trung nhọn quanh một mức đơn lẻ |
@@ -118,7 +118,7 @@ Khảo sát sâu hơn phân phối đơn biến của lượng hành khách hàn
 ![Phân phối đơn biến của số lượng hành khách](../exercise_1_acf_pacf/00_passengers_univariate_distribution.png)
 
 **Kết luận từ phân tích đơn biến và cơ sở cho bước tiền xử lý:**
-- Biểu đồ tần suất và đường mật độ cho thấy số lượng hành khách có **phân phối lệch phải và trải rộng**: mật độ quan sát tập trung dày hơn ở ngưỡng thấp–trung bình (`150–320` nghìn lượt) và vươn dài về nhóm các tháng cao điểm (`500–622` nghìn lượt).
+- Biểu đồ tần suất và đường mật độ cho thấy số lượng hành khách có **phân phối lệch phải và trải rộng**: mật độ quan sát tập trung dày hơn ở ngưỡng thấp–trung bình (`150–320` lượt) và vươn dài về nhóm các tháng cao điểm (`500–622` lượt).
 
 - Trên biểu đồ hộp (Boxplot), toàn bộ 144 quan sát đều nằm gọn trong phạm vi hợp lệ theo quy tắc tứ phân vị (`0` ngoại lệ tách rời). Điều này xác nhận các giá trị lớn không phải nhiễu hay lỗi ghi chép đơn lẻ mà phản ánh sự dịch chuyển quy mô vận chuyển hành khách qua các năm.
 

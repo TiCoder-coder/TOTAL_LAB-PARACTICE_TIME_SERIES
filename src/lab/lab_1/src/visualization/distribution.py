@@ -50,7 +50,7 @@ def plot_univariate_distribution(
         label=f"Trung vị ({median_val:.2f})",
     )
     ax_hist.set_title("Phân phối đơn biến của số lượng hành khách (Histogram & KDE)")
-    ax_hist.set_xlabel("Số lượng hành khách (nghìn lượt)")
+    ax_hist.set_xlabel("Số lượng hành khách (lượt)")
     ax_hist.set_ylabel("Mật độ xác suất")
     ax_hist.grid(alpha=0.25)
     ax_hist.legend(loc="upper right", fontsize=8.3)
@@ -67,7 +67,7 @@ def plot_univariate_distribution(
     )
     ax_box.scatter([mean_val], [1], color="#c0392b", zorder=5, s=42, label="Trung bình")
     ax_box.set_title("Biểu đồ hộp (Boxplot) kiểm tra độ trải & ngoại lệ IQR")
-    ax_box.set_xlabel("Số lượng hành khách (nghìn lượt)")
+    ax_box.set_xlabel("Số lượng hành khách (lượt)")
     ax_box.set_yticks([1])
     ax_box.set_yticklabels(["Passengers"])
     ax_box.grid(axis="x", alpha=0.25)

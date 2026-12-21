@@ -81,7 +81,7 @@ def plot_forecast_comparison(
         ax.xaxis.set_major_locator(MonthLocator(interval=6))
         ax.xaxis.set_major_formatter(DateFormatter("%Y-%m"))
         ax.tick_params(axis="x", rotation=30)
-    axes[0].set_ylabel("Hành khách (nghìn)")
+    axes[0].set_ylabel("Hành khách (lượt)")
     axes[1].legend(loc="upper left", fontsize=14)
     fig.tight_layout(pad=2)
     return fig
@@ -122,7 +122,7 @@ def plot_metrics(aggregate: pd.DataFrame, single_seed: pd.DataFrame, settings: d
             [f"{MODEL_LABELS[m]}\n{VARIANT_LABELS[v]}" if m != "seasonal_naive" else "Seasonal\nnaive" for m, v in order],
             fontsize=14,
         )
-        ax.set_ylabel(f"{title} trên 12 tháng test (nghìn hành khách)")
+        ax.set_ylabel(f"{title} trên 12 tháng test (lượt hành khách)")
     axes[1].scatter([], [], marker="D", s=120, color="white", edgecolor=TEXT_PRIMARY, linewidth=2.2, label="Seed 42")
     axes[1].errorbar([], [], yerr=[], color=TEXT_PRIMARY, capsize=6, linewidth=2.2, label="Trung bình ± độ lệch mẫu (5 seed)")
     handles, legend_labels = axes[1].get_legend_handles_labels()
