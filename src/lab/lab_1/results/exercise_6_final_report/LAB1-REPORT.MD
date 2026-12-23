@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Mô tả dataset · §2 ACF/PACF · §3 White noise · §4 Phân rã · §5 Chất lượng dữ liệu · §6 Trực quan hóa · §7 Kết luận (7.1 trả lời câu hỏi nghiệp vụ, 7.2 lưu ý kỹ thuật khi triển khai dự báo).
 - **References**: [MD_CONVENTION.md](../../../../../.agents/rules/MD_CONVENTION.md), [exercise_1 REPORT](../exercise_1_acf_pacf/REPORT.md), [exercise_2 REPORT](../exercise_2_white_noise/REPORT.md), [exercise_3 REPORT](../exercise_3_decomposition/REPORT.md), [exercise_4 REPORT](../exercise_4_data_quality/REPORT.md), [exercise_5 REPORT](../exercise_5_visualization/REPORT.md).
 - **Created**: 2026-12-12T20:08:40+07:00
-- **Last Updated**: 2026-12-12T23:35:00+07:00
+- **Last Updated**: 2026-12-23T21:14:00+07:00
 
 ---
 
@@ -190,6 +190,10 @@ Từ biểu đồ và bảng số liệu ở trên, ba đặc tính cốt lõi c
 
    - Sự lặp lại chính xác sau mỗi 12 độ trễ chứng minh nhu cầu vận chuyển hành khách vận động theo chu kỳ mùa vụ hàng năm ổn định (tháng cao điểm hoặc thấp điểm của năm nay có sự tương đồng mạnh với đúng tháng đó của các năm trước).
 
+4. **Lag nào quan trọng nhất? — Lag 1 và Lag 13**:
+   - **`Lag 1`** là độ trễ quan trọng nhất (`ACF(1) = +0.9480`, `PACF(1) = +0.9480`), thể hiện quán tính trực tiếp mạnh nhất từ tháng liền trước lên tháng hiện tại.
+   - **`Lag 13`** là độ trễ quan trọng nổi bật kế tiếp: trên PACF, sau khi loại bỏ ảnh hưởng bắc cầu của các tháng trung gian, `PACF(13) = -0.5397` đạt biên độ tuyệt đối lớn thứ hai toàn chuỗi (`|-0.5397| > 0.1633`), phản ánh tác động điều chỉnh trực tiếp mạnh ngay sau mốc chu kỳ 1 năm (`Lag 12`), đồng thời `ACF(13) = +0.7127` vẫn duy trì mức tương quan tổng hợp cao.
+
 ## 3. Kiểm tra white noise
 
 ### 3.1. Khởi tạo dữ liệu White Noise
@@ -345,7 +349,7 @@ Kết luận này được bảo chứng đồng thời bởi 4 trụ cột bằ
 | Cơ sở đánh giá | Bằng chứng tổng hợp từ Báo cáo (Mục 1–6) | Ý nghĩa đối với bài toán dự báo 12 tháng |
 |---|---|---|
 | **Chất lượng & độ toàn vẹn dữ liệu** | `144` tháng liên tục (`1949-01` → `1960-12`), `0` giá trị khuyết, `0` mốc trùng lặp, `0` ngoại lệ lỗi dữ liệu (`IQR`); phương pháp `Interpolation` khôi phục khoảng trống tốt nhất (`MAE = 16.56`) nếu phát sinh thiếu hụt. | Dữ liệu sạch, đều đặn trên trục thời gian hàng tháng, không cần loại bỏ hay chỉnh sửa bất thường sai lệch nào trước khi mô hình hóa. |
-| **Tín hiệu tự tương quan vượt trội** | `ACF(1) = PACF(1) = +0.9480`; `40/40` độ trễ ACF vượt ngưỡng tin cậy 95% (`±0.1633`), cặp `Lag 1` và `Lag 2` (`PACF(2) = -0.2294`) chi phối động lực ngắn hạn mạnh mẽ. | Quá khứ chứa lượng thông tin dự báo rất lớn cho giá trị tương lai trong ngắn hạn và trung hạn. |
+| **Tín hiệu tự tương quan vượt trội** | `ACF(1) = PACF(1) = +0.9480`; `40/40` độ trễ ACF vượt ngưỡng tin cậy 95% (`±0.1633`), hai độ trễ trọng tâm `Lag 1` (`+0.9480`) và `Lag 13` (`PACF(13) = -0.5397`, `ACF(13) = +0.7127`) chi phối mạnh mẽ động lực liên tháng và điều chỉnh sau chu kỳ năm. | Quá khứ chứa lượng thông tin dự báo rất lớn cho giá trị tương lai trong ngắn hạn và trung hạn. |
 | **Khác biệt bản chất với White Noise** | Khác biệt hoàn toàn so với chuỗi White Noise đối chứng (`1/40` vượt ngưỡng, Ljung–Box `p > 0.05`). | Loại bỏ rủi ro chuỗi biến động ngẫu nhiên không thể dự đoán; mô hình có cấu trúc thực chất để học và ngoại suy. |
 | **Xu hướng & mùa vụ 12 tháng bền vững** | Xu hướng tăng đơn điệu (`Trend Strength = 0.9961` trên STL log, trung bình năm tăng `3.76` lần); mùa vụ chu kỳ 12 tháng cực mạnh (`Seasonal Strength = 0.9593`), đỉnh cố định Tháng 7–8 và đáy Tháng 11, Tháng 2. | Khung thời gian dự báo **12 tháng tiếp theo** trùng khớp đúng 1 chu kỳ mùa vụ hoàn chỉnh, giúp mô hình nắm bắt chính xác cả đà tăng trưởng lẫn nhịp lên–xuống theo từng tháng trong năm. |
 

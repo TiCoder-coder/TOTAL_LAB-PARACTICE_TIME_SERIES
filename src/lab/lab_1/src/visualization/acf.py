@@ -95,14 +95,16 @@ def plot_acf_pacf_panel(
                 label="Vượt ngưỡng tin cậy 95% (có ý nghĩa)",
             )
 
-        ax.scatter(
-            [1, 2],
-            [lag_values[0], lag_values[1]],
-            color="#117864",
-            s=52,
-            zorder=5,
-            label="Độ trễ trọng tâm (Lag 1 & Lag 2)",
-        )
+        focus_lags = [k for k in (1, 13) if k <= max_lags]
+        if focus_lags:
+            ax.scatter(
+                focus_lags,
+                [lag_values[k - 1] for k in focus_lags],
+                color="#117864",
+                s=52,
+                zorder=5,
+                label="Độ trễ trọng tâm (Lag 1 & Lag 13)",
+            )
 
         if mark_seasonal_peaks:
             ax.annotate(
@@ -113,14 +115,15 @@ def plot_acf_pacf_panel(
                 fontweight="bold",
                 color="#117864",
             )
-            ax.annotate(
-                f"Lag 2 ({lag_values[1]:.3f})",
-                xy=(2, lag_values[1]),
-                xytext=(3.2, lag_values[1] - 0.05),
-                fontsize=8.3,
-                fontweight="bold",
-                color="#117864",
-            )
+            if max_lags >= 13:
+                ax.annotate(
+                    f"Lag 13 ({lag_values[12]:.3f})",
+                    xy=(13, lag_values[12]),
+                    xytext=(13.8, lag_values[12] - 0.07),
+                    fontsize=8.3,
+                    fontweight="bold",
+                    color="#117864",
+                )
             for k in (12, 24, 36):
                 if k <= max_lags:
                     v = lag_values[k - 1]
@@ -140,14 +143,15 @@ def plot_acf_pacf_panel(
                 fontweight="bold",
                 color="#117864",
             )
-            ax.annotate(
-                f"Lag 2 ({lag_values[1]:.3f})",
-                xy=(2, lag_values[1]),
-                xytext=(3.2, lag_values[1] - 0.06),
-                fontsize=8.3,
-                fontweight="bold",
-                color="#117864",
-            )
+            if max_lags >= 13:
+                ax.annotate(
+                    f"Lag 13 ({lag_values[12]:.3f})",
+                    xy=(13, lag_values[12]),
+                    xytext=(13.8, lag_values[12] - 0.03),
+                    fontsize=8.3,
+                    fontweight="bold",
+                    color="#117864",
+                )
 
         ax.set_title(title, fontsize=10.8, fontweight="bold")
         ax.set_ylabel(ylabel)
