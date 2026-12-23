@@ -140,7 +140,7 @@ docs/rule_for_human&AI/architecture_rule/architecture_rule.md
 docs/architecture/README.md
 docs/architecture/adr/README.md
 src/lab/lab_1/README.md
-docs/description&report/lab1/AUDIT_REPORT.md
+docs/description&report/labs/lab1/AUDIT_REPORT.md
 ```
 
 **Signature:** `Main Agent (Cursor) — TOTAL_LAB-PARACTICE_TIME_SERIES — 2026-12-11`

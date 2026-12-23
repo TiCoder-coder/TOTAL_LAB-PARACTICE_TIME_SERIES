@@ -1,0 +1,18 @@
+{
+  "exercise": "presentation_1_part_2_lab1_recap",
+  "source": "src/lab/lab_1/results",
+  "n_findings": 15,
+  "live_acf_check": {
+    "n_observations": 144,
+    "confidence_bound_live": 0.1633,
+    "confidence_bound_stored": 0.1633,
+    "acf_lag1_live": 0.948,
+    "acf_lag1_stored": 0.948,
+    "acf_lag12_live": 0.7604,
+    "acf_lag12_stored": 0.7604,
+    "matches_stored_summary": true
+  },
+  "final_report": "exercise_6_final_report/LAB1-REPORT.MD",
+  "final_conclusion": "Từ toàn bộ kết quả phân tích ở 6 phần trên, câu trả lời cho câu hỏi nghiệp vụ đặt ra ban đầu là: **CÓ — Tập dữ liệu `AirPassengers` hoàn toàn phù hợp và có nền tảng cấu trúc rất tốt để sử dụng cho bài toán dự báo tổng số hành khách hàng tháng trong 12 tháng tiếp theo.**",
+  "generated_at": "2026-12-13T08:52:03+07:00"
+}

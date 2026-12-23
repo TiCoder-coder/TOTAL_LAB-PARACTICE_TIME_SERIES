@@ -4,7 +4,7 @@
 - **Purpose**: Chốt phần dùng lại, phần viết mới và phần sửa file chung trước khi code.
 - **Overview Pipeline**: Đọc commit refactor, chạy test của nó làm mốc (15 test qua), chạy thử hàm ACF mới, rồi lập kế hoạch này.
 - **Detailed Plan**: §1 Dùng lại; §2 Viết mới; §3 Sửa file chung; §4 Kiểm chứng; §5 Giả định và rủi ro; §6 Duyệt và nhật ký.
-- **References**: [LAB1-PLAN.MD](../../plan_overview/lab1/LAB1-PLAN.MD), [config.yaml](../../../../src/lab/lab_1/config/config.yaml), [rule_code.md](../../../rule_for_human&AI/rule_code/rule_code.md), NumPy, statsmodels.
+- **References**: [LAB1-PLAN.MD](../../plan_overview/lab1/LAB1-PLAN.MD), [config.yaml](../../../../src/lab/lab_1/config/config.yaml), [rule_code.md](<../../rule_for_human&AI/rule_code/rule_code.md>), NumPy, statsmodels.
 - **Created**: 2026-12-11T10:18:38+07:00
 - **Last Updated**: 2026-12-11T10:23:37+07:00
 
