@@ -34,9 +34,9 @@
 
 | Cần gì | Dùng |
 |---|---|
-| Nạp dữ liệu sạch | `load_preprocessed_dataset` trong [data_loader.py](../../../../src/lab/lab_1/src/data_loader.py) |
-| Đọc cấu hình kiểu YAML | Cùng cách làm của [config_loader.py](../../../../src/lab/lab_1/src/config_loader.py) |
-| Lưu hình, CSV, JSON | `save_figure`, `save_dataframe_csv`, `save_summary_json` trong [artifact_io.py](../../../../src/lab/lab_1/src/artifact_io.py) |
+| Nạp dữ liệu sạch | `load_preprocessed_dataset` trong [data_loader.py](../../../../src/lab/lab_1/src/data_loader/__init__.py) |
+| Đọc cấu hình kiểu YAML | Cùng cách làm của [config_loader.py](../../../../src/lab/lab_1/src/config_loader/__init__.py) |
+| Lưu hình, CSV, JSON | `save_figure`, `save_dataframe_csv`, `save_summary_json` trong [artifact_io.py](../../../../src/lab/lab_1/src/artifact_io/__init__.py) |
 | Phần 2 | Các module và `results/exercise_1..6` của [lab_1](../../../../src/lab/lab_1/README.md) |
 | Cách import | Thêm thư mục `src` vào `sys.path` rồi `from <module> import ...`, như các notebook Lab 1 |
 

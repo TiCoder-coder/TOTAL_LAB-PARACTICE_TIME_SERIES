@@ -253,32 +253,32 @@ Every feature below is verified against source code or a stored artifact.
     <tr>
       <td align="left"><strong>Cache-first data loading</strong></td>
       <td align="left">Kaggle dataset downloaded only when absent; cleaning to monthly-start (<code>MS</code>) frequency</td>
-      <td align="left"><a href="src/lab/lab_1/src/data_loader.py"><code>src/data_loader.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/data_loader/__init__.py"><code>src/data_loader/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>ACF/PACF analysis</strong></td>
       <td align="left">40 lags, Levinson&ndash;Durbin PACF, 95% bound, seasonal local-peak verification</td>
-      <td align="left"><a href="src/lab/lab_1/src/autocorrelation.py"><code>src/autocorrelation.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/autocorrelation/__init__.py"><code>src/autocorrelation/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>White-noise baseline</strong></td>
       <td align="left">Seeded Gaussian noise, ACF comparison and Ljung&ndash;Box tests at lags 10, 20, 40</td>
-      <td align="left"><a href="src/lab/lab_1/src/white_noise.py"><code>src/white_noise.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/white_noise/__init__.py"><code>src/white_noise/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>Decomposition</strong></td>
       <td align="left">STL (raw and log scale) and Classical multiplicative decomposition with FPP3 strengths and residual diagnostics</td>
-      <td align="left"><a href="src/lab/lab_1/src/decomposition.py"><code>src/decomposition.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/decomposition/__init__.py"><code>src/decomposition/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>Standardized visualization</strong></td>
       <td align="left">Reusable Matplotlib figure builders for series, ACF panels, decomposition and residual diagnostics</td>
-      <td align="left"><a href="src/lab/lab_1/src/visualization.py"><code>src/visualization.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/visualization/__init__.py"><code>src/visualization/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>Artifact persistence</strong></td>
       <td align="left">Uniform PNG, CSV and JSON export into per-exercise result folders</td>
-      <td align="left"><a href="src/lab/lab_1/src/artifact_io.py"><code>src/artifact_io.py</code></a></td>
+      <td align="left"><a href="src/lab/lab_1/src/artifact_io/__init__.py"><code>src/artifact_io/__init__.py</code></a></td>
     </tr>
     <tr>
       <td align="left"><strong>Four-tier testing</strong></td>
@@ -582,7 +582,7 @@ cp src/lab/lab_1/.env.example src/lab/lab_1/.env
 # Then edit .env and set KAGGLE_API_TOKEN
 ```
 
-See [ENV_SETUP_GUIDE.md](docs/description&report/lab1/ENV_SETUP_GUIDE.md) for the detailed Kaggle token procedure. The `.env` file is gitignored and must never be committed.
+See [ENV_SETUP_GUIDE.md](docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) for the detailed Kaggle token procedure. The `.env` file is gitignored and must never be committed.
 
 ### 6.4 Repository acquisition
 

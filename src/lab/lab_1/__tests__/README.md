@@ -4,7 +4,7 @@
 - **Purpose**: Bảo đảm artifact trong `results/` khớp số liệu tính toán lại, không nhân bản dữ liệu thô và sẵn sàng cho báo cáo tổng hợp Bài 6.
 - **Overview Pipeline**: Mỗi file test nạp dữ liệu đã xử lý, đọc artifact tương ứng và đối chiếu giá trị kỳ vọng.
 - **Detailed Plan**: Xem bảng test; chạy `pytest src/lab/lab_1 -q` từ gốc repository để thực thi cả 4 tầng.
-- **References**: [`AUDIT_REPORT.md`](../../../../docs/description&report/lab1/AUDIT_REPORT.md), [`../README.md`](../README.md).
+- **References**: [`CODE_BASE_AUDIT.md`](../../../../docs/description&report/labs/lab1/CODE_BASE_AUDIT.md), [`../README.md`](../README.md).
 - **Created**: 2026-12-10T22:31:00+07:00
 - **Last Updated**: 2026-12-11T21:50:30+07:00
 

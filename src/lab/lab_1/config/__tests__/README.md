@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: Cấu hình YAML là nguồn tham số duy nhất cho `src/` và notebook, nên một khóa thiếu hoặc giá trị sai sẽ phá toàn bộ Lab 1; cần phát hiện sớm bằng kiểm thử tự động.
 - **Purpose**: Mô tả bộ kiểm thử cấu hình tại [`test_config.py`](test_config.py).
-- **Overview Pipeline**: [`test_config.py`](test_config.py) nạp [`../config.yaml`](../config.yaml) qua [`../../src/config_loader.py`](../../src/config_loader.py) và xác thực schema cùng miền giá trị.
+- **Overview Pipeline**: [`test_config.py`](test_config.py) nạp [`../config.yaml`](../config.yaml) qua [`../../src/config_loader/__init__.py`](../../src/config_loader/__init__.py) và xác thực schema cùng miền giá trị.
 - **Detailed Plan**: Xem bảng kiểm chứng; chạy `pytest src/lab/lab_1/config/__tests__ -q`.
-- **References**: [`../README.md`](../README.md), [`../config.yaml`](../config.yaml), [`../../src/config_loader.py`](../../src/config_loader.py).
+- **References**: [`../README.md`](../README.md), [`../config.yaml`](../config.yaml), [`../../src/config_loader/__init__.py`](../../src/config_loader/__init__.py).
 - **Created**: 2026-12-10T22:31:00+07:00
 - **Last Updated**: 2026-12-11T20:00:00+07:00
 

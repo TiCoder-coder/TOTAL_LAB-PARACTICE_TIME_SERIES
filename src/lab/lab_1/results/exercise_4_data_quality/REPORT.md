@@ -4,7 +4,7 @@
 - **Purpose**: Summarize the measured data-quality results computed in `04_data_quality.ipynb` so Exercise 6 can integrate them.
 - **Overview Pipeline**: Notebook simulates missing values, imputes with forward-fill/interpolation, compares MAE/RMSE, computes rolling statistics, runs three outlier detectors and a controlled anomaly treatment, then writes this report from the computed values.
 - **Detailed Plan**: §1 Objective; §2 Baseline; §3 Missing simulation; §4 Imputation comparison; §5 Rolling statistics; §6 Outlier detection; §7 Controlled anomaly experiment; §8 Treatment; §9 Discussion; §10 Limitations; §11 Artifact references.
-- **References**: [`../../config/config.yaml`](../../config/config.yaml), [`../../src/data_quality.py`](../../src/data_quality.py), [`../../src/visualization.py`](../../src/visualization.py).
+- **References**: [`../../config/config.yaml`](../../config/config.yaml), [`../../src/data_quality/__init__.py`](../../src/data_quality/__init__.py), [`../../src/visualization/__init__.py`](../../src/visualization/__init__.py).
 - **Created**: 2026-12-11T20:14:56+07:00
 - **Last Updated**: 2026-12-12T23:35:00+07:00
 

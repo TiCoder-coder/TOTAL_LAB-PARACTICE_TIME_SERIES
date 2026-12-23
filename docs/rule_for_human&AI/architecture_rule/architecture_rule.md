@@ -124,14 +124,14 @@ data/raw/      ->  MUST NOT be written by any code path
 
 | Module | Responsibility |
 |---|---|
-| `src/config_loader.py` | Read `config.yaml`, load `.env`, resolve paths |
-| `src/data_loader.py` | Cache-first Kaggle acquisition + cleaning to `MS` frequency |
-| `src/autocorrelation.py` | ACF/PACF (40 lags, Levinson-Durbin), 95% CI bound, seasonal peaks |
-| `src/white_noise.py` | White-noise generation, Ljung-Box, ACF comparison |
-| `src/decomposition.py` | STL + Classical decomposition, component strengths, residual diagnostics |
-| `src/data_quality.py` | Missing-value simulation/imputation, rolling + z-score outliers |
-| `src/visualization.py` | Reusable Matplotlib figure builders |
-| `src/artifact_io.py` | Consistent PNG/CSV/JSON persistence |
+| `src/config_loader/__init__.py` | Read `config.yaml`, load `.env`, resolve paths |
+| `src/data_loader/__init__.py` | Cache-first Kaggle acquisition + cleaning to `MS` frequency |
+| `src/autocorrelation/__init__.py` | ACF/PACF (40 lags, Levinson-Durbin), 95% CI bound, seasonal peaks |
+| `src/white_noise/__init__.py` | White-noise generation, Ljung-Box, ACF comparison |
+| `src/decomposition/__init__.py` | STL + Classical decomposition, component strengths, residual diagnostics |
+| `src/data_quality/__init__.py` | Missing-value simulation/imputation, rolling + z-score outliers |
+| `src/visualization/__init__.py` | Reusable Matplotlib figure builders |
+| `src/artifact_io/__init__.py` | Consistent PNG/CSV/JSON persistence |
 
 ---
 

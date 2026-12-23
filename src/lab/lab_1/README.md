@@ -78,9 +78,9 @@
 <div align="center">
 
 [Lab Plan](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD) &nbsp;·&nbsp;
-[Data Description](../../../docs/description&report/lab1/DATA_DESCRIPTION.md) &nbsp;·&nbsp;
-[Environment Setup](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md) &nbsp;·&nbsp;
-[Audit Report](../../../docs/description&report/lab1/AUDIT_REPORT.md) &nbsp;·&nbsp;
+[Data Description](../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md) &nbsp;·&nbsp;
+[Environment Setup](../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md) &nbsp;·&nbsp;
+[Audit Report](../../../docs/description&report/labs/lab1/CODE_BASE_AUDIT.md) &nbsp;·&nbsp;
 [Source Modules](src/README.md) &nbsp;·&nbsp;
 [Notebooks](notebook/README.md) &nbsp;·&nbsp;
 [Results](results/exercise_1_acf_pacf/REPORT.md) &nbsp;·&nbsp;
@@ -97,7 +97,7 @@
 | **Purpose** | Tài liệu tổng quan duy nhất của Lab 1: mô tả bài toán, kiến trúc phân tầng, cấu trúc thư mục, cách cài đặt/chạy/kiểm thử, ví dụ vào–ra, kết quả đã đo, giới hạn và hướng cải tiến. |
 | **Overview Pipeline** | [`config/config.yaml`](config/config.yaml) → hạ tầng tái sử dụng [`src/`](src/README.md) → notebook trình bày [`notebook/`](notebook/README.md) → artifact chuẩn hóa `results/` → kiểm thử 4 tầng. |
 | **Detailed Plan** | §1 Project overview · §2 Problem statement · §3 Main features · §4 System architecture · §5 Folder structure · §6 Installation/Run/Test · §7 Example in–out · §8 Results · §9 Limitation · §10 Feature improvements. |
-| **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](../../../docs/description&report/lab1/AUDIT_REPORT.md). |
+| **References** | [`LAB1-PLAN.MD`](../../../docs/plan/plan_overview/lab1/LAB1-PLAN.MD), [`DATA_DESCRIPTION.md`](../../../docs/description&report/labs/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md), [`CODE_BASE_AUDIT.md`](../../../docs/description&report/labs/lab1/CODE_BASE_AUDIT.md). |
 | **Created** | 2026-12-10T21:50:00+07:00 |
 | **Last Updated** | 2026-12-12T23:35:00+07:00 |
 | **Status** | `[STATUS: COMPLETED]` |
@@ -252,49 +252,49 @@ Ràng buộc: mọi tham số từ `config/config.yaml`; dữ liệu thô bất 
     <tr>
       <td align="left"><strong>Configuration</strong></td>
       <td align="left">Một nguồn tham số duy nhất (<code>config.yaml</code>) + nạp <code>.env</code> cho Kaggle API</td>
-      <td align="left"><a href="config/config.yaml"><code>config/config.yaml</code></a>, <a href="src/config_loader.py"><code>src/config_loader.py</code></a></td>
+      <td align="left"><a href="config/config.yaml"><code>config/config.yaml</code></a>, <a href="src/config_loader/__init__.py"><code>src/config_loader/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>Data Acquisition</strong></td>
       <td align="left">Tải Kaggle <strong>cache-first</strong>, làm sạch về chuỗi tần suất <code>MS</code>, không khuyết</td>
-      <td align="left"><a href="src/data_loader.py"><code>src/data_loader.py</code></a></td>
+      <td align="left"><a href="src/data_loader/__init__.py"><code>src/data_loader/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>Autocorrelation</strong></td>
       <td align="left">ACF/PACF 40 lags, PACF <code>method="ldb"</code>, ngưỡng 95% CI, kiểm chứng đỉnh mùa vụ 12/24/36</td>
-      <td align="left"><a href="src/autocorrelation.py"><code>src/autocorrelation.py</code></a></td>
+      <td align="left"><a href="src/autocorrelation/__init__.py"><code>src/autocorrelation/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>White Noise</strong></td>
       <td align="left">Sinh white noise theo seed, Ljung-Box (10/20/40), đối chiếu ACF với AirPassengers</td>
-      <td align="left"><a href="src/white_noise.py"><code>src/white_noise.py</code></a></td>
+      <td align="left"><a href="src/white_noise/__init__.py"><code>src/white_noise/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>Decomposition</strong></td>
       <td align="left">STL (gốc và <code>log</code>) + Classical multiplicative, sức mạnh <em>F<sub>T</sub></em>/<em>F<sub>S</sub></em> theo FPP3, chẩn đoán phần dư</td>
-      <td align="left"><a href="src/decomposition.py"><code>src/decomposition.py</code></a></td>
+      <td align="left"><a href="src/decomposition/__init__.py"><code>src/decomposition/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>Data Quality</strong></td>
       <td align="left">Mô phỏng khuyết có seed (<code>missing_ratio</code>, <code>preserve_boundaries</code>), so sánh <code>forward-fill</code> vs <code>interpolation</code> trên cùng input, MAE/RMSE tại vị trí mask, rolling mean/variance/std, phát hiện dị biệt rolling + z-score + IQR, anomaly experiment có kiểm soát và treatment</td>
-      <td align="left"><a href="src/data_quality.py"><code>src/data_quality.py</code></a>, <a href="notebook/04_data_quality.ipynb"><code>notebook/04_data_quality.ipynb</code></a>, <a href="results/exercise_4_data_quality/REPORT.md"><code>results/exercise_4_data_quality/</code></a></td>
+      <td align="left"><a href="src/data_quality/__init__.py"><code>src/data_quality/__init__.py</code></a>, <a href="notebook/04_data_quality.ipynb"><code>notebook/04_data_quality.ipynb</code></a>, <a href="results/exercise_4_data_quality/REPORT.md"><code>results/exercise_4_data_quality/</code></a></td>
       <td align="center">Completed</td>
     </tr>
     <tr>
       <td align="left"><strong>Visualization</strong></td>
       <td align="left">18 hàm vẽ công khai (chuỗi, ACF/PACF panel, ACF + bound, so sánh, phân rã, chẩn đoán phần dư, missing/imputation/rolling/outlier, 4 hàm Bài 5) + 1 helper nội bộ `_draw_acf_with_bound`</td>
-      <td align="left"><a href="src/visualization.py"><code>src/visualization.py</code></a></td>
+      <td align="left"><a href="src/visualization/__init__.py"><code>src/visualization/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
       <td align="left"><strong>Artifact I/O</strong></td>
       <td align="left">Xuất PNG/CSV/JSON đồng nhất vào <code>results/exercise_N_*/</code></td>
-      <td align="left"><a href="src/artifact_io.py"><code>src/artifact_io.py</code></a></td>
+      <td align="left"><a href="src/artifact_io/__init__.py"><code>src/artifact_io/__init__.py</code></a></td>
       <td align="center">Implemented</td>
     </tr>
     <tr>
@@ -531,7 +531,7 @@ src/lab/lab_1/
     └── test_exercise_5_deliverables.py
 ```
 
-> Tài liệu đặc tả dữ liệu, hướng dẫn `.env` và báo cáo kiểm định nằm ở `docs/description&report/lab1/` (cấp repository).
+> Tài liệu đặc tả dữ liệu, hướng dẫn `.env` và báo cáo kiểm định nằm ở `docs/description&report/labs/lab1/` (cấp repository).
 
 ### 5.3 Directory Responsibilities
 
@@ -597,7 +597,7 @@ src/lab/lab_1/
     <tr><td align="left">01</td><td align="left">Create virtual environment</td><td align="left"><code>python -m venv venv</code></td></tr>
     <tr><td align="left">02</td><td align="left">Activate environment</td><td align="left"><code>source venv/bin/activate</code></td></tr>
     <tr><td align="left">03</td><td align="left">Install dependencies</td><td align="left"><a href="requirements.txt">requirements.txt</a> (7 packages)</td></tr>
-    <tr><td align="left">04</td><td align="left">Prepare dataset access (optional)</td><td align="left"><code>.env.example</code> + <a href="../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md">ENV_SETUP_GUIDE.md</a></td></tr>
+    <tr><td align="left">04</td><td align="left">Prepare dataset access (optional)</td><td align="left"><code>.env.example</code> + <a href="../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md">ENV_SETUP_GUIDE.md</a></td></tr>
     <tr><td align="left">05</td><td align="left">Run notebooks</td><td align="left"><a href="notebook/README.md">notebook/</a></td></tr>
     <tr><td align="left">06</td><td align="left">Run tests</td><td align="left"><code>pytest src/lab/lab_1 -q</code></td></tr>
   </tbody>
@@ -618,7 +618,7 @@ pip install -r src/lab/lab_1/requirements.txt
 
 ```bash
 cp src/lab/lab_1/.env.example src/lab/lab_1/.env
-# Điền KAGGLE_API_TOKEN theo docs/description&report/lab1/ENV_SETUP_GUIDE.md
+# Điền KAGGLE_API_TOKEN theo docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md
 ```
 
 Nếu `src/lab/lab_1/data/raw/AirPassengers.csv` đã có sẵn, hệ thống đọc trực tiếp, không gọi mạng.
@@ -766,7 +766,7 @@ lag,ACF,PACF,ACF_significant_95pct,PACF_significant_95pct
 | ACF ngoài CI | 40/40 | Chuỗi không dừng, có trend |
 | PACF ngoài CI | 6/40 | Số hệ số AR đáng kể |
 
-Kết luận: chuỗi không dừng, có xu hướng tăng mạnh và mùa vụ 12 tháng; lag quan trọng nhất là 1, 12, 24.
+Kết luận: chuỗi không dừng, có xu hướng tăng mạnh và mùa vụ 12 tháng; lag quan trọng nhất là lag 1 (`ACF(1) = PACF(1) = 0.9480`) và lag 13 (`PACF(13) = -0.5397`, `ACF(13) = 0.7127`), cùng các đỉnh mùa vụ tại bội của 12 (`12, 24, 36`).
 
 > Phạm vi bằng chứng: 40/40 lag ACF ngoài ngưỡng là dấu hiệu của chuỗi có xu hướng phi dừng (không phải một kiểm định nghiệm đơn vị độc lập). 6 lag PACF có ý nghĩa là số hệ số đáng kể, không khẳng định bậc AR chính xác bằng 6.
 

@@ -4,7 +4,7 @@
 - **Purpose**: Summarize the measured visualization results computed in `05_time_series_data_visualization.ipynb` so Exercise 6 can integrate them.
 - **Overview Pipeline**: Notebook loads the preprocessed series, draws four figures, computes rolling statistics, monthly profile and global z-score candidates, then writes this report from the computed values.
 - **Detailed Plan**: §1 Objective; §2 Baseline; §3 Line chart; §4 Rolling statistics; §5 Seasonality; §6 Anomaly candidates; §7 Conclusion; §8 Limitations; §9 Artifact references.
-- **References**: [`../../config/config.yaml`](../../config/config.yaml), [`../../src/visualization.py`](../../src/visualization.py).
+- **References**: [`../../config/config.yaml`](../../config/config.yaml), [`../../src/visualization/__init__.py`](../../src/visualization/__init__.py).
 - **Created**: 2026-12-11T22:07:56+07:00
 - **Last Updated**: 2026-12-12T23:35:00+07:00
 

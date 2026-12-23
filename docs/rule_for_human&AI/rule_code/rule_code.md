@@ -26,7 +26,7 @@
 | **Default uncertain-state behavior** | `STOP — VERIFY — REPORT — WAIT FOR USER APPROVAL` |
 | **Execution mode** | `STRICTLY SEQUENTIAL` |
 | **Automatic execution without an approved pre-process plan** | `FORBIDDEN` |
-| **Reference rule source** | [`working_rule.md`](working_rule.md) |
+| **Reference rule source** | [`working_rule.md`](../working_rule_between_human&Agent/working_rule.md) |
 | **Created** | `2026-10-07T15:52:38+07:00` |
 | **Last source update** | `2026-10-07T15:52:38+07:00` |
 
@@ -3347,7 +3347,7 @@ Nếu vi phạm bất kỳ rule nào:
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [rule_code.md](rule_code.md); SHA-256 trước ký: `d508c241cacfa7c83914196424f1ffd1c9999adca9b5cbd5ea319bd9fb239d3b`.
 - **Đọc nguồn**: /root/shared_rules (đọc toàn bộ nguồn được giao); Main Agent (review tổng hợp).
-- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](.agents/SIGNATURE.md).
+- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](../../../.agents/SIGNATURE.md).
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.

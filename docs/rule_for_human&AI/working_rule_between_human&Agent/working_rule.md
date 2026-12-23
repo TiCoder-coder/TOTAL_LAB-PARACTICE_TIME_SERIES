@@ -1639,6 +1639,6 @@ PROMPT → AI RESULT → TEST EVIDENCE → HUMAN REVIEW → ACCEPT / REVISE / RE
 
 Hai chương TypeScript (§37–§38) và APPENDIX A (kho signature của các repo khác) đã được chuyển nguyên văn sang bản lưu trữ để giữ đúng phạm vi quản trị của project time-series Python:
 
-[WORKING_RULE_TYPE_SCRIPT_AND_APPENDIX_A.md](../agent-signatures/archive/WORKING_RULE_TYPE_SCRIPT_AND_APPENDIX_A.md)
+[WORKING_RULE_TYPE_SCRIPT_AND_APPENDIX_A.md](../../agent-signatures/archive/WORKING_RULE_TYPE_SCRIPT_AND_APPENDIX_A.md)
 
 Nội dung gốc được bảo toàn byte-for-byte trong file lưu trữ, không bị xóa.

@@ -2,7 +2,7 @@
 
 - **Motivation/Background**: Bài 2 của Lab 1 cần số liệu và nhận xét để Bài 6 tổng hợp.
 - **Purpose**: Báo cáo ACF của 1000 điểm white noise và so sánh với chuỗi AirPassengers.
-- **Overview Pipeline**: Notebook [02_white_noise.ipynb](../../notebook/02_white_noise.ipynb) gọi các module trong [src/](../../src/README.md) (ACF dùng chung với Bài 1 qua [autocorrelation.py](../../src/autocorrelation.py)) và xuất hình, bảng, `summary.json` vào thư mục này.
+- **Overview Pipeline**: Notebook [02_white_noise.ipynb](../../notebook/02_white_noise.ipynb) gọi các module trong [src/](../../src/README.md) (ACF dùng chung với Bài 1 qua [autocorrelation.py](../../src/autocorrelation/__init__.py)) và xuất hình, bảng, `summary.json` vào thư mục này.
 - **Detailed Plan**: §1 Số liệu; §2 Hình; §3 Năm dòng mô tả sự khác nhau; §4 Cách chạy lại.
 - **References**: NumPy, statsmodels, matplotlib, [config.yaml](../../config/config.yaml), [RESULTS_REPORTING.md](../../../../../.agents/rules/RESULTS_REPORTING.md).
 - **Created**: 2026-12-11T10:23:37+07:00
@@ -65,4 +65,4 @@ python -m pytest src/lab/lab_1 -q
 python -m nbconvert --to notebook --execute --inplace src/lab/lab_1/notebook/02_white_noise.ipynb
 ```
 
-AirPassengers được đọc qua [data_loader.py](../../src/data_loader.py): dùng file `data/raw/AirPassengers.csv` nếu đã có, nếu chưa thì tải từ Kaggle. Máy chưa có file này cần cấu hình token theo [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).
+AirPassengers được đọc qua [data_loader.py](../../src/data_loader/__init__.py): dùng file `data/raw/AirPassengers.csv` nếu đã có, nếu chưa thì tải từ Kaggle. Máy chưa có file này cần cấu hình token theo [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md).

@@ -2,9 +2,9 @@
 
 - **Motivation/Background**: `config/` lưu trữ tập trung toàn bộ tham số nghiệp vụ và đường dẫn tương đối của Lab 1 nhằm loại bỏ hardcode trong mã nguồn và notebook.
 - **Purpose**: Quản lý [`config.yaml`](config.yaml) làm nguồn tham số duy nhất, kèm liên kết tới hướng dẫn `.env`.
-- **Overview Pipeline**: [`config.yaml`](config.yaml) được đọc và kiểm tra hợp lệ bởi [`../src/config_loader.py`](../src/config_loader.py); thông tin xác thực Kaggle API đặt riêng tại `src/lab/lab_1/.env` theo [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).
+- **Overview Pipeline**: [`config.yaml`](config.yaml) được đọc và kiểm tra hợp lệ bởi [`../src/config_loader/__init__.py`](../src/config_loader/__init__.py); thông tin xác thực Kaggle API đặt riêng tại `src/lab/lab_1/.env` theo [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md).
 - **Detailed Plan**: Xem bảng khóa cấu hình; kiểm thử tại [`__tests__/test_config.py`](__tests__/test_config.py).
-- **References**: [`config.yaml`](config.yaml), [`../src/config_loader.py`](../src/config_loader.py), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).
+- **References**: [`config.yaml`](config.yaml), [`../src/config_loader/__init__.py`](../src/config_loader/__init__.py), [`ENV_SETUP_GUIDE.md`](../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md).
 - **Created**: 2026-12-10T22:31:00+07:00
 - **Last Updated**: 2026-12-11T18:32:00+07:00
 

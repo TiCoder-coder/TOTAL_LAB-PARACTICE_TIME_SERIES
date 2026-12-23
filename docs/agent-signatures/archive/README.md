@@ -4,7 +4,7 @@
 - **Purpose**: Lưu trữ nguyên byte nội dung đã tách khỏi cấu hình hoạt động, kèm mục lục để khôi phục khi cần.
 - **Overview Pipeline**: Sao chép byte-for-byte → xác minh bằng `diff` → xóa khỏi vị trí hoạt động (plan REFACTOR-GOV-01).
 - **Detailed Plan**: §1 Danh mục lưu trữ; §2 Nguyên tắc; §3 Khôi phục.
-- **References**: [REFACTOR_GOVERNANCE_DOCS_AGENT_CONFIGS_PLAN.md](../../plan/plan_before_process/REFACTOR_GOVERNANCE_DOCS_AGENT_CONFIGS_PLAN.md)
+- **References**: [REFACTOR_GOVERNANCE_DOCS_AGENT_CONFIGS_PLAN.md](../../plan/plan_before_process/lab1/REFACTOR_GOVERNANCE_DOCS_AGENT_CONFIGS_PLAN.md)
 - **Created**: 2026-12-11T18:18:00+07:00
 - **Last Updated**: 2026-12-11T18:22:00+07:00
 

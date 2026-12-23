@@ -25,7 +25,7 @@
 ### 3.1 Files đã đọc
 
 - `docs/rule_for_human&AI/**` (working_rule, rule_code, architecture_rule, MD_CONVENTION, NOTEBOOK_HEADER_CONVENTION)
-- `src/lab/lab_1/config/config.yaml`, `src/lab/lab_1/src/visualization.py`, `artifact_io.py`, `config_loader.py`, `data_loader.py`
+- `src/lab/lab_1/config/config.yaml`, `src/lab/lab_1/src/visualization/__init__.py`, `artifact_io.py`, `config_loader.py`, `data_loader.py`
 - `src/lab/lab_1/notebook/04_data_quality.ipynb` (pattern notebook), `results/exercise_4_data_quality/REPORT.md`
 - `docs/plan/plan_overview/lab1/LAB1-PLAN.MD`
 
@@ -34,7 +34,7 @@
 | File | Thay đổi |
 |---|---|
 | `src/lab/lab_1/config/config.yaml` | Thêm `visualization.anomaly_zscore_threshold: 2.5` (không hardcode ngưỡng trong notebook) |
-| `src/lab/lab_1/src/visualization.py` | Xóa 4 hàm vẽ Bài 5 bị định nghĩa trùng lặp lần hai (`plot_full_timeseries_line`, `plot_rolling_mean_std`, `plot_seasonal_by_month`, `plot_seasonality_heatmap`); giữ một bản duy nhất, không đổi chữ ký |
+| `src/lab/lab_1/src/visualization/__init__.py` | Xóa 4 hàm vẽ Bài 5 bị định nghĩa trùng lặp lần hai (`plot_full_timeseries_line`, `plot_rolling_mean_std`, `plot_seasonal_by_month`, `plot_seasonality_heatmap`); giữ một bản duy nhất, không đổi chữ ký |
 | `src/lab/lab_1/notebook/05_time_series_data_visualization.ipynb` | Notebook mới: header convention → load config/data → 4 hình → CSV phụ → summary → REPORT → kết luận |
 | `src/lab/lab_1/results/exercise_5_visualization/` | 4 PNG + 2 CSV + `summary.json` + `REPORT.md` |
 | `src/lab/lab_1/src/__tests__/test_visualization.py` | Thêm `test_exercise_5_visualization_builders` cho 4 hàm vẽ Bài 5 |
@@ -42,7 +42,7 @@
 | `src/lab/lab_1/__tests__/test_exercise_5_deliverables.py` | 11 integration test cho artifact Bài 5 |
 | `src/lab/lab_1/notebook/README.md`, `src/lab/lab_1/src/README.md`, `src/lab/lab_1/__tests__/README.md`, `src/lab/lab_1/README.md` | Cập nhật danh mục/trạng thái Bài 5 |
 | `docs/plan/plan_overview/lab1/LAB1-PLAN.MD`, file này | Cập nhật trạng thái Bài 5 |
-| `docs/description&report/labs/lab1/AUDIT_REPORT.md` | Thêm mục kiểm định Bài 5 |
+| `docs/description&report/labs/lab1/CODE_BASE_AUDIT.md` | Thêm mục kiểm định Bài 5 |
 
 ### 3.3 Files tuyệt đối không thay đổi
 
@@ -53,7 +53,7 @@
 ## 4. ARCHITECTURE CONSTRAINTS
 
 - Tham số (window, figsize, dpi, ngưỡng z-score) đến từ `config.yaml`, không hardcode (I-02, I-03).
-- `notebook/` không chứa logic vẽ tái sử dụng; mọi hàm vẽ nằm trong `src/visualization.py` (I-04).
+- `notebook/` không chứa logic vẽ tái sử dụng; mọi hàm vẽ nằm trong `src/visualization/__init__.py` (I-04).
 - Không comment/docstring giải thích/icon trong code cell notebook (Rule 034–036, 112).
 - Artifact theo contract PNG + CSV + `summary.json` + `REPORT.md` (I-07).
 - Không commit/push git (I-10).

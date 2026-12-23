@@ -4,7 +4,7 @@
 - **Purpose**: Bảo toàn nguyên byte nội dung đã tách khỏi `working_rule.md` theo plan REFACTOR-GOV-01.
 - **Overview Pipeline**: Trích từ dòng anchor `<a id="rule-37">` đến hết file gốc ngày 2026-12-11, giữ nguyên nội dung.
 - **Detailed Plan**: §37 TypeScript reliability; §38 TS references; Appendix A signature archive.
-- **References**: [working_rule.md](../../rule_for_human\&AI/working_rule_between_human\&Agent/working_rule.md)
+- **References**: [working_rule.md](../../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md)
 - **Created**: 2026-12-11T18:18:00+07:00
 - **Last Updated**: 2026-12-11T18:18:00+07:00
 
@@ -1869,9 +1869,9 @@ Không được lấy behavior của một runtime rồi mặc định áp dụn
 - **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
-- **Nguồn được ký nhận**: [working_rule.md](working_rule.md); SHA-256 trước ký: `30f69de0ce397ba809bb2ed8f70c3a29f1e0cde5157381ec27f3e9139fc99271`.
+- **Nguồn được ký nhận**: [working_rule.md](../../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md); SHA-256 trước ký: `30f69de0ce397ba809bb2ed8f70c3a29f1e0cde5157381ec27f3e9139fc99271`.
 - **Đọc nguồn**: Main Agent (30 rule); /root/working_history (toàn bộ 2.894 dòng).
-- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](.agents/SIGNATURE.md).
+- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](../../../.agents/SIGNATURE.md).
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.

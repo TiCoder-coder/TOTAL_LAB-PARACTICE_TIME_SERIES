@@ -14,7 +14,7 @@
 
 | Đường dẫn | Nội dung |
 |---|---|
-| [`labs/lab1/`](labs/lab1/) | [`DATA_DESCRIPTION.md`](labs/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](labs/lab1/ENV_SETUP_GUIDE.md), [`AUDIT_REPORT.md`](labs/lab1/AUDIT_REPORT.md) và slide [`TIME_SERIES_LAB1_REPORT.html`](labs/lab1/TIME_SERIES_LAB1_REPORT.html) |
+| [`labs/lab1/`](labs/lab1/) | [`DATA_DESCRIPTION.md`](labs/lab1/DATA_DESCRIPTION.md), [`ENV_SETUP_GUIDE.md`](labs/lab1/ENV_SETUP_GUIDE.md), [`CODE_BASE_AUDIT.md`](labs/lab1/CODE_BASE_AUDIT.md) và slide [`TIME_SERIES_LAB1_REPORT.html`](labs/lab1/TIME_SERIES_LAB1_REPORT.html) |
 | [`labs/lab2/`](labs/lab2/) … [`labs/lab4/`](labs/lab4/) | Chỗ giữ trống (`.gitkeep`), chưa có tài liệu |
 | [`presentations/presentation1/`](presentations/presentation1/) | Slide [`TIME_SERIES_LSTM_TRANSFORMER_PRESENTATION.html`](presentations/presentation1/TIME_SERIES_LSTM_TRANSFORMER_PRESENTATION.html): chủ đề "Deep Learning cho dự báo chuỗi thời gian: LSTM và Transformer" |
 

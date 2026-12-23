@@ -2,7 +2,7 @@
 
 - **Motivation/Background**: Bài tập 3 của Lab 1 yêu cầu tách chuỗi thời gian theo tháng `AirPassengers` thành 4 thành phần (`Observed`, `Trend`, `Seasonal`, `Residual`) bằng STL và Classical Decomposition để đánh giá xu hướng, độ mạnh mùa vụ và kiểm chứng phần dư phục vụ tổng hợp ở Bài 6. Qua line plot của chuỗi gốc, biên độ dao động mùa vụ tăng tỷ lệ thuận theo xu hướng chung (`44.0` năm 1949 → `232.0` năm 1960), nên chỉ áp dụng **STL trên thang log (`stl_log`)** và **Classical Decomposition phép nhân (`multiplicative`)**, loại bỏ phân rã cộng trên chuỗi gốc.
 - **Purpose**: Báo cáo các chỉ số định lượng, biểu đồ 4 thành phần, chẩn đoán phần dư và kết luận cho 3 câu hỏi nghiên cứu của Bài tập 3.
-- **Overview Pipeline**: Notebook [03_decomposition.ipynb](../../notebook/03_decomposition.ipynb) nạp dữ liệu qua [data_loader.py](../../src/data_loader.py), phân rã qua [decomposition.py](../../src/decomposition.py), tái sử dụng kiểm định ACF/Ljung-Box từ [autocorrelation.py](../../src/autocorrelation.py) và [white_noise.py](../../src/white_noise.py), vẽ hình qua [visualization.py](../../src/visualization.py) và xuất các artifact chuẩn hóa vào thư mục này.
+- **Overview Pipeline**: Notebook [03_decomposition.ipynb](../../notebook/03_decomposition.ipynb) nạp dữ liệu qua [data_loader.py](../../src/data_loader/__init__.py), phân rã qua [decomposition.py](../../src/decomposition/__init__.py), tái sử dụng kiểm định ACF/Ljung-Box từ [autocorrelation.py](../../src/autocorrelation/__init__.py) và [white_noise.py](../../src/white_noise/__init__.py), vẽ hình qua [visualization.py](../../src/visualization/__init__.py) và xuất các artifact chuẩn hóa vào thư mục này.
 - **Detailed Plan**: §1 Bảng số liệu đối chiếu (5W1H); §2 Biểu đồ phân rã & chẩn đoán phần dư; §3 Trả lời 3 câu hỏi kết luận; §4 Hướng dẫn chạy lại.
 - **References**: `statsmodels`, `pandas`, `numpy`, `matplotlib`, [config.yaml](../../config/config.yaml), [RESULTS_REPORTING.md](../../../../../.agents/rules/RESULTS_REPORTING.md), [MD_CONVENTION.md](../../../../../.agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-11T18:08:00+07:00
@@ -71,4 +71,4 @@ Chạy từ thư mục gốc repository (sử dụng `.venv` cục bộ):
 .venv/bin/jupyter-execute --inplace src/lab/lab_1/notebook/03_decomposition.ipynb
 ```
 
-Dữ liệu được nạp cache-first qua [data_loader.py](../../src/data_loader.py); trên máy chưa có `data/raw/AirPassengers.csv`, xem hướng dẫn tạo `.env` tại [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/lab1/ENV_SETUP_GUIDE.md).
+Dữ liệu được nạp cache-first qua [data_loader.py](../../src/data_loader/__init__.py); trên máy chưa có `data/raw/AirPassengers.csv`, xem hướng dẫn tạo `.env` tại [ENV_SETUP_GUIDE.md](../../../../../docs/description&report/labs/lab1/ENV_SETUP_GUIDE.md).
