@@ -36,15 +36,11 @@ def test_stl_and_classical_reconstruct_airpassengers() -> None:
     cfg, series = _load_passengers()
     period = cfg["decomposition"]["seasonal_period"]
 
-    stl_raw = decompose_stl(series, period=period, robust=cfg["decomposition"]["stl_robust"])
-    reconstructed_raw = stl_raw.trend + stl_raw.seasonal + stl_raw.resid
-    assert np.allclose(reconstructed_raw.to_numpy(), series.to_numpy(), atol=1e-8)
-
     stl_log = decompose_stl(
         series,
         period=period,
         robust=cfg["decomposition"]["stl_robust"],
-        log_transform=True,
+        log_transform=cfg["decomposition"]["stl_log_transform"],
     )
     reconstructed_log = np.exp((stl_log.trend + stl_log.seasonal + stl_log.resid).to_numpy())
     assert np.allclose(reconstructed_log, series.to_numpy(), atol=1e-8)
@@ -63,9 +59,9 @@ def test_component_strengths_and_input_validation() -> None:
     cfg, series = _load_passengers()
     period = cfg["decomposition"]["seasonal_period"]
 
-    stl_raw = decompose_stl(series, period=period, robust=True)
+    stl_log = decompose_stl(series, period=period, robust=True, log_transform=True)
     strengths_stl = compute_component_strengths(
-        stl_raw.observed, stl_raw.trend, stl_raw.seasonal, stl_raw.resid, model="additive"
+        stl_log.observed, stl_log.trend, stl_log.seasonal, stl_log.resid, model="additive"
     )
     assert strengths_stl["n_valid"] == 144
     assert 0.9 < strengths_stl["trend_strength"] <= 1.0
@@ -94,12 +90,11 @@ def test_summary_components_dataframe_and_residual_diagnostics() -> None:
     cfg, series = _load_passengers()
     period = cfg["decomposition"]["seasonal_period"]
 
-    stl_raw = decompose_stl(series, period=period, robust=cfg["decomposition"]["stl_robust"])
     stl_log = decompose_stl(
         series,
         period=period,
         robust=cfg["decomposition"]["stl_robust"],
-        log_transform=True,
+        log_transform=cfg["decomposition"]["stl_log_transform"],
     )
     classical = decompose_classical(
         series,
@@ -107,14 +102,11 @@ def test_summary_components_dataframe_and_residual_diagnostics() -> None:
         model=cfg["decomposition"]["classical_model"],
     )
 
-    components = build_components_dataframe(stl_raw, classical, stl_log_result=stl_log)
+    components = build_components_dataframe(series, stl_log, classical)
     assert len(components) == 144
     assert components.index.name == "Month"
     for col in (
         "observed",
-        "stl_trend",
-        "stl_seasonal",
-        "stl_resid",
         "stl_log_observed",
         "stl_log_trend",
         "stl_log_seasonal",
@@ -124,18 +116,19 @@ def test_summary_components_dataframe_and_residual_diagnostics() -> None:
         "classical_resid",
     ):
         assert col in components.columns
+    for removed_col in ("stl_trend", "stl_seasonal", "stl_resid"):
+        assert removed_col not in components.columns
 
     summary, residual_tables = summarize_decomposition(
         series,
-        stl_raw,
+        stl_log,
         classical,
         cfg,
-        stl_log_result=stl_log,
     )
     assert summary["exercise"] == "LAB1-EX3"
     assert summary["n_observations"] == 144
-    assert set(summary["methods"].keys()) == {"stl_raw", "stl_log", "classical_multiplicative"}
-    assert set(residual_tables.keys()) == {"stl_raw", "stl_log", "classical_multiplicative"}
+    assert set(summary["methods"].keys()) == {"stl_log", "classical_multiplicative"}
+    assert set(residual_tables.keys()) == {"stl_log", "classical_multiplicative"}
 
     cls_diag = summary["methods"]["classical_multiplicative"]["residual_diagnostics"]
     assert cls_diag["n_observations"] == 132
@@ -155,30 +148,30 @@ def test_summary_components_dataframe_and_residual_diagnostics() -> None:
 def test_decomposition_figure_builders() -> None:
     cfg, series = _load_passengers()
     period = cfg["decomposition"]["seasonal_period"]
-    stl_raw = decompose_stl(series, period=period, robust=True)
     stl_log = decompose_stl(series, period=period, robust=True, log_transform=True)
     classical = decompose_classical(series, period=period, model="multiplicative")
 
-    _, residual_tables = summarize_decomposition(
-        series, stl_raw, classical, cfg, stl_log_result=stl_log
-    )
+    _, residual_tables = summarize_decomposition(series, stl_log, classical, cfg)
 
-    fig_stl = plot_decomposition_components(stl_raw, "STL Decomposition", baseline=0.0)
+    fig_stl = plot_decomposition_components(
+        stl_log,
+        "STL Decomposition (log)",
+        baseline=0.0,
+        ylabel_observed="log(Passengers)",
+    )
     assert len(fig_stl.axes) == 4
-    assert fig_stl.axes[0].get_title() == "STL Decomposition"
+    assert fig_stl.axes[0].get_title() == "STL Decomposition (log)"
 
     fig_cls = plot_decomposition_components(classical, "Classical Decomposition", baseline=1.0)
     assert len(fig_cls.axes) == 4
 
-    t_raw, b_raw = residual_tables["stl_raw"]
     t_log, b_log = residual_tables["stl_log"]
     t_cls, b_cls = residual_tables["classical_multiplicative"]
     fig_diag = plot_residual_diagnostics(
         [
-            (stl_raw.resid, t_raw, b_raw, "STL (raw)", 0.0),
             (stl_log.resid, t_log, b_log, "STL (log)", 0.0),
             (classical.resid, t_cls, b_cls, "Classical (mult)", 1.0),
         ]
     )
-    assert len(fig_diag.axes) == 6
+    assert len(fig_diag.axes) == 4
     plt.close("all")

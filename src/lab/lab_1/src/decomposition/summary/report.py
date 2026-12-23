@@ -12,10 +12,9 @@ from .method import _summarize_single_method
 
 def summarize_decomposition(
     series: pd.Series,
-    stl_raw_result: DecomposeResult,
+    stl_log_result: DecomposeResult,
     classical_result: DecomposeResult,
     config: dict[str, Any],
-    stl_log_result: DecomposeResult | None = None,
 ) -> tuple[dict[str, Any], dict[str, tuple[pd.DataFrame, float]]]:
     decomp_cfg = config["decomposition"]
     acf_cfg = config["acf_pacf"]
@@ -24,24 +23,14 @@ def summarize_decomposition(
     methods: dict[str, Any] = {}
     residual_tables: dict[str, tuple[pd.DataFrame, float]] = {}
 
-    stl_raw_payload, stl_raw_table, stl_raw_bound = _summarize_single_method(
-        stl_raw_result,
+    stl_log_payload, stl_log_table, stl_log_bound = _summarize_single_method(
+        stl_log_result,
         model="additive",
         acf_config=acf_cfg,
         ljung_box_lags=ljung_box_lags,
     )
-    methods["stl_raw"] = stl_raw_payload
-    residual_tables["stl_raw"] = (stl_raw_table, stl_raw_bound)
-
-    if stl_log_result is not None:
-        stl_log_payload, stl_log_table, stl_log_bound = _summarize_single_method(
-            stl_log_result,
-            model="additive",
-            acf_config=acf_cfg,
-            ljung_box_lags=ljung_box_lags,
-        )
-        methods["stl_log"] = stl_log_payload
-        residual_tables["stl_log"] = (stl_log_table, stl_log_bound)
+    methods["stl_log"] = stl_log_payload
+    residual_tables["stl_log"] = (stl_log_table, stl_log_bound)
 
     classical_model = decomp_cfg["classical_model"]
     classical_payload, classical_table, classical_bound = _summarize_single_method(
@@ -67,7 +56,7 @@ def summarize_decomposition(
         "config": {
             "seasonal_period": int(decomp_cfg["seasonal_period"]),
             "stl_robust": bool(decomp_cfg["stl_robust"]),
-            "stl_include_log": bool(decomp_cfg.get("stl_include_log", False)),
+            "stl_log_transform": bool(decomp_cfg.get("stl_log_transform", True)),
             "classical_model": classical_model,
             "max_lags": int(acf_cfg["max_lags"]),
             "alpha": float(acf_cfg["alpha"]),

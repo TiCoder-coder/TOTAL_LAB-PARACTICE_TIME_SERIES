@@ -6,7 +6,7 @@
   "config": {
     "seasonal_period": 12,
     "stl_robust": true,
-    "stl_include_log": true,
+    "stl_log_transform": true,
     "classical_model": "multiplicative",
     "max_lags": 40,
     "alpha": 0.05,
@@ -27,80 +27,6 @@
     "amplitude_growth_ratio": 5.27
   },
   "methods": {
-    "stl_raw": {
-      "model_type": "additive",
-      "strengths": {
-        "n_valid": 144,
-        "trend_strength": 0.996177,
-        "seasonal_strength": 0.975291
-      },
-      "trend_dynamics": {
-        "start_date": "1949-01",
-        "end_date": "1960-12",
-        "start_value": 122.5517,
-        "end_value": 500.7108,
-        "net_change": 378.1591,
-        "ratio": 4.0857,
-        "increasing_steps": 143,
-        "total_steps": 143,
-        "increasing_share": 1.0
-      },
-      "seasonal_profile": {
-        "peak_month": 7,
-        "peak_mean": 71.1367,
-        "trough_month": 11,
-        "trough_mean": -59.7036,
-        "monthly_means": {
-          "1": -23.4772,
-          "2": -31.4567,
-          "3": -6.431,
-          "4": -5.6432,
-          "5": -5.0132,
-          "6": 32.6845,
-          "7": 71.1367,
-          "8": 70.5328,
-          "9": 15.0979,
-          "10": -22.3393,
-          "11": -59.7036,
-          "12": -33.8657
-        },
-        "peak_to_trough_spread": 130.8403,
-        "first_year": 1949,
-        "last_year": 1960,
-        "first_year_amplitude": 48.5348,
-        "last_year_amplitude": 250.8576,
-        "amplitude_growth_ratio": 5.1686
-      },
-      "residual_diagnostics": {
-        "n_observations": 144,
-        "mean": 0.2741422854039201,
-        "std": 6.9164016563452115,
-        "confidence_bound_95pct": 0.16333333333333333,
-        "n_lags_tested": 40,
-        "n_lags_outside": 4,
-        "lags_outside": [
-          1,
-          2,
-          10,
-          11
-        ],
-        "expected_lags_outside_by_chance": 2.0,
-        "max_abs_acf": 0.2483,
-        "ljung_box_p_values": {
-          "10": 0.0029821662153991743,
-          "20": 0.0015496666778034678,
-          "40": 0.03389746288990416
-        },
-        "n_dropped_nan": 0,
-        "acf_at_lags": {
-          "1": 0.2483,
-          "12": -0.0592,
-          "24": 0.0812,
-          "36": -0.0479,
-          "40": -0.1012
-        }
-      }
-    },
     "stl_log": {
       "model_type": "additive",
       "strengths": {

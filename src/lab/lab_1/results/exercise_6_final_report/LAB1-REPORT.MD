@@ -205,6 +205,7 @@ Với độ dài mẫu $n = 1.000$, khoảng tin cậy 95% để kiểm tra gi�
 ![ACF của white noise với ngưỡng tin cậy 95%](../exercise_2_white_noise/02_white_noise_acf_95ci.png)
 
 Quan sát biểu đồ ACF của chuỗi White Noise qua 40 độ trễ:
+
 - Các cột hệ số tự tương quan dao động nhỏ và ngẫu nhiên quanh đường `0`, không có quy luật tăng hay giảm rõ rệt.
 - Có **39/40 độ trễ** nằm gọn trong dải ngưỡng tin cậy 95% (`±0.0620`), chỉ duy nhất **1 độ trễ** (`Lag 1 = +0.0871`) vượt nhẹ ra ngoài ngưỡng. Về mặt xác suất thống kê, ở mức ý nghĩa 5%, một chuỗi nhiễu trắng thuần túy vẫn kỳ vọng có khoảng 2/40 độ trễ vượt ngưỡng do ngẫu nhiên; kiểm định tổng hợp Ljung–Box tại các mốc trễ 10, 20 và 40 đều cho giá trị $p > 0.05$ (`0.33`, `0.14`, `0.56`), xác nhận chuỗi mô phỏng đạt chuẩn **White Noise**.
 
@@ -229,35 +230,35 @@ Quan sát biểu đồ ACF của chuỗi White Noise qua 40 độ trễ:
 
 ## 4. Phân rã chuỗi
 
-Sử dụng chuỗi dữ liệu theo tháng `AirPassengers` (chu kỳ mùa vụ 12 tháng) để tách thành **4 thành phần**: chuỗi quan sát (**Observed**), xu hướng (**Trend**), mùa vụ (**Seasonal**) và phần dư (**Residual**). Để đối chiếu khách quan, chuỗi được phân rã bằng cả hai phương pháp: **STL** và **Classical Decomposition** (mô hình nhân).
+Sử dụng chuỗi dữ liệu theo tháng `AirPassengers` (chu kỳ mùa vụ 12 tháng) để tách thành **4 thành phần**: chuỗi quan sát (**Observed**), xu hướng (**Trend**), mùa vụ (**Seasonal**) và phần dư (**Residual**). Do biểu đồ đường cho thấy biên độ mùa vụ phụ thuộc trực tiếp vào xu hướng chung của toàn chuỗi (`5.27` lần từ 1949 đến 1960), chuỗi được phân rã bằng hai phương pháp phù hợp với cấu trúc nhân: **STL trên thang log (`stl_log`)** và **Classical Decomposition** (mô hình nhân).
 
-### 4.1. Phân rã 4 thành phần bằng STL và Classical Decomposition
+### 4.1. Phân rã 4 thành phần bằng STL (trên log) và Classical Decomposition (phép nhân)
 
-![Phân rã 4 thành phần bằng phương pháp STL](../exercise_3_decomposition/01_stl_decomposition.png)
+![Phân rã 4 thành phần bằng phương pháp STL trên log(AirPassengers)](../exercise_3_decomposition/01_stl_decomposition.png)
 
 ![Phân rã 4 thành phần bằng phương pháp Classical Multiplicative Decomposition](../exercise_3_decomposition/02_classical_decomposition.png)
 
-Cả hai biểu đồ đều tách rõ động lực nền của chuỗi: đường **Trend** đi lên mượt mà theo thời gian, thành phần **Seasonal** dao động lặp lại ổn định mỗi 12 tháng, còn **Residual** tập trung quanh mức cân bằng (`0` với STL cộng và `1.0` với Classical nhân). Điểm khác biệt trực quan là STL cho phép biên độ mùa vụ thay đổi linh hoạt theo năm (nới rộng dần từ 1949 đến 1960) và giữ nguyên đủ 144 điểm ở hai đầu chuỗi, trong khi Classical cố định hệ số mùa vụ qua các năm và bị khuyết 12 điểm ở hai biên của Trend và Residual.
+Cả hai biểu đồ đều tách rõ động lực nền của chuỗi: đường **Trend** đi lên mượt mà theo thời gian, thành phần **Seasonal** dao động lặp lại ổn định mỗi 12 tháng, còn **Residual** tập trung quanh mức cân bằng (`0` với STL trên log và `1.0` với Classical nhân). Điểm khác biệt trực quan là STL trên log đưa hiệu ứng nhân về dạng cộng để ổn định phương sai và giữ nguyên đủ 144 điểm ở hai đầu chuỗi, trong khi Classical nhân giữ đơn vị gốc nhưng cố định hệ số mùa vụ qua các năm và bị khuyết 12 điểm ở hai biên của Trend và Residual.
 
 ### 4.2. Đánh giá xu hướng, độ mạnh mùa vụ và kiểm tra phần dư
 
-![Đối chiếu phần dư và ACF phần dư giữa STL và Classical Decomposition](../exercise_3_decomposition/03_residual_diagnostics.png)
+![Đối chiếu phần dư và ACF phần dư giữa STL (log) và Classical Decomposition](../exercise_3_decomposition/03_residual_diagnostics.png)
 
-| Tiêu chí đánh giá | STL | Classical (Multiplicative) |
+| Tiêu chí đánh giá | STL (log) | Classical (Multiplicative) |
 |---|---:|---:|
-| **Độ mạnh xu hướng** | `0.9962` | `0.9927` |
-| **Độ mạnh mùa vụ** | `0.9753` | `0.9337` |
+| **Độ mạnh xu hướng** | `0.9961` | `0.9927` |
+| **Độ mạnh mùa vụ** | `0.9593` | `0.9337` |
 | **Số độ trễ ACF phần dư vượt ngưỡng 95% (trên 40)** | `4 / 40` | `15 / 40` |
-| **Kiểm định Ljung–Box trên phần dư (`p`-value lag 40)** | `0.0339` (`< 0.05`) | `< 0.0001` (`< 0.05`) |
+| **Kiểm định Ljung–Box trên phần dư (`p`-value lag 40)** | `0.0017` (`< 0.05`) | `< 0.0001` (`< 0.05`) |
 
 Từ các biểu đồ và chỉ số đối chiếu trên, ba câu hỏi trọng tâm được kết luận ngắn gọn như sau:
 
-1. **Xu hướng tăng hay giảm? — Tăng mạnh, đơn điệu và bền vững**: Thành phần Trend ở cả hai phương pháp đều đi lên liên tục suốt 12 năm với độ mạnh gần mức tuyệt đối (`0.9962` trên STL và `0.9927` trên Classical), tăng khoảng `3.75` đến `4.09` lần từ đầu đến cuối giai đoạn (`122.55` lên `500.71` trên STL).
-2. **Mùa vụ mạnh hay yếu? — Rất mạnh và mang tính nhân theo xu hướng**: Độ mạnh mùa vụ đạt rất cao (`0.9753` ở STL và `0.9337` ở Classical), với nhịp đỉnh cao điểm rơi cố định vào Tháng 7 (`+22.66%` so với xu hướng) và đáy vào Tháng 11 (`-19.88%`); trên STL, biên độ dao động mùa vụ nội năm phình to `5.17` lần (`48.53` năm 1949 lên `250.86` năm 1960), khẳng định mùa vụ tỷ lệ thuận với mức xu hướng.
+1. **Xu hướng tăng hay giảm? — Tăng mạnh, đơn điệu và bền vững**: Thành phần Trend ở cả hai phương pháp đều đi lên liên tục suốt 12 năm với độ mạnh gần mức tuyệt đối (`0.9961` trên STL log và `0.9927` trên Classical), tăng khoảng `3.75` đến `4.03` lần từ đầu đến cuối giai đoạn (`4.7985` lên `6.1925` trên thang log ở STL, và `126.79` lên `475.04` trên Classical).
+2. **Mùa vụ mạnh hay yếu? — Rất mạnh và mang tính nhân theo xu hướng**: Độ mạnh mùa vụ đạt rất cao (`0.9593` ở STL log và `0.9337` ở Classical), với nhịp đỉnh cao điểm rơi cố định vào Tháng 7 (`+22.66%` so với xu hướng) và đáy vào Tháng 11 (`-19.88%`); biên độ dao động mùa vụ nội năm trên chuỗi gốc phình to `5.27` lần (`44.0` năm 1949 lên `232.0` năm 1960), khẳng định mùa vụ phụ thuộc trực tiếp vào mức xu hướng.
 3. **Residual có giống white noise không? — Chưa hoàn toàn giống white noise**:
-   - **STL** loại bỏ sạch thành phần mùa vụ (`ACF(12) = -0.0592`), chỉ còn `4/40` độ trễ vượt ngưỡng 95% và biên độ phần dư hơi loe rộng ở giai đoạn cuối, nhưng vẫn sót tự tương quan ngắn hạn (`ACF(1) = +0.2483`, Ljung–Box `p = 0.0339 < 0.05`); ngay cả khi ổn định phương sai bằng logarit, phần dư vẫn còn tương quan ngắn hạn (`ACF(1) = +0.3747`).
-   - **Classical Decomposition** cho phần dư khác xa white noise hơn hẳn (`15/40` độ trễ vượt ngưỡng, Ljung–Box `p < 0.0001`) do vẫn sót cấu trúc mùa vụ tại các bội số của 12 (`ACF(12) = +0.2939`, `ACF(24) = +0.2201`).
-   - Như vậy, STL sạch hơn Classical rõ rệt, song phần dư sau phân rã vẫn chứa một phần tương quan ngắn hạn nên **chưa đạt trạng thái white noise thuần túy**.
+   - **STL (`log`)** ổn định được phương sai phần dư (`std = 0.0265`) và loại bỏ sạch thành phần mùa vụ (`ACF(12) = -0.1336`), chỉ còn `4/40` độ trễ vượt ngưỡng 95%, nhưng vẫn sót tự tương quan ngắn hạn (`ACF(1) = +0.3747`, Ljung–Box `p = 0.0017 < 0.05`).
+   - **Classical (`multiplicative`)** cho phần dư khác xa white noise hơn hẳn (`15/40` độ trễ vượt ngưỡng, Ljung–Box `p < 0.0001`) do vẫn sót cấu trúc mùa vụ tại các bội số của 12 (`ACF(12) = +0.2939`, `ACF(24) = +0.2201`).
+   - Như vậy, STL trên log sạch hơn Classical rõ rệt, song phần dư sau phân rã vẫn chứa một phần tương quan ngắn hạn nên **chưa đạt trạng thái white noise thuần túy**.
 
 ## 5. Vấn đề chất lượng dữ liệu
 
@@ -346,7 +347,7 @@ Kết luận này được bảo chứng đồng thời bởi 4 trụ cột bằ
 | **Chất lượng & độ toàn vẹn dữ liệu** | `144` tháng liên tục (`1949-01` → `1960-12`), `0` giá trị khuyết, `0` mốc trùng lặp, `0` ngoại lệ lỗi dữ liệu (`IQR`); phương pháp `Interpolation` khôi phục khoảng trống tốt nhất (`MAE = 16.56`) nếu phát sinh thiếu hụt. | Dữ liệu sạch, đều đặn trên trục thời gian hàng tháng, không cần loại bỏ hay chỉnh sửa bất thường sai lệch nào trước khi mô hình hóa. |
 | **Tín hiệu tự tương quan vượt trội** | `ACF(1) = PACF(1) = +0.9480`; `40/40` độ trễ ACF vượt ngưỡng tin cậy 95% (`±0.1633`), cặp `Lag 1` và `Lag 2` (`PACF(2) = -0.2294`) chi phối động lực ngắn hạn mạnh mẽ. | Quá khứ chứa lượng thông tin dự báo rất lớn cho giá trị tương lai trong ngắn hạn và trung hạn. |
 | **Khác biệt bản chất với White Noise** | Khác biệt hoàn toàn so với chuỗi White Noise đối chứng (`1/40` vượt ngưỡng, Ljung–Box `p > 0.05`). | Loại bỏ rủi ro chuỗi biến động ngẫu nhiên không thể dự đoán; mô hình có cấu trúc thực chất để học và ngoại suy. |
-| **Xu hướng & mùa vụ 12 tháng bền vững** | Xu hướng tăng đơn điệu (`Trend Strength = 0.9962`, trung bình năm tăng `3.76` lần); mùa vụ chu kỳ 12 tháng cực mạnh (`Seasonal Strength = 0.9753`), đỉnh cố định Tháng 7–8 và đáy Tháng 11, Tháng 2. | Khung thời gian dự báo **12 tháng tiếp theo** trùng khớp đúng 1 chu kỳ mùa vụ hoàn chỉnh, giúp mô hình nắm bắt chính xác cả đà tăng trưởng lẫn nhịp lên–xuống theo từng tháng trong năm. |
+| **Xu hướng & mùa vụ 12 tháng bền vững** | Xu hướng tăng đơn điệu (`Trend Strength = 0.9961` trên STL log, trung bình năm tăng `3.76` lần); mùa vụ chu kỳ 12 tháng cực mạnh (`Seasonal Strength = 0.9593`), đỉnh cố định Tháng 7–8 và đáy Tháng 11, Tháng 2. | Khung thời gian dự báo **12 tháng tiếp theo** trùng khớp đúng 1 chu kỳ mùa vụ hoàn chỉnh, giúp mô hình nắm bắt chính xác cả đà tăng trưởng lẫn nhịp lên–xuống theo từng tháng trong năm. |
 
 ### 7.2. Lưu ý kỹ thuật khi triển khai dự báo 12 tháng tiếp theo
 

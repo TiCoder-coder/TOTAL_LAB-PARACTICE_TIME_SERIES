@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Định danh & Mục tiêu; §2 Context Read Manifest & Trạng thái hiện tại; §3 Thiết kế kỹ thuật & Ánh xạ yêu cầu; §4 Phạm vi file & Ràng buộc kiến trúc; §5 Kế hoạch thực thi tuần tự & Kiểm chứng; §6 Rủi ro, Điều kiện dừng & Cổng phê duyệt.
 - **References**: [LAB1-PLAN.MD](../../plan_overview/lab1/LAB1-PLAN.MD), [LAB1_EX2_WHITE_NOISE_PLAN.md](LAB1_EX2_WHITE_NOISE_PLAN.md), [config.yaml](../../../../src/lab/lab_1/config/config.yaml), [rule_code.md](<../../rule_for_human&AI/rule_code/rule_code.md>), [working_rule.md](<../../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md>), [MD_CONVENTION.md](../../../../.agents/rules/MD_CONVENTION.md), [NOTEBOOK_HEADER_CONVENTION.md](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [RESULTS_REPORTING.md](../../../../.agents/rules/RESULTS_REPORTING.md), [COMMIT_CONVENTION.md](../../../../.agents/rules/COMMIT_CONVENTION.md).
 - **Created**: 2026-12-11T17:35:00+07:00
-- **Last Updated**: 2026-12-11T18:15:00+07:00
+- **Last Updated**: 2026-12-23T15:30:00+07:00
 
 `[STATUS: COMPLETED]`
 
@@ -55,17 +55,16 @@
 
 ### 3.1 Phương pháp khoa học được chọn (tối ưu cho bài nộp giảng viên)
 
-Áp dụng **song song cả STL và Classical Decomposition** trên chuỗi theo tháng `AirPassengers` (`1949-01` → `1960-12`, $n = 144$, `period = 12`), kết hợp đối chiếu **STL trên chuỗi gốc (`stl_raw`)** và **STL trên chuỗi log (`stl_log`)**:
+Từ line plot của chuỗi `AirPassengers` (`1949-01` → `1960-12`, $n = 144$, `period = 12`), biên độ dao động mùa vụ phình to tỷ lệ thuận với xu hướng chung của toàn chuỗi (`44.0` năm 1949 → `232.0` năm 1960, gấp `5.27x`). Do đó, áp dụng đồng thời **STL trên thang log (`stl_log`)** và **Classical Decomposition phép nhân (`classical_multiplicative`)**, loại bỏ phân rã cộng trên chuỗi gốc (`stl_raw`):
 
-1. **STL trên chuỗi gốc (`stl_raw`)**: `STL(series, period=12, robust=True).fit()` — giữ đơn vị hành khách gốc (`Passengers`) để hiển thị 4 thành phần `Observed / Trend / Seasonal / Residual` ở [01_stl_decomposition.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/01_stl_decomposition.png), đồng thời cho thấy rõ hạn chế của phân rã cộng khi biên độ mùa vụ phình to $5.27\times$.
-2. **STL trên thang log (`stl_log`)**: `STL(np.log(series), period=12, robust=True).fit()` — tương đương phân rã nhân ($\log Y_t = T_t + S_t + R_t$), giúp chứng minh bằng số liệu định lượng rằng biến đổi log triệt tiêu phương sai thay đổi ở phần dư và đưa residual tiệm cận white noise hơn hẳn mô hình cộng trên chuỗi gốc.
-3. **Classical Decomposition (`classical_multiplicative`)**: `seasonal_decompose(series, model="multiplicative", period=12).fit()` — phân rã $Y_t = T_t \times S_t \times R_t$, hiển thị 4 thành phần ở [02_classical_decomposition.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/02_classical_decomposition.png); xử lý 12 giá trị `NaN` ở biên bằng `.dropna()` (còn $132$ quan sát hợp lệ $> 40$ lags) trước khi kiểm tra ACF/Ljung-Box và tính chỉ số sức mạnh thành phần trên không gian log.
-4. **Đánh giá định lượng**:
+1. **STL trên thang log (`stl_log`)**: `STL(np.log(series), period=12, robust=True).fit()` — tương đương phân rã nhân ($\log Y_t = T_t + S_t + R_t$), giúp ổn định phương sai phụ thuộc xu hướng trước khi tách thành phần và hiển thị 4 thành phần ở [01_stl_decomposition.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/01_stl_decomposition.png).
+2. **Classical Decomposition (`classical_multiplicative`)**: `seasonal_decompose(series, model="multiplicative", period=12).fit()` — phân rã $Y_t = T_t \times S_t \times R_t$, hiển thị 4 thành phần ở [02_classical_decomposition.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/02_classical_decomposition.png); xử lý 12 giá trị `NaN` ở biên bằng `.dropna()` (còn $132$ quan sát hợp lệ $> 40$ lags) trước khi kiểm tra ACF/Ljung-Box và tính chỉ số sức mạnh thành phần trên không gian log.
+3. **Đánh giá định lượng**:
    - **Xu hướng**: Mức đầu/cuối của `Trend`, độ tăng tuyệt đối & hệ số tăng trưởng, tỷ lệ các bước có $\Delta T_t > 0$.
    - **Độ mạnh xu hướng & mùa vụ (FPP3)**:
      - $F_T = \max\left(0, 1 - \frac{\text{Var}(R_t)}{\text{Var}(T_t + R_t)}\right)$ và $F_S = \max\left(0, 1 - \frac{\text{Var}(R_t)}{\text{Var}(S_t + R_t)}\right)$ (tính trên $\log T_t, \log S_t, \log R_t$ đối với mô hình nhân).
      - Kèm chỉ số đỉnh/đáy mùa vụ theo tháng (Tháng 7–8 so với Tháng 11 & Tháng 2).
-   - **Kiểm tra Residual có giống white noise không**: Tái sử dụng `compute_series_acf()` / `compute_acf_pacf_table()` ([autocorrelation.py](../../../../src/lab/lab_1/src/autocorrelation.py)) và `summarize_white_noise_check()` ([white_noise.py](../../../../src/lab/lab_1/src/white_noise.py)) ở 40 lags, ngưỡng tin cậy 95% ($\pm 1.96/\sqrt{n}$) và kiểm định **Ljung-Box** tại lags `[10, 20, 40]` cho cả `stl_raw`, `stl_log` và `classical_multiplicative` (và `np.log(classical.resid.dropna())`), vẽ đối chiếu tại [03_residual_diagnostics.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/03_residual_diagnostics.png).
+   - **Kiểm tra Residual có giống white noise không**: Tái sử dụng `compute_series_acf()` / `compute_acf_pacf_table()` ([autocorrelation.py](../../../../src/lab/lab_1/src/autocorrelation.py)) và `summarize_white_noise_check()` ([white_noise.py](../../../../src/lab/lab_1/src/white_noise.py)) ở 40 lags, ngưỡng tin cậy 95% ($\pm 1.96/\sqrt{n}$) và kiểm định **Ljung-Box** tại lags `[10, 20, 40]` cho cả `stl_log` và `classical_multiplicative` (và `np.log(classical.resid.dropna())`), vẽ đối chiếu tại [03_residual_diagnostics.png](../../../../src/lab/lab_1/results/exercise_3_decomposition/03_residual_diagnostics.png).
 
 ### 3.2 Ánh xạ Yêu cầu → Code → Notebook → Test → Artifact
 
@@ -186,5 +185,5 @@ Mỗi bước chỉ chuyển tiếp khi bước hiện tại hoàn thành và pa
 | **Code & Notebook mới** | [`decomposition.py`](../../../../src/lab/lab_1/src/decomposition.py), [`visualization.py`](../../../../src/lab/lab_1/src/visualization.py) (bổ sung 2 hàm), [`03_decomposition.ipynb`](../../../../src/lab/lab_1/notebook/03_decomposition.ipynb) |
 | **Tests mới** | [`test_decomposition.py`](../../../../src/lab/lab_1/src/__tests__/test_decomposition.py), [`test_03_decomposition_smoke.py`](../../../../src/lab/lab_1/notebook/__tests__/test_03_decomposition_smoke.py), [`test_exercise_3_deliverables.py`](../../../../src/lab/lab_1/__tests__/test_exercise_3_deliverables.py), cùng kiểm tra schema trong [`test_config.py`](../../../../src/lab/lab_1/config/__tests__/test_config.py) |
 | **Kết quả đầu ra** | [`REPORT.md`](../../../../src/lab/lab_1/results/exercise_3_decomposition/REPORT.md), [`summary.json`](../../../../src/lab/lab_1/results/exercise_3_decomposition/summary.json), [`decomposition_components.csv`](../../../../src/lab/lab_1/results/exercise_3_decomposition/decomposition_components.csv), `01_stl_decomposition.png`, `02_classical_decomposition.png`, `03_residual_diagnostics.png` |
-| **Số liệu thực đo nổi bật** | `STL raw`: $F_T=0.9962$, $F_S=0.9753$, residual `4/40` lags vượt 95% CI (Ljung-Box $p=0.0339$ ở lag 40); `STL log`: $F_T=0.9961$, $F_S=0.9593$, residual `4/40` lags vượt 95% CI ($p=0.0017$ ở lag 40); `Classical multiplicative` ($n=132$ hợp lệ): $F_T=0.9927$, $F_S=0.9337$, residual `15/40` lags vượt 95% CI ($p=3.67\times 10^{-19}$ ở lag 40) |
+| **Số liệu thực đo nổi bật** | `STL log`: $F_T=0.9961$, $F_S=0.9593$, residual `4/40` lags vượt 95% CI (Ljung-Box $p=0.0017$ ở lag 40); `Classical multiplicative` ($n=132$ hợp lệ): $F_T=0.9927$, $F_S=0.9337$, residual `15/40` lags vượt 95% CI ($p=3.67\times 10^{-19}$ ở lag 40) |
 | **Chưa kiểm tra ngoài phạm vi** | Chạy notebook thủ công trên VS Code UI (đã chạy đầu-cuối qua `nbconvert --execute`) |

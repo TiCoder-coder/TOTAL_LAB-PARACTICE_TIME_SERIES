@@ -61,17 +61,16 @@ def test_seasonal_profile_additive_and_multiplicative(passengers) -> None:
 def test_summarize_decomposition_structure(passengers) -> None:
     cfg, series = passengers
     period = cfg["decomposition"]["seasonal_period"]
-    stl_raw = decompose_stl(series, period=period)
     stl_log = decompose_stl(series, period=period, log_transform=True)
     classical = decompose_classical(series, period=period, model="multiplicative")
 
     summary, residual_tables = summarize_decomposition(
-        series, stl_raw, classical, cfg, stl_log_result=stl_log
+        series, stl_log, classical, cfg
     )
 
     assert summary["exercise"] == "LAB1-EX3"
     assert summary["n_observations"] == len(series)
-    assert set(summary["methods"]) == {"stl_raw", "stl_log", "classical_multiplicative"}
+    assert set(summary["methods"]) == {"stl_log", "classical_multiplicative"}
     assert set(residual_tables) == set(summary["methods"])
     for payload in summary["methods"].values():
         for key in ("model_type", "strengths", "trend_dynamics", "seasonal_profile", "residual_diagnostics"):

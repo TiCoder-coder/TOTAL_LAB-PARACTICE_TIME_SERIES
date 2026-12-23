@@ -31,7 +31,7 @@ white_noise:
 decomposition:
   seasonal_period: 12
   stl_robust: true
-  stl_include_log: true
+  stl_log_transform: true
   classical_model: "multiplicative"
 
 data_quality:

@@ -42,7 +42,7 @@ def test_config_decomposition_defaults() -> None:
     decomp = cfg["decomposition"]
     assert decomp["seasonal_period"] == 12
     assert isinstance(decomp["stl_robust"], bool)
-    assert isinstance(decomp["stl_include_log"], bool)
-    assert decomp["classical_model"] in {"additive", "multiplicative"}
+    assert decomp["stl_log_transform"] is True
+    assert decomp["classical_model"] == "multiplicative"
     assert len(cfg["visualization"]["figsize_decomposition"]) == 2
     assert len(cfg["visualization"]["figsize_residual_diagnostics"]) == 2
