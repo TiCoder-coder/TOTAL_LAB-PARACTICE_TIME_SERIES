@@ -8,51 +8,45 @@ Bài thực hành sử dụng AirPassengers Dataset, ghi nhận tổng số hàn
 
 1. [Mô tả dataset](#1-mô-tả-dataset)
 
-    1.1. [Thông tin tổng quan của tập dữ liệu](#11-thông-tin-tổng-quan-của-tập-dữ-liệu)
+   1.1. [Thông tin tổng quan của tập dữ liệu](#11-thông-tin-tổng-quan-của-tập-dữ-liệu)
 
-    1.2. [Phân tích đơn biến số lượng hành khách](#12-phân-tích-đơn-biến-số-lượng-hành-khách)
+     1.2. [Phân tích đơn biến số lượng hành khách](#12-phân-tích-đơn-biến-số-lượng-hành-khách)
 
-    1.3. [Tiền xử lý dữ liệu và đối chiếu với dữ liệu gốc](#13-tiền-xử-lý-dữ-liệu-và-đối-chiếu-với-dữ-liệu-gốc)
-
+     1.3. [Tiền xử lý dữ liệu và đối chiếu với dữ liệu gốc](#13-tiền-xử-lý-dữ-liệu-và-đối-chiếu-với-dữ-liệu-gốc)
 2. [Kiểm tra ACF/PACF](#2-kiểm-tra-acfpacf)
 
-    2.1. [Biểu đồ ACF – PACF và khoảng tin cậy 95%](#21-biểu-đồ-acf--pacf-và-khoảng-tin-cậy-95)
+   2.1. [Biểu đồ ACF – PACF và khoảng tin cậy 95%](#21-biểu-đồ-acf--pacf-và-khoảng-tin-cậy-95)
 
-    2.2. [Phân tích tự tương quan, xu hướng và tính mùa vụ](#22-phân-tích-tự-tương-quan-xu-hướng-và-tính-mùa-vụ)
-
+     2.2. [Phân tích tự tương quan, xu hướng và tính mùa vụ](#22-phân-tích-tự-tương-quan-xu-hướng-và-tính-mùa-vụ)
 3. [Kiểm tra white noise](#3-kiểm-tra-white-noise)
 
-    3.1. [Khởi tạo dữ liệu White Noise](#31-khởi-tạo-dữ-liệu-white-noise)
+   3.1. [Khởi tạo dữ liệu White Noise](#31-khởi-tạo-dữ-liệu-white-noise)
 
-    3.2. [Kết quả kiểm tra ACF của White Noise với ngưỡng tin cậy 95%](#32-kết-quả-kiểm-tra-acf-của-white-noise-với-ngưỡng-tin-cậy-95)
+     3.2. [Kết quả kiểm tra ACF của White Noise với ngưỡng tin cậy 95%](#32-kết-quả-kiểm-tra-acf-của-white-noise-với-ngưỡng-tin-cậy-95)
 
-    3.3. [So sánh ACF giữa White Noise và chuỗi AirPassengers](#33-so-sánh-acf-giữa-white-noise-và-chuỗi-airpassengers)
-
+     3.3. [So sánh ACF giữa White Noise và chuỗi AirPassengers](#33-so-sánh-acf-giữa-white-noise-và-chuỗi-airpassengers)
 4. [Phân rã chuỗi](#4-phân-rã-chuỗi)
 
-    4.1. [Phân rã 4 thành phần bằng STL và Classical Decomposition](#41-phân-rã-4-thành-phần-bằng-stl-và-classical-decomposition)
+   4.1. [Phân rã 4 thành phần bằng STL và Classical Decomposition](#41-phân-rã-4-thành-phần-bằng-stl-và-classical-decomposition)
 
-    4.2. [Đánh giá xu hướng, độ mạnh mùa vụ và kiểm tra phần dư](#42-đánh-giá-xu-hướng-độ-mạnh-mùa-vụ-và-kiểm-tra-phần-dư)
-
+     4.2. [Đánh giá xu hướng, độ mạnh mùa vụ và kiểm tra phần dư](#42-đánh-giá-xu-hướng-độ-mạnh-mùa-vụ-và-kiểm-tra-phần-dư)
 5. [Vấn đề chất lượng dữ liệu](#5-vấn-đề-chất-lượng-dữ-liệu)
 
-    5.1. [Giả lập dữ liệu khuyết (NaN) và các phương pháp xử lý](#51-giả-lập-dữ-liệu-khuyết-nan-và-các-phương-pháp-xử-lý)
+   5.1. [Giả lập dữ liệu khuyết (NaN) và các phương pháp xử lý](#51-giả-lập-dữ-liệu-khuyết-nan-và-các-phương-pháp-xử-lý)
 
-    5.2. [So sánh chuỗi thật với chuỗi sau xử lý và lựa chọn phương pháp phù hợp nhất](#52-so-sánh-chuỗi-thật-với-chuỗi-sau-xử-lý-và-lựa-chọn-phương-pháp-phù-hợp-nhất)
+     5.2. [So sánh chuỗi thật với chuỗi sau xử lý và lựa chọn phương pháp phù hợp nhất](#52-so-sánh-chuỗi-thật-với-chuỗi-sau-xử-lý-và-lựa-chọn-phương-pháp-phù-hợp-nhất)
 
-    5.3. [Phát hiện và xử lý điểm ngoại lệ](#53-phát-hiện-và-xử-lý-điểm-ngoại-lệ)
-
+     5.3. [Phát hiện và xử lý điểm ngoại lệ](#53-phát-hiện-và-xử-lý-điểm-ngoại-lệ)
 6. [Ý nghĩa trực quan hóa](#6-ý-nghĩa-trực-quan-hóa)
 
-    6.1. [Các biểu đồ trực quan hóa và insight rút ra](#61-các-biểu-đồ-trực-quan-hóa-và-insight-rút-ra)
+   6.1. [Các biểu đồ trực quan hóa và insight rút ra](#61-các-biểu-đồ-trực-quan-hóa-và-insight-rút-ra)
 
-    6.2. [Kết luận tổng hợp từ trực quan hóa](#62-kết-luận-tổng-hợp-từ-trực-quan-hóa)
-
+     6.2. [Kết luận tổng hợp từ trực quan hóa](#62-kết-luận-tổng-hợp-từ-trực-quan-hóa)
 7. [Kết luận](#7-kết-luận)
 
-    7.1. [Trả lời câu hỏi nghiệp vụ](#71-trả-lời-câu-hỏi-nghiệp-vụ)
+   7.1. [Trả lời câu hỏi nghiệp vụ](#71-trả-lời-câu-hỏi-nghiệp-vụ)
 
-    7.2. [Lưu ý kỹ thuật khi triển khai dự báo 12 tháng tiếp theo](#72-lưu-ý-kỹ-thuật-khi-triển-khai-dự-báo-12-tháng-tiếp-theo)
+     7.2. [Lưu ý kỹ thuật khi triển khai dự báo 12 tháng tiếp theo](#72-lưu-ý-kỹ-thuật-khi-triển-khai-dự-báo-12-tháng-tiếp-theo)
 
 ## 1. Mô tả dataset
 
@@ -86,34 +80,33 @@ Thống kê mô tả tổng quát trên dữ liệu gốc:
 **Kết luận sơ bộ về hiện trạng tập dữ liệu gốc:**
 
 - **Về tính đầy đủ và miền giá trị**: Bộ dữ liệu đầy đủ 144 bản ghi tương ứng 12 năm quan sát, không xuất hiện ô dữ liệu trống cũng như không có giá trị âm hoặc bất hợp lý.
-
 - **Về hạn chế định dạng ban đầu**: Thời điểm quan sát mới dừng ở dạng văn bản rời rạc gắn với số thứ tự dòng chứ chưa được tổ chức thành một trục thời gian liên tục theo tháng, nên chưa thể kiểm chứng tự động liệu có tháng nào bị bỏ sót hoặc trùng lặp hay không; đồng thời nhãn trường `#Passengers` còn chứa ký tự đặc biệt chưa đồng nhất.
-
 - **Về dấu hiệu phân bố**: Độ lệch chuẩn khá lớn (`119.97` so với trung bình `280.30`) và mức trung bình cao hơn trung vị (`280.30 > 265.50`), gợi ý dữ liệu không phân bố đối xứng quanh một mức cố định — cần làm rõ hơn qua phân tích đơn biến.
 
 ### 1.2. Phân tích đơn biến số lượng hành khách
 
 Khảo sát sâu hơn phân phối đơn biến của lượng hành khách hàng tháng nhằm đánh giá hình thái tập trung, mức độ trải rộng và khả năng tồn tại điểm dị biệt trước khi quyết định phương án tiền xử lý:
 
-| Chỉ tiêu phân phối đơn biến | Giá trị ghi nhận | Nhận định |
-|---|---:|---|
-| **Trung bình so với Trung vị** | `280.30` so với `265.50` | Trung bình lớn hơn trung vị, đuôi phân phối kéo về phía giá trị cao |
-| **Khoảng tứ phân vị (IQR = Q75 − Q25)** | `180.50` (`180.00` – `360.50`) | 50% số tháng ở vùng giữa trải trên biên độ rộng 180.5 nghìn lượt |
-| **Hệ số biến thiên (CV)** | `42.80%` | Mức độ biến động tổng thể lớn so với giá trị trung bình |
-| **Hệ số bất đối xứng (Skewness)** | `+0.5835` | Phân phối lệch phải rõ rệt |
-| **Độ nhọn (Kurtosis)** | `-0.3938` | Phân phối bẹt và trải rộng, không tập trung nhọn quanh một mức đơn lẻ |
-| **Kiểm tra ngoại lệ theo ngưỡng 1.5 × IQR** | `0` điểm vượt `[-90.75, 631.25]` | Không có điểm dị biệt cực đoan tách rời khỏi tập dữ liệu |
+| Chỉ tiêu phân phối đơn biến                 | Giá trị ghi nhận                 | Nhận định                                                             |
+| ------------------------------------------- | -------------------------------: | --------------------------------------------------------------------- |
+| **Trung bình so với Trung vị**              | `280.30` so với `265.50`         | Trung bình lớn hơn trung vị, đuôi phân phối kéo về phía giá trị cao   |
+| **Khoảng tứ phân vị (IQR = Q75 − Q25)**     | `180.50` (`180.00` – `360.50`)   | biên độ rộng 180.5 nghìn lư50% số tháng ở vùng giữa trải trên ợt      |
+| **Hệ số biến thiên (CV)**                   | `42.80%`                         | Mức độ biến động tổng thể lớn so với giá trị trung bình               |
+| **Hệ số bất đối xứng (Skewness)**           | `+0.5835`                        | Phân phối lệch phải rõ rệt                                            |
+| **Độ nhọn (Kurtosis)**                      | `-0.3938`                        | Phân phối bẹt và trải rộng, không tập trung nhọn quanh một mức đơn lẻ |
+| **Kiểm tra ngoại lệ theo ngưỡng 1.5 × IQR** | `0` điểm vượt `[-90.75, 631.25]` | Không có điểm dị biệt cực đoan tách rời khỏi tập dữ liệu              |
 
 ![Phân phối đơn biến của số lượng hành khách](../exercise_1_acf_pacf/00_passengers_univariate_distribution.png)
 
 **Kết luận từ phân tích đơn biến và cơ sở cho bước tiền xử lý:**
-- Biểu đồ tần suất và đường mật độ cho thấy số lượng hành khách có **phân phối lệch phải và trải rộng**: mật độ quan sát tập trung dày hơn ở ngưỡng thấp–trung bình (`150–320` nghìn lượt) và vươn dài về nhóm các tháng cao điểm (`500–622` nghìn lượt).
 
+- Biểu đồ tần suất và đường mật độ cho thấy số lượng hành khách có **phân phối lệch phải và trải rộng**: mật độ quan sát tập trung dày hơn ở ngưỡng thấp–trung bình (`150–320` nghìn lượt) và vươn dài về nhóm các tháng cao điểm (`500–622` nghìn lượt).
 - Trên biểu đồ hộp (Boxplot), toàn bộ 144 quan sát đều nằm gọn trong phạm vi hợp lệ theo quy tắc tứ phân vị (`0` ngoại lệ tách rời). Điều này xác nhận các giá trị lớn không phải nhiễu hay lỗi ghi chép đơn lẻ mà phản ánh sự dịch chuyển quy mô vận chuyển hành khách qua các năm.
 
 ### 1.3. Tiền xử lý dữ liệu và đối chiếu với dữ liệu gốc
 
 Quy trình tiền xử lý được thực hiện gồm hai nhóm bước bổ trợ nhau:
+
 1. **Làm sạch dữ liệu (Cleaning)**: Chuẩn hóa lại tên trường giá trị (bỏ ký tự đặc biệt `#` và khoảng trắng dư), xác thực kiểu số hợp lệ trên toàn bộ 144 quan sát, sắp xếp đúng trình tự thời gian và rà soát loại bỏ các bản ghi trùng mốc tháng.
 2. **Chuẩn hóa cấu trúc thời gian (Normalization)**: Chuyển đổi chuỗi năm–tháng sang trục thời gian chuẩn hóa tại thời điểm đầu mỗi tháng, đồng thời áp lưới tần suất hàng tháng cố định xuyên suốt từ tháng 01/1949 đến tháng 12/1960 để kiểm chứng tính liên tục không đứt quãng của chuỗi.
 
@@ -137,14 +130,15 @@ Sau bước làm sạch và chuẩn hóa trục thời gian, khi biểu diễn c
 Để đánh giá xem số lượng hành khách ở thời điểm hiện tại có mối liên hệ phụ thuộc với các tháng trong quá khứ hay không, bộ dữ liệu được khảo sát thông qua hai thước đo tự tương quan đến **40 lags** (tương ứng hơn 3 chu kỳ năm):
 
 - **Hàm tự tương quan (ACF)**: Đo lường mức độ tương quan tuyến tính tổng hợp giữa lượng hành khách tháng hiện tại với tháng cách đó $k$ tháng (bao gồm cả tác động trực tiếp lẫn tác động bắc cầu qua các tháng trung gian).
-
 - **Hàm tự tương quan riêng phần (PACF)**: Đo lường tác động trực tiếp thuần túy của tháng cách đó $k$ tháng lên tháng hiện tại sau khi đã loại bỏ ảnh hưởng của các tháng nằm giữa từ $1$ đến $k - 1$.
 
 ### 2.1. Biểu đồ ACF – PACF và khoảng tin cậy 95%
 
 Với quy mô mẫu $N = 144$ tháng, khoảng tin cậy **95%** dùng để kiểm định giả thuyết không có tự tương quan được xác định bởi ngưỡng:
 
-$$\pm \frac{1.96}{\sqrt{144}} = \pm 0.1633$$
+$$
+\pm \frac{1.96}{\sqrt{144}} = \pm 0.1633
+$$
 
 Mọi hệ số nằm trong dải nền hồng $[-0.1633, +0.1633]$ được xem là dao động ngẫu nhiên không có ý nghĩa thống kê ở mức tin cậy 95%; ngược lại, các cột vượt ra ngoài ngưỡng này chứng minh tồn tại mối phụ thuộc thực chất theo thời gian.
 
@@ -169,14 +163,12 @@ Bảng tổng hợp giá trị ACF và PACF tại các độ trễ đại diện
 Từ biểu đồ và bảng số liệu ở trên, ba đặc tính cốt lõi của chuỗi dữ liệu được xác lập rõ ràng:
 
 1. **Chuỗi có tự tương quan mạnh không? — Có, tự tương quan rất mạnh và kéo dài**:
-   - Ngay tại độ trễ đầu tiên, hệ số tự tương quan đạt tới **`+0.9480`**, lớn gấp gần **5.8 lần** biên độ khoảng tin cậy 95% (`±0.1633`).
+   - Ngay tại độ trễ đầu tiên, hệ số tự tương quan đạt tới `+0.9480`, lớn gấp gần **5.8 lần** biên độ khoảng tin cậy 95% (`±0.1633`).
    - Toàn bộ **40/40 độ trễ trên biểu đồ ACF** đều nằm ngoài vùng không có ý nghĩa thống kê; trên biểu đồ PACF cũng có **6/40 độ trễ** vượt ngưỡng tin cậy 95% (`Lag 1, 2, 9, 10, 11, 13`). Điều này khẳng định dữ liệu có tính phụ thuộc lịch sử cực cao, hoàn toàn không phải biến động ngẫu nhiên rời rạc.
 2. **Chuỗi có xu hướng (Trend) không? — Có xu hướng tăng dài hạn rõ rệt**:
    - Trên biểu đồ ACF, các cột hệ số không suy giảm nhanh về 0 mà hạ thấp rất chậm rãi và đều đặn qua nhiều năm, cho thấy chuỗi không dừng quanh một mức trung bình cố định mà bị chi phối mạnh bởi xu hướng tăng trưởng dài hạn.
-
 3. **Chuỗi có tính mùa vụ (Seasonality) không? — Có tính mùa vụ chu kỳ 12 tháng rất rõ**:
-   - Quan sát dọc theo đường bao của biểu đồ ACF, thay vì giảm dần theo đường thẳng, các cột ACF uốn lượn theo hình gợn sóng đều đặn: sau khi chạm đáy cục bộ quanh `Lag 8` (`+0.6556`), `Lag 20` (`+0.4416`) và `Lag 32` (`+0.2643`), hệ số tự tương quan bật tăng trở lại tạo thành các **đỉnh cục bộ rõ nét** đúng tại các bội số của 12 tháng gồm **`Lag 12` (`+0.7604`)**, **`Lag 24` (`+0.5322`)** và **`Lag 36` (`+0.3370`)**.
-
+   - Quan sát dọc theo đường bao của biểu đồ ACF, thay vì giảm dần theo đường thẳng, các cột ACF uốn lượn theo hình gợn sóng đều đặn: sau khi chạm đáy cục bộ quanh `Lag 8` (`+0.6556`), `Lag 20` (`+0.4416`) và `Lag 32` (`+0.2643`), hệ số tự tương quan bật tăng trở lại tạo thành các **đỉnh cục bộ rõ nét** đúng tại các bội số của 12 tháng gồm `Lag 12` **(**`+0.7604`**)**, `Lag 24` **(**`+0.5322`**)** và `Lag 36` **(**`+0.3370`**)**.
    - Sự lặp lại chính xác sau mỗi 12 độ trễ chứng minh nhu cầu vận chuyển hành khách vận động theo chu kỳ mùa vụ hàng năm ổn định (tháng cao điểm hoặc thấp điểm của năm nay có sự tương đồng mạnh với đúng tháng đó của các năm trước).
 
 ## 3. Kiểm tra white noise
@@ -194,6 +186,7 @@ Với độ dài mẫu $n = 1.000$, khoảng tin cậy 95% để kiểm tra gi�
 ![ACF của white noise với ngưỡng tin cậy 95%](../exercise_2_white_noise/02_white_noise_acf_95ci.png)
 
 Quan sát biểu đồ ACF của chuỗi White Noise qua 40 độ trễ:
+
 - Các cột hệ số tự tương quan dao động nhỏ và ngẫu nhiên quanh đường `0`, không có quy luật tăng hay giảm rõ rệt.
 - Có **39/40 độ trễ** nằm gọn trong dải ngưỡng tin cậy 95% (`±0.0620`), chỉ duy nhất **1 độ trễ** (`Lag 1 = +0.0871`) vượt nhẹ ra ngoài ngưỡng. Về mặt xác suất thống kê, ở mức ý nghĩa 5%, một chuỗi nhiễu trắng thuần túy vẫn kỳ vọng có khoảng 2/40 độ trễ vượt ngưỡng do ngẫu nhiên; kiểm định tổng hợp Ljung–Box tại các mốc trễ 10, 20 và 40 đều cho giá trị $p > 0.05$ (`0.33`, `0.14`, `0.56`), xác nhận chuỗi mô phỏng đạt chuẩn **White Noise**.
 
@@ -201,12 +194,12 @@ Quan sát biểu đồ ACF của chuỗi White Noise qua 40 độ trễ:
 
 ![So sánh ACF của white noise và AirPassengers](../exercise_2_white_noise/03_acf_comparison_wn_vs_airpassengers.png)
 
-| Tiêu chí đối chiếu | White Noise (`n = 1.000`) | AirPassengers (`n = 144`) |
-|---|---:|---:|
-| **Ngưỡng tin cậy 95% (±)** | `±0.0620` | `±0.1633` |
-| **Số độ trễ vượt ngưỡng (trên 40)** | `1 / 40` | `40 / 40` |
-| **Biên độ cực đại \|ACF\|** | `0.0871` (`Lag 1`) | `0.9480` (`Lag 1`) |
-| **Giá trị tại các mốc xa (`Lag 12` / `Lag 40`)** | `-0.0074` / `-0.0024` | `+0.7604` / `+0.1722` |
+| Tiêu chí đối chiếu                                       | White Noise (`n = 1.000`) | AirPassengers (`n = 144`) |
+| -------------------------------------------------------- | ------------------------: | ------------------------: |
+| **Ngưỡng tin cậy 95% (±)**                               | `±0.0620`                 | `±0.1633`                 |
+| **Số độ trễ vượt ngưỡng (trên 40)**                      | `1 / 40`                  | `40 / 40`                 |
+| **Biên độ cực đại |ACF|**                                | `0.0871` (`Lag 1`)        | `0.9480` (`Lag 1`)        |
+| **Giá trị tại các mốc xa (**`Lag 12` **/** `Lag 40`**)** | `-0.0074` / `-0.0024`     | `+0.7604` / `+0.1722`     |
 
 **5 câu mô tả sự khác nhau giữa ACF của White Noise và ACF của chuỗi AirPassengers:**
 
@@ -232,12 +225,12 @@ Cả hai biểu đồ đều tách rõ động lực nền của chuỗi: đư�
 
 ![Đối chiếu phần dư và ACF phần dư giữa STL và Classical Decomposition](../exercise_3_decomposition/03_residual_diagnostics.png)
 
-| Tiêu chí đánh giá | STL | Classical (Multiplicative) |
-|---|---:|---:|
-| **Độ mạnh xu hướng** | `0.9962` | `0.9927` |
-| **Độ mạnh mùa vụ** | `0.9753` | `0.9337` |
-| **Số độ trễ ACF phần dư vượt ngưỡng 95% (trên 40)** | `4 / 40` | `15 / 40` |
-| **Kiểm định Ljung–Box trên phần dư (`p`-value lag 40)** | `0.0339` (`< 0.05`) | `< 0.0001` (`< 0.05`) |
+| Tiêu chí đánh giá                                           | STL                 | Classical (Multiplicative) |
+| ----------------------------------------------------------- | ------------------: | -------------------------: |
+| **Độ mạnh xu hướng**                                        | `0.9962`            | `0.9927`                   |
+| **Độ mạnh mùa vụ**                                          | `0.9753`            | `0.9337`                   |
+| **Số độ trễ ACF phần dư vượt ngưỡng 95% (trên 40)**         | `4 / 40`            | `15 / 40`                  |
+| **Kiểm định Ljung–Box trên phần dư (**`p`**-value lag 40)** | `0.0339` (`< 0.05`) | `< 0.0001` (`< 0.05`)      |
 
 Từ các biểu đồ và chỉ số đối chiếu trên, ba câu hỏi trọng tâm được kết luận ngắn gọn như sau:
 
@@ -253,11 +246,13 @@ Từ các biểu đồ và chỉ số đối chiếu trên, ba câu hỏi trọn
 ### 5.1. Giả lập dữ liệu khuyết (NaN) và các phương pháp xử lý
 
 Do chuỗi `AirPassengers` gốc hoàn toàn sạch (`0` giá trị khuyết), để kiểm định khả năng phục hồi dữ liệu thiếu, ta tiến hành **giả lập dữ liệu khuyết có kiểm soát** trên bản sao của chuỗi:
-- **Cách giả lập `NaN`**: Che ngẫu nhiên **12/144 quan sát (`8.33%`)** trải đều trên nhiều giai đoạn của chuỗi (từ 1950 đến 1960), đồng thời giữ nguyên điểm đầu tiên và điểm cuối cùng nhằm đảm bảo mọi phương pháp đều có điểm neo hợp lệ ở hai biên. Các vị trí bị che được lưu làm chuẩn đối chiếu (*ground truth*) để đo sai số khôi phục chính xác.
+
+- **Cách giả lập** `NaN`: Che ngẫu nhiên **12/144 quan sát (**`8.33%`**)** trải đều trên nhiều giai đoạn của chuỗi (từ 1950 đến 1960), đồng thời giữ nguyên điểm đầu tiên và điểm cuối cùng nhằm đảm bảo mọi phương pháp đều có điểm neo hợp lệ ở hai biên. Các vị trí bị che được lưu làm chuẩn đối chiếu (*ground truth*) để đo sai số khôi phục chính xác.
 
 ![Chuỗi gốc và 12 vị trí giả lập dữ liệu khuyết](../exercise_4_data_quality/01_original_and_missing_series.png)
 
 Hai phương pháp điền khuyết được áp dụng và đối chiếu trên cùng 12 vị trí bị khuyết:
+
 1. **Forward-fill**: Lấy giá trị hợp lệ liền trước gần nhất kéo sang để lấp đầy vị trí bị khuyết; chỉ sử dụng thông tin quá khứ.
 2. **Interpolation (nội suy tuyến tính theo thời gian)**: Nối thẳng giữa hai giá trị hợp lệ liền kề trước và sau khoảng trống theo đúng khoảng cách thời gian.
 
@@ -272,15 +267,17 @@ Hai phương pháp điền khuyết được áp dụng và đối chiếu trên
 | **Forward-fill** | `12/12` (`100%`) | `19.50` | `27.32` | Tạo đoạn nằm ngang (bậc thang), trễ nhịp tại các tháng tăng/giảm mạnh (như năm 1960) |
 | **Interpolation** | `12/12` (`100%`) | `16.56` | `21.09` | Bám sát độ dốc xu hướng và nhịp lên–xuống giữa hai tháng lân cận |
 
-**Kết luận phương pháp phù hợp nhất trong xử lý `NaN`:**
-- **Interpolation là phương pháp phù hợp nhất** để khôi phục dữ liệu khuyết trên chuỗi `AirPassengers` phục vụ phân tích lịch sử và chuẩn bị dữ liệu đầu vào: sai số giảm rõ rệt so với Forward-fill (**`MAE` thấp hơn `15.1%` và `RMSE` thấp hơn `22.8%`**), hạn chế hiện tượng gãy khúc bậc thang ở những vùng chuỗi có độ dốc xu hướng và biên độ mùa vụ lớn.
+**Kết luận phương pháp phù hợp nhất trong xử lý** `NaN`**:**
+
+- **Interpolation là phương pháp phù hợp nhất** để khôi phục dữ liệu khuyết trên chuỗi `AirPassengers` phục vụ phân tích lịch sử và chuẩn bị dữ liệu đầu vào: sai số giảm rõ rệt so với Forward-fill (`MAE` **thấp hơn** `15.1%` **và** `RMSE` **thấp hơn** `22.8%`), hạn chế hiện tượng gãy khúc bậc thang ở những vùng chuỗi có độ dốc xu hướng và biên độ mùa vụ lớn.
 - Tuy nhiên, nếu áp dụng vào **hệ thống dự báo trực tuyến theo thời gian thực** (nơi chưa có dữ liệu tương lai ở phía sau khoảng trống), **Forward-fill** vẫn là lựa chọn an toàn hơn vì đảm bảo tính nhân quả và không gây rò rỉ thông tin tương lai.
 
 ### 5.3. Phát hiện và xử lý điểm ngoại lệ
 
 Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm tra dưới góc độ điểm dị biệt thông qua **thống kê trượt 12 tháng** (*Rolling mean/variance*) và **Z-score** (ngưỡng `±2.5`):
+
 - Trên chuỗi gốc sạch, phương sai trượt tăng mạnh từ `188.24` lên `6043.06` và `Z-score` toàn cục gắn cờ 2 điểm cao ở mùa hè năm 1960 (`1960-07`, `1960-08`); đây thực chất là đỉnh mùa vụ cộng hưởng xu hướng tăng chứ không phải lỗi dữ liệu.
-- Khi thử nghiệm tiêm thêm **3 điểm dị biệt nhân tạo** biên độ `5.0` độ lệch chuẩn (tại `1953-10`, `1954-12`, `1956-09`), cả phương pháp trượt lẫn `Z-score` đều **phát hiện chính xác `3/3` điểm bất thường**; sau bước làm sạch các điểm bị gắn cờ bằng nội suy nội bộ, sai số `MAE` so với chuỗi gốc giảm từ **`12.50` xuống còn `0.82`**.
+- Khi thử nghiệm tiêm thêm **3 điểm dị biệt nhân tạo** biên độ `5.0` độ lệch chuẩn (tại `1953-10`, `1954-12`, `1956-09`), cả phương pháp trượt lẫn `Z-score` đều **phát hiện chính xác** `3/3` **điểm bất thường**; sau bước làm sạch các điểm bị gắn cờ bằng nội suy nội bộ, sai số `MAE` so với chuỗi gốc giảm từ `12.50` **xuống còn** `0.82`.
 
 ![Phát hiện điểm ngoại lệ bằng thống kê trượt và Z-score](../exercise_4_data_quality/05_outlier_detection.png)
 
@@ -290,13 +287,13 @@ Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm t
 
 ### 6.1. Các biểu đồ trực quan hóa và insight rút ra
 
-**1. Biểu đồ đường toàn bộ chuỗi (`Line Chart`)**
+**1. Biểu đồ đường toàn bộ chuỗi (**`Line Chart`**)**
 
 ![Biểu đồ đường toàn bộ chuỗi AirPassengers](../exercise_5_visualization/01_full_timeseries_line.png)
 
 - **Insight rút ra**: Đường biểu diễn đi lên đều đặn xuyên suốt giai đoạn 1949–1960 kèm các nhịp răng cưa lặp lại hằng năm (`104` tại `1949-11` lên `622` tại `1960-07`). Đáng chú ý, khoảng cách giữa đỉnh và đáy mỗi năm nới rộng dần theo thời gian, cho thấy độ biến động của lưu lượng hành khách tăng tỷ lệ thuận với quy mô tăng trưởng.
 
-**2. Biểu đồ trung bình trượt và độ lệch chuẩn trượt (`window = 12`)**
+**2. Biểu đồ trung bình trượt và độ lệch chuẩn trượt (**`window = 12`**)**
 
 ![Rolling mean và rolling std với cửa sổ 12 tháng](../exercise_5_visualization/02_rolling_mean_std_w12.png)
 
@@ -304,13 +301,13 @@ Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm t
   - Đường trung bình trượt 12 tháng loại bỏ hoàn toàn dao động mùa vụ và vạch ra xu hướng tăng trưởng gần như đơn điệu (`126.67` lên `476.17`, gấp `3.76` lần).
   - Đường độ lệch chuẩn trượt tăng mạnh từ `13.72` lên `77.74` (đỉnh `84.62`), cung cấp bằng chứng trực quan rõ ràng về hiện tượng **phương sai tăng theo mức xu hướng** (*heteroscedasticity*), khẳng định chuỗi mang cấu trúc nhân thay vì cộng tính thuần túy.
 
-**3. Biểu đồ mùa vụ theo tháng (`Seasonal Plot`)**
+**3. Biểu đồ mùa vụ theo tháng (**`Seasonal Plot`**)**
 
 ![Biểu đồ mùa vụ theo tháng qua từng năm](../exercise_5_visualization/03_monthly_seasonal_plot.png)
 
 - **Insight rút ra**: Các đường biểu diễn của 12 năm xếp lớp gần như song song từ dưới lên trên và giữ nguyên cùng một hình dáng qua mọi năm — khẳng định pha mùa vụ ổn định tuyệt đối, trong đó nhu cầu bay bùng nổ vào **Tháng 6–Tháng 8** (đỉnh cao nhất Tháng 7) và chùng xuống rõ rệt vào **Tháng 11 và Tháng 2**.
 
-**4. Bản đồ nhiệt mùa vụ (`Heatmap month × year`)**
+**4. Bản đồ nhiệt mùa vụ (**`Heatmap month × year`**)**
 
 ![Bản đồ nhiệt mùa vụ theo tháng và năm](../exercise_5_visualization/04_seasonality_heatmap_month_year.png)
 
@@ -324,7 +321,7 @@ Bên cạnh dữ liệu khuyết, chất lượng chuỗi còn được kiểm t
 
 ## 7. Kết luận
 
-Từ toàn bộ kết quả phân tích ở 6 phần trên, câu trả lời cho câu hỏi nghiệp vụ đặt ra ban đầu là: **CÓ — Tập dữ liệu `AirPassengers` hoàn toàn phù hợp và có nền tảng cấu trúc rất tốt để sử dụng cho bài toán dự báo tổng số hành khách hàng tháng trong 12 tháng tiếp theo.**
+Từ toàn bộ kết quả phân tích ở 6 phần trên, câu trả lời cho câu hỏi nghiệp vụ đặt ra ban đầu là: **CÓ — Tập dữ liệu** `AirPassengers` **hoàn toàn phù hợp và có nền tảng cấu trúc rất tốt để sử dụng cho bài toán dự báo tổng số hành khách hàng tháng trong 12 tháng tiếp theo.**
 
 Kết luận này được bảo chứng đồng thời bởi 4 trụ cột bằng chứng thực nghiệm:
 
