@@ -1,0 +1,150 @@
+# LAB2-PLAN — KẾ HOẠCH THỰC HIỆN LAB 2 (TIME SERIES: KIỂM ĐỊNH ADF & MÔ HÌNH ARIMA/SARIMA)
+
+- **Motivation/Background**: Lab 2 là bài thực hành "Kiểm định ADF & Chuẩn bị mô hình ARIMA/SARIMA" (đề `excercise_stats_models.pdf`). Plan này chốt phạm vi, hạ tầng dùng chung và các điểm còn mở trước khi chia việc.
+- **Purpose**: Chuẩn hóa phạm vi, phân rã yêu cầu của đề thành các hạng mục có ID, cấu trúc triển khai và đầu ra kỳ vọng của Lab 2, làm đầu vào để chia task cho cả nhóm.
+- **Overview Pipeline**: Đọc đề → tách thành Bài 1–5 (dataset 1) + bài nâng cao SARIMA (dataset 2) → bổ sung hạ tầng dùng chung và báo cáo tổng hợp theo quy tắc nhóm → liệt kê các điểm chưa chốt. Phần đặc tả chi tiết từng bước nằm ở plan detail (phụ trách: Hưng).
+- **Detailed Plan**: §1 At a Glance & Tiến độ; §2 Tổng quan & Nguyên tắc chung; §3 Phân rã yêu cầu của đề và phân công; §4 Cấu trúc thư mục kỳ vọng; §5 Đầu ra cuối cùng; §6 Điểm chưa chốt và liên kết sang plan detail.
+- **References**: [`LAB1-PLAN.MD`](../lab1/LAB1-PLAN.MD), [`.agents/rules/MD_CONVENTION.md`](../../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`.agents/rules/NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [`.agents/templates/PROJECT_ROADMAP_TEMPLATE.md`](../../../../.agents/templates/PROJECT_ROADMAP_TEMPLATE.md), [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`](../../../../.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), [`src/lab/lab_2/README.md`](../../../../src/lab/lab_2/README.md).
+- **Created**: 2026-12-24T11:57:03+07:00
+- **Last Updated**: 2026-12-24T12:35:49+07:00
+
+`[STATUS: DRAFT]`
+
+---
+
+## 1. AT A GLANCE & TIẾN ĐỘ
+
+**Progress: `0 / 8` hạng mục hoàn thành** — Mới có plan overview (bản nháp). Chưa có plan detail, chưa phân công, chưa có code.
+
+```text
+░░░░░░░░░░░░░░░   0/8 (0%)   █ = done, ░ = remaining
+```
+
+1. **LAB2-INF — Hạ tầng dùng chung** (cấu hình, tải dữ liệu, chỉ số đánh giá, vẽ/lưu kết quả) — `[ ]`
+2. **LAB2-EX1 — Bài 1: Khám phá dữ liệu (EDA)** — `[ ]`
+3. **LAB2-EX2 — Bài 2: Kiểm định ADF trên chuỗi gốc** — `[ ]`
+4. **LAB2-EX3 — Bài 3: Sai phân & kiểm định lại** — `[ ]`
+5. **LAB2-EX4 — Bài 4: Phân tích ACF & PACF, đề xuất (p, d, q)** — `[ ]`
+6. **LAB2-EX5 — Bài 5: Thiết lập ARIMA, dự đoán, đánh giá** — `[ ]`
+7. **LAB2-EX6 — Bài nâng cao: SARIMA trên dataset 2** — `[ ]`
+8. **LAB2-EX7 — Báo cáo tổng hợp Lab 2** — `[ ]`
+
+> Status legend: `[X]` done · `[~]` in progress / needs refactor · `[ ]` not started · `[!]` blocked.
+
+**Next:** Hưng hoàn thành plan detail; cả nhóm chốt các điểm ở §6.1 rồi chia task theo §3.
+
+---
+
+## 2. TỔNG QUAN & NGUYÊN TẮC CHUNG
+
+| Hạng mục | Quy ước (nguồn) |
+|---|---|
+| **Chủ đề** | Nhận diện chuỗi dừng/không dừng, kiểm định ADF, xác định `d`, kết hợp ADF với ACF/PACF, chuẩn bị dữ liệu cho ARIMA/SARIMA, đánh giá mô hình (6 mục tiêu trong đề). |
+| **Dataset 1 (Bài 1–5)** | "Monthly Retail Sales" — tải theo link của đề: `https://raw.githubusercontent.com/selva86/datasets/master/a10.csv`. Dùng cho toàn bộ Bài 1–5. |
+| **Dataset 2 (bài nâng cao)** | AirPassengers — tải theo link của đề: `https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv` (144 quan sát, 1949–1960, tháng, `s = 12`). |
+| **Nguồn dữ liệu** | Theo đề bài (hai link trên), khác Lab 1 dùng Kaggle API. Cách lưu cache chốt ở plan detail. |
+| **Chia dữ liệu** | Train 80% / Test 20%, giữ nguyên thứ tự thời gian, **không shuffle** (Bài 5). |
+| **Chỉ số đánh giá bắt buộc** | MAE, RMSE, MAPE (Bài 5). Bài nâng cao yêu cầu tối thiểu MAE, RMSE. |
+| **Tham số gợi ý của đề (SARIMA)** | `s = 12`, `d = 1` (loại trend), `D = 1` (loại mùa vụ). |
+| **Nguyên tắc trình bày** | Mỗi bài là một notebook mỏng gọi module trong `src/`; không viết script riêng cho từng bài; tham số đặt trong `config/config.yaml`, không hardcode. Sau khi xong các bài, tổng hợp thành báo cáo `.md`/HTML (quy tắc nhóm). |
+| **Quy trình mỗi bài** | Plan before process → người phụ trách duyệt → code → test → `REPORT.md`. Plan phải map từng yêu cầu của plan detail sang bước, module, test và output (Rule 014 trong [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md)). Viết plan xong thì dừng chờ duyệt. |
+| **Câu bắt buộc khi viết requirement/giao việc cho agent** | "Trước khi triển khai, hãy làm rõ với tôi những điểm mà bạn chưa rõ ràng, bạn còn đang cho là giả định nếu như tôi không cung cấp đủ ngữ cảnh." |
+| **Cách chia task** | **Mỗi người một bài** (6 bài của đề cho 6 người; chốt 2026-12-24); xem §3.1. |
+| **Nhánh làm việc** | `lab2.v<index>`; ai push nhánh phải báo lên Zalo. |
+| **Phân vai lập plan** | Plan overview: **Huy**. Plan detail: **Hưng**. |
+
+---
+
+## 3. PHÂN RÃ YÊU CẦU CỦA ĐỀ VÀ PHÂN CÔNG
+
+Cột "Nhiệm vụ" lấy nguyên các mục của đề; cột "Câu hỏi phải trả lời" là các câu đề yêu cầu, sẽ được trả lời trong notebook và `REPORT.md` của từng bài, dựa trên số liệu thật.
+
+| ID | Thành viên | Bài tập | Nhiệm vụ (theo đề) | Câu hỏi phải trả lời (theo đề) | Trạng thái | Deadline |
+|---|---|---|---|---|---|---|
+| `LAB2-INF` | `Chưa phân` | **Hạ tầng dùng chung** (bổ sung, không có trong đề) | Đọc cấu hình, tải dữ liệu theo link của đề, tính MAE/RMSE/MAPE, vẽ và lưu kết quả; dùng chung cho EX1–EX6. | — | `[ ]` | `Chưa chốt` |
+| `LAB2-EX1` | `Chưa phân` | **Bài 1: Khám phá dữ liệu (EDA)** (dataset 1) | Load dữ liệu; chuyển `date` thành index thời gian; vẽ đồ thị chuỗi thời gian. | Chuỗi có xu hướng không? Có dấu hiệu mùa vụ không? Chuỗi có khả năng dừng không? | `[ ]` | `Chưa chốt` |
+| `LAB2-EX2` | `Chưa phân` | **Bài 2: Kiểm định ADF trên chuỗi gốc** | Chạy ADF trên chuỗi gốc; báo ADF statistic, p-value, kết luận dừng/không dừng. | H₀ của ADF là gì? p-value cho biết điều gì? Chuỗi có dừng không? | `[ ]` | `Chưa chốt` |
+| `LAB2-EX3` | `Chưa phân` | **Bài 3: Sai phân & kiểm định lại** | Sai phân bậc 1; vẽ lại chuỗi sau sai phân; ADF lần 2. | Sau sai phân chuỗi đã dừng chưa? Giá trị `d` trong ARIMA là bao nhiêu? | `[ ]` | `Chưa chốt` |
+| `LAB2-EX4` | `Chưa phân` | **Bài 4: Phân tích ACF & PACF** | Vẽ ACF và PACF của chuỗi đã dừng; đề xuất `(p, d, q)`. | ACF cắt cụt ở lag nào? PACF cắt cụt ở lag nào? Gợi ý mô hình ARIMA(p,d,q)? | `[ ]` | `Chưa chốt` |
+| `LAB2-EX5` | `Chưa phân` | **Bài 5: ARIMA — dự đoán — đánh giá** | (1) Chia train 80%/test 20%, không shuffle. (2) Đề xuất 1–2 mô hình ARIMA từ ACF/PACF, fit trên train, ghi AIC và BIC. (3) Chẩn đoán phần dư: residuals theo thời gian, ACF của residuals, mean ≈ 0, tự tương quan. (4) Dự đoán trên test, vẽ Train/Test thực tế/Forecast. (5) Đánh giá bằng MAE, RMSE, MAPE. | 9 câu: vì sao không shuffle và test set dùng để làm gì; ý nghĩa `p, d, q`; mô hình có hội tụ không; residuals có phải white noise không; nếu còn tự tương quan thì điều chỉnh gì; dự đoán có bám xu hướng không; sai lệch lớn nhất ở đâu; chỉ số nào nhạy với outlier nhất; RMSE lớn hay nhỏ nói lên điều gì. | `[ ]` | `Chưa chốt` |
+| `LAB2-EX6` | `Chưa phân` | **Bài nâng cao: SARIMA** (dataset 2) | (1) Vẽ chuỗi, nhận diện mùa vụ. (2) ADF chuỗi gốc. (3) Sai phân thường + mùa vụ. (4) ACF/PACF xác định `(p, q, P, Q)`. (5) Fit SARIMA. (6) Forecast và đánh giá MAE, RMSE. (7) So sánh với ARIMA. | Đề kỳ vọng ADF chuỗi gốc là không dừng; các câu hỏi khác của bài này do đề không nêu, sẽ chốt ở plan detail. | `[ ]` | `Chưa chốt` |
+| `LAB2-EX7` | `Chưa phân` | **Báo cáo tổng hợp Lab 2** (theo quy tắc nhóm, không có trong đề) | Tổng hợp kết quả EX1–EX6 thành báo cáo `.md`/HTML. | Kết luận quy trình chọn `d`, `(p, q)`, `(P, Q)` và so sánh ARIMA với SARIMA. | `[ ]` | `Chưa chốt` |
+
+> Cột **Thành viên** và **Deadline** bỏ trống có chủ đích: tin nhóm nói chia task sau khi có plan; deadline chưa được nêu. Điền sau khi cả nhóm thống nhất.
+
+### 3.1 Phân công: mỗi người một bài
+
+Mỗi người nhận một bài của đề và tự viết các hàm, test, notebook và `REPORT.md` của bài đó. Phần hạ tầng dùng chung và báo cáo tổng hợp (không có trong đề) được gắn vào hai bài nhẹ nhất.
+
+| Bài | Người phụ trách | Hàm / file sở hữu trong `src/` | Việc đi kèm |
+|---|---|---|---|
+| `LAB2-EX1` (Bài 1: EDA) | `Chưa phân` | `config_loader`, `data_loader`, `metrics`, `artifact_io`; `visualization`: `plot_series`; `config/config.yaml` | `LAB2-INF` (hạ tầng dùng chung) |
+| `LAB2-EX2` (Bài 2: ADF chuỗi gốc) | `Chưa phân` | `stationarity`: `run_adf` | `LAB2-EX7` (báo cáo tổng hợp) |
+| `LAB2-EX3` (Bài 3: sai phân) | `Chưa phân` | `stationarity`: `difference_series`, `select_differencing_order` | — |
+| `LAB2-EX4` (Bài 4: ACF/PACF) | `Chưa phân` | `diagnostics`: `acf_pacf_table`, `find_cutoff_lag`; `visualization`: `plot_acf_pacf` | — |
+| `LAB2-EX5` (Bài 5: ARIMA) | `Chưa phân` | `arima_model`; `diagnostics`: `residual_diagnostics`; `visualization`: `plot_residual_diagnostics`, `plot_forecast` | — |
+| `LAB2-EX6` (Bài nâng cao: SARIMA) | `Chưa phân` | `sarima_model` (gồm `compare_models`); `diagnostics`: `seasonal_lag_summary`; `visualization`: `plot_model_comparison` | — |
+
+> Mỗi module là một package và mỗi người chỉ thêm hoặc sửa file con của mình, để tránh xung đột khi merge. Hợp đồng vào/ra của từng hàm nằm ở [`plan_detail/lab2/`](../../plan_detail/lab2/). Việc dùng lại hay viết riêng phần ACF/PACF của Lab 1 nằm ở điểm chưa chốt số 3 (§6.1).
+
+---
+
+## 4. CẤU TRÚC THƯ MỤC KỲ VỌNG
+
+```text
+src/lab/lab_2/
+├── README.md
+├── requirements.txt
+├── config/
+│   └── config.yaml                # url dataset, test_ratio=0.2, alpha=0.05, s=12, d/D gợi ý, số lag ACF/PACF, seed
+├── data/                          # gitignored trừ .gitkeep
+│   ├── raw/                       # a10.csv, airline-passengers.csv (tải theo link của đề)
+│   └── processed/
+├── notebook/                      # NN_<purpose>.ipynb, mỗi bài một notebook mỏng
+│   ├── 01_eda_dataset1.ipynb
+│   ├── 02_adf_original_series.ipynb
+│   ├── 03_differencing_adf.ipynb
+│   ├── 04_acf_pacf_order.ipynb
+│   ├── 05_arima_forecast_evaluation.ipynb
+│   └── 06_sarima_advanced.ipynb
+├── src/                           # module dùng chung, không có script kiểu 1 bài 1 file
+│   ├── config_loader/  data_loader/  stationarity/  metrics/
+│   ├── arima_model/    sarima_model/ diagnostics/   visualization/  artifact_io/
+├── results/
+│   └── exercise_1_eda/ ... exercise_6_sarima_advanced/  exercise_7_final_report/
+└── __tests__/                     # test cấu hình, module, notebook smoke, đầu ra tích hợp
+```
+
+Ràng buộc kế thừa từ Lab 1: notebook chỉ đọc cấu hình, `import` module, chạy pipeline, hiển thị bảng/biểu đồ, xuất artifact sang `results/` và viết nhận xét; mỗi bài 1–6 xuất biểu đồ `.png`, bảng `.csv`, `summary.json` và `REPORT.md`; code không comment và không docstring ([`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md)).
+
+---
+
+## 5. ĐẦU RA CUỐI CÙNG CỦA LAB 2
+
+- 6 notebook thực thi từ đầu đến cuối không lỗi (Bài 1–5 và bài nâng cao), mỗi notebook trả lời đủ các câu hỏi của đề bằng số liệu thật.
+- Mỗi bài có thư mục kết quả riêng với biểu đồ, bảng số liệu, `summary.json` và `REPORT.md`, theo [`RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md) (mỗi số đo kèm bối cảnh 5W1H).
+- Module trong `src/` có test; kiểm thử cấu hình, module, notebook smoke và đầu ra tích hợp.
+- Báo cáo tổng hợp Lab 2 (`.md`/HTML) cho `LAB2-EX7`.
+- Các plan detail ở [`plan_detail/lab2/`](../../plan_detail/lab2/) do Hưng viết, mỗi plan before process ở `plan_before_process/lab2/` map đúng với plan detail.
+
+---
+
+## 6. ĐIỂM CHƯA CHỐT VÀ LIÊN KẾT SANG PLAN DETAIL
+
+### 6.1 Điểm chưa chốt (cần cả nhóm quyết)
+
+1. **Thành viên và deadline** cho từng hạng mục (§3). Chưa có thông tin.
+2. **"So sánh với ARIMA" ở bài nâng cao**: so với ARIMA fit trên dataset 2 (cùng dữ liệu, so sánh trực tiếp) hay với ARIMA của Bài 5 trên dataset 1 (khác dữ liệu, không so được số đo)? Đề không nói rõ; đề xuất cách thứ nhất, cần xác nhận.
+3. **Dùng lại module của Lab 1** (`autocorrelation`, `artifact_io`, `config_loader`) hay viết riêng trong `src/lab/lab_2/src/`? Ảnh hưởng đến nguy cơ trùng code và xung đột khi merge.
+4. **Thư viện** dùng cho ADF/ARIMA/SARIMA: đề không chỉ định; plan detail đề xuất `statsmodels` (`adfuller`, `ARIMA`, `SARIMAX`), cần xác nhận.
+5. **Bài 4–5 chọn mô hình**: đề cho ví dụ `ARIMA(1,1,1)` và `ARIMA(2,1,1)`; plan detail đặt hai mô hình này làm ứng viên mặc định, thay nếu ACF/PACF thực tế gợi ý khác. Cần xác nhận.
+6. **Báo cáo tổng hợp (`LAB2-EX7`)**: plan detail đề xuất `.md` bắt buộc, HTML là phần thêm; người phụ trách đề xuất là người nhận `LAB2-EX2` (§3.1). Cần xác nhận.
+
+### 6.2 Liên kết sang plan detail
+
+| Hạng mục overview | File plan detail (`plan_detail/lab2/`) | Trạng thái |
+|---|---|---|
+| `LAB2-INF` | [`PHASE_00_INFRASTRUCTURE.md`](../../plan_detail/lab2/PHASE_00_INFRASTRUCTURE.md) | `[~]` Bản nháp |
+| `LAB2-EX1` – `LAB2-EX5` | [`PHASE_01_ARIMA_DATASET1.md`](../../plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md) | `[~]` Bản nháp |
+| `LAB2-EX6` | [`PHASE_02_SARIMA_ADVANCED.md`](../../plan_detail/lab2/PHASE_02_SARIMA_ADVANCED.md) | `[~]` Bản nháp |
+| `LAB2-EX7` | [`PHASE_03_FINAL_REPORT.md`](../../plan_detail/lab2/PHASE_03_FINAL_REPORT.md) | `[~]` Bản nháp |
