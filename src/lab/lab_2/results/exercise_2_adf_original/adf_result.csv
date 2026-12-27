@@ -1,0 +1,13 @@
+metric,value,interpretation
+adf_statistic,3.1451856893067345,ADF test statistic; càng âm thì càng ủng hộ tính dừng
+p_value,1.0,Xác suất quan sát được statistic này nếu H0 đúng
+used_lag,15,Số lag bổ sung chọn bởi autolag
+n_obs,188,Số quan sát dùng sau khi bỏ lag đầu
+critical_value_1%,-3.465620397124192,Ngưỡng tới hạn mức 1%
+critical_value_5%,-2.8770397560752436,Ngưỡng tới hạn mức 5%
+critical_value_10%,-2.5750324547306476,Ngưỡng tới hạn mức 10%
+alpha,0.05,Mức ý nghĩa từ config
+regression,c,Dạng hồi quy ADF từ config
+autolag,AIC,Tiêu chí chọn lag từ config
+maxlag,None,Giới hạn lag tối đa từ config
+is_stationary,False,"True nếu p_value nhỏ hơn alpha, ngược lại False"
