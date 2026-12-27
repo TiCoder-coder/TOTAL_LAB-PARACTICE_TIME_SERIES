@@ -17,7 +17,7 @@
 - **Overview ID**: `LAB2-EX6`
 - **Status**: To Do
 - **Người phụ trách**: người nhận `LAB2-EX6` (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1); sở hữu `sarima_model` (gồm `compare_models`), `diagnostics.seasonal_lag_summary`, `visualization.plot_model_comparison`
-- **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `sarima_model` (gồm `compare_models`); mở rộng `diagnostics` (`seasonal_lag_summary`) và `visualization` (`plot_model_comparison`); dùng `config_loader`, `data_loader`, `metrics`, `artifact_io`, `stationarity`, `arima_model`
+- **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `sarima_model` (gồm `compare_models`); mở rộng `diagnostics` (`seasonal_lag_summary`) và `visualization` (`plot_model_comparison`); dùng `config_loader`, `data_loader`, `metrics`, `utils`, `stationarity`, `arima_model`
 - **Notebook** (sẽ tạo trong `src/lab/lab_2/notebook/`): `06_sarima_advanced`
 
 ---
@@ -93,7 +93,7 @@ config.yaml ─► data_loader (dataset2) ─► plot_series                    
                                       ─► split_train_test ─► fit_sarima ─► residual_diagnostics  [REQ-02-05]
                                       ─► forecast_sarima ─► metrics                    [REQ-02-06]
                                       ─► fit_arima + forecast_arima ─► compare_models ─► plot_model_comparison  [REQ-02-07]
-                                      ─► artifact_io ─► REPORT.md
+                                      ─► utils ─► REPORT.md
 ```
 
 Lệnh kiểm tra phase (sẽ tạo sau khi có code):

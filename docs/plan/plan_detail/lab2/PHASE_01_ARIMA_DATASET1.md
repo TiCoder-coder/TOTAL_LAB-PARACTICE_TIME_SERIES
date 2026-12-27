@@ -6,19 +6,19 @@
 - **Detailed Plan**: §1 Phạm vi, yêu cầu theo bài và câu hỏi bắt buộc; §2 Hợp đồng đầu vào/đầu ra của module và đầu ra từng bài; §3 Luồng thực thi; §4 Đặc tả kỹ thuật & edge case; §5 Liên kết.
 - **References**: [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/rules/NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), `statsmodels` (`adfuller`, `acf`, `pacf`, `ARIMA`, `acorr_ljungbox`), `pandas`, `matplotlib`.
 - **Created**: 2026-12-24T12:28:21+07:00
-- **Last Updated**: 2026-12-24T12:42:00+07:00
+- **Last Updated**: 2026-12-27T16:18:00+07:00
 
-`[STATUS: DRAFT]`
+`[STATUS: IN PROGRESS]`
 
 ### Metadata
 
 - **Phase ID**: `PHASE-01`
 - **Phase Name**: Bài 1–5 trên dataset 1 (ARIMA)
 - **Overview ID**: `LAB2-EX1`, `LAB2-EX2`, `LAB2-EX3`, `LAB2-EX4`, `LAB2-EX5`
-- **Status**: To Do
-- **Người phụ trách**: mỗi bài một người, xem bảng ở §1.5 (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1)
-- **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `stationarity`, `diagnostics`, `arima_model`, `visualization`; dùng thêm `config_loader`, `data_loader`, `metrics`, `artifact_io` từ [`PHASE_00_INFRASTRUCTURE.md`](PHASE_00_INFRASTRUCTURE.md)
-- **Notebook** (sẽ tạo trong `src/lab/lab_2/notebook/`): `01_eda_dataset1`, `02_adf_original_series`, `03_differencing_adf`, `04_acf_pacf_order`, `05_arima_forecast_evaluation`
+- **Status**: In Progress (Bài 1 `[X]`; Bài 2–5 `[ ]`)
+- **Người phụ trách**: Bài 1 **Trương Hoài Tú** (kèm `LAB2-INF`); Bài 2–5 mỗi bài một người, xem bảng ở §1.5 (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1)
+- **Target Modules** (trong `src/lab/lab_2/`): `src/stationarity`, `src/diagnostics`, `src/arima_model`, `src/visualization`; dùng thêm `src/config_loader`, `src/data_loader`, `src/metrics`, `utils` từ [`PHASE_00_INFRASTRUCTURE.md`](PHASE_00_INFRASTRUCTURE.md) (đã hoàn thành)
+- **Notebook** (trong `src/lab/lab_2/notebook/`): `01_eda_dataset1` `[X]`, `02_adf_original_series`, `03_differencing_adf`, `04_acf_pacf_order`, `05_arima_forecast_evaluation`
 
 ---
 
@@ -61,11 +61,11 @@ Cột "Nguồn đề" trích nhiệm vụ của đề. Mỗi yêu cầu tương 
 
 ### 1.4 Tiêu chí nghiệm thu
 
-- [ ] 5 notebook chạy từ đầu đến cuối không lỗi; đường dẫn máy cá nhân không xuất hiện trong output.
-- [ ] Mỗi yêu cầu `REQ-01-01` đến `REQ-01-14` có bằng chứng: ô notebook, tệp trong `results/`, hoặc test.
-- [ ] Mọi kết luận trong notebook và `REPORT.md` lấy từ số liệu đã chạy (ADF statistic, p-value, vị trí cắt cụt, AIC/BIC, MAE/RMSE/MAPE), không viết số từ trí nhớ.
-- [ ] Tham số ADF dùng để ra kết luận được ghi trong `summary.json`.
-- [ ] Test module và test đầu ra của phase qua.
+- [x] 5 notebook chạy từ đầu đến cuối không lỗi; đường dẫn máy cá nhân không xuất hiện trong output — **Bài 1 `[X]`** ([`01_eda_dataset1.ipynb`](../../../../src/lab/lab_2/notebook/01_eda_dataset1.ipynb), 6 code cell / 0 lỗi / 3 ảnh inline); Bài 2–5 `[ ]`.
+- [x] `REQ-01-01` đến `REQ-01-03` có bằng chứng: ô notebook, tệp trong `results/exercise_1_eda/`, và test — Bài 1 `[X]`; `REQ-01-04` đến `REQ-01-14` `[ ]`.
+- [x] Mọi kết luận trong notebook và `REPORT.md` của Bài 1 lấy từ số liệu đã chạy ([`summary.json`](../../../../src/lab/lab_2/results/exercise_1_eda/summary.json)); Bài 2–5 `[ ]`.
+- [ ] Tham số ADF dùng để ra kết luận được ghi trong `summary.json` (thuộc Bài 2–3).
+- [x] Test module và test đầu ra của Bài 1 qua (toàn Lab 2: `34 passed`); Bài 2–5 `[ ]`.
 
 **Không thuộc phạm vi:** mô hình mùa vụ SARIMA (xem [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md)); tối ưu tham số tự động (auto-ARIMA); báo cáo tổng hợp.
 
@@ -75,7 +75,7 @@ Mỗi bài do một người phụ trách, tự viết hàm, test, notebook và 
 
 | Bài | Mã overview | Hàm sở hữu | Notebook | Thư mục `results/` |
 |---|---|---|---|---|
-| 1 | `LAB2-EX1` | `visualization.plot_series` (kèm hạ tầng ở [`PHASE_00`](PHASE_00_INFRASTRUCTURE.md)) | `01_eda_dataset1` | `exercise_1_eda/` |
+| 1 | `LAB2-EX1` | `visualization.plot_series` (kèm hạ tầng ở [`PHASE_00`](PHASE_00_INFRASTRUCTURE.md)) | `01_eda_dataset1` `[X]` | `exercise_1_eda/` `[X]` |
 | 2 | `LAB2-EX2` | `stationarity.run_adf` | `02_adf_original_series` | `exercise_2_adf_original/` |
 | 3 | `LAB2-EX3` | `stationarity.difference_series`, `stationarity.select_differencing_order` | `03_differencing_adf` | `exercise_3_differencing/` |
 | 4 | `LAB2-EX4` | `diagnostics.acf_pacf_table`, `diagnostics.find_cutoff_lag`, `visualization.plot_acf_pacf` | `04_acf_pacf_order` | `exercise_4_acf_pacf/` |
@@ -119,7 +119,7 @@ Mỗi module là một package; mỗi người chỉ thêm hoặc sửa file con
 
 ### 2.4 Module `visualization`
 
-Mỗi hàm trả về `matplotlib.figure.Figure`, không tự lưu file (việc lưu thuộc `artifact_io`).
+Mỗi hàm trả về `matplotlib.figure.Figure`, không tự lưu file (việc lưu/tải thuộc `utils`).
 
 | Hàm | Nội dung |
 |---|---|
@@ -151,13 +151,14 @@ config.yaml ─► data_loader ─► [Bài 1] plot_series
                            ─► [Bài 4] acf_pacf_table ─► find_cutoff_lag ─► plot_acf_pacf ─► đề xuất (p, d, q)
                            ─► [Bài 5] split_train_test ─► fit_arima ─► residual_diagnostics
                                                        ─► forecast_arima ─► metrics ─► plot_forecast
-                           ─► artifact_io (png, csv, summary.json) ─► REPORT.md
+                           ─► utils (png, csv, summary.json) ─► REPORT.md
 ```
 
 Lệnh kiểm tra phase (từ gốc repo, sẽ tạo sau khi có code):
 
 ```bash
-python -m pytest src/lab/lab_2/__tests__ -q
+python -m pytest src/lab/lab_2 -q
+# 35 passed (Bài 1 + LAB2-INF)
 ```
 
 ---
@@ -203,4 +204,5 @@ python -m pytest src/lab/lab_2/__tests__ -q
 - Plan overview: [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD).
 - Phase hạ tầng: [`PHASE_00_INFRASTRUCTURE.md`](PHASE_00_INFRASTRUCTURE.md); phase tiếp theo: [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md), [`PHASE_03_FINAL_REPORT.md`](PHASE_03_FINAL_REPORT.md).
 - Khung thư mục Lab 2: [`src/lab/lab_2/README.md`](../../../../src/lab/lab_2/README.md).
-- Plan before process cho từng bài (sẽ tạo): `docs/plan/plan_before_process/lab2/`, mỗi plan phải map từng `REQ-01-xx` sang bước, module, test và output (Rule 014 của [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md)).
+- Plan before process cho Bài 1 (đã lập, Human duyệt 2026-12-27): [`LAB2_INF_EX1_PREPROCESS_PLAN.md`](../../plan_before_process/lab2/LAB2_INF_EX1_PREPROCESS_PLAN.md), map `REQ-01-01`–`REQ-01-03` sang bước, module, test và output (Rule 014 của [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md)). Các bài 2–5 sẽ lập plan riêng khi triển khai.
+- Báo cáo kiểm định: [`results/exercise_1_eda/REPORT.md`](../../../../src/lab/lab_2/results/exercise_1_eda/REPORT.md), [`CODE_BASE_AUDIT.md`](../../../../docs/description&report/labs/lab2/CODE_BASE_AUDIT.md).

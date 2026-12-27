@@ -1,23 +1,23 @@
 # PHASE_00_INFRASTRUCTURE.md — Hạ tầng dùng chung của Lab 2 (cấu hình, dữ liệu, chỉ số, lưu kết quả)
 
 - **Motivation/Background**: Mọi bài của Lab 2 cần cùng một cách đọc cấu hình, tải hai dataset của đề, tính MAE/RMSE/MAPE và lưu kết quả. Nếu mỗi người tự viết thì trùng code và kết quả không so sánh được.
-- **Purpose**: Đặc tả đầu vào, đầu ra, tham số và tiêu chí nghiệm thu của nhóm module hạ tầng (`config_loader`, `data_loader`, `metrics`, `artifact_io`) cho hạng mục `LAB2-INF`.
+- **Purpose**: Đặc tả đầu vào, đầu ra, tham số và tiêu chí nghiệm thu của nhóm module hạ tầng (`config_loader`, `data_loader`, `metrics`, `utils`) cho hạng mục `LAB2-INF`.
 - **Overview Pipeline**: Lấy yêu cầu từ đề `excercise_stats_models.pdf` và từ plan overview ([`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD)), tách thành yêu cầu có mã `REQ-00-xx`, mỗi yêu cầu kèm hợp đồng vào/ra và cách kiểm.
 - **Detailed Plan**: §1 Phạm vi & tiêu chí nghiệm thu; §2 Hợp đồng đầu vào/đầu ra; §3 Luồng thực thi; §4 Đặc tả kỹ thuật & edge case; §5 Liên kết.
 - **References**: [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/rules/MD_CONVENTION.md`](../../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), `pandas`, `statsmodels`, `matplotlib`, `PyYAML`.
 - **Created**: 2026-12-24T12:28:21+07:00
-- **Last Updated**: 2026-12-24T12:42:00+07:00
+- **Last Updated**: 2026-12-27T16:18:00+07:00
 
-`[STATUS: DRAFT]`
+`[STATUS: COMPLETED]`
 
 ### Metadata
 
 - **Phase ID**: `PHASE-00`
 - **Phase Name**: Hạ tầng dùng chung của Lab 2
 - **Overview ID**: `LAB2-INF`
-- **Status**: To Do
-- **Người phụ trách**: người nhận `LAB2-EX1` (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1); sở hữu thêm `config/config.yaml`
-- **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `config_loader`, `data_loader`, `metrics`, `artifact_io`
+- **Status**: Done
+- **Người phụ trách**: **Trương Hoài Tú** (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1); sở hữu `config/config.yaml`, `.env`/`.env.example`, `requirements.txt`
+- **Target Modules** (đã tạo trong `src/lab/lab_2/`): `src/config_loader`, `src/data_loader`, `src/metrics`, `src/visualization`, `utils` (lưu/tải artifact)
 
 ---
 
@@ -35,18 +35,18 @@
 | `REQ-00-02` | `data_loader` tải dataset 1 và dataset 2 theo đúng link của đề, lưu vào `data/raw/`, lần sau dùng cache. | Đề, mục DATASET |
 | `REQ-00-03` | `data_loader` trả về chuỗi có `DatetimeIndex` tần suất tháng (`MS`), tăng dần, không trùng, không thiếu. | Đề, Bài 1 ("chuyển date thành index thời gian") |
 | `REQ-00-04` | `metrics` tính MAE, RMSE, MAPE theo công thức ở §4. | Đề, Bài 5 ("MAE, RMSE, MAPE") |
-| `REQ-00-05` | `artifact_io` lưu biểu đồ `.png`, bảng `.csv`, `summary.json` vào `results/exercise_N_<tên>/` theo một quy ước duy nhất. | Quy tắc nhóm, [`RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md) |
+| `REQ-00-05` | `utils` (`utils/artifact_io.py`) lưu/tải biểu đồ `.png`, bảng `.csv`, `summary.json` vào `results/exercise_N_<tên>/` theo một quy ước duy nhất. | Quy tắc nhóm, [`RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md) |
 | `REQ-00-06` | Mỗi module có unit test; test không cần mạng khi đã có cache. | Quy tắc nhóm |
 
 **Tiêu chí nghiệm thu** (đánh dấu khi xong):
 
-- [ ] Có `config/config.yaml` đủ khóa ở §2.1 và test kiểm schema (khóa thiếu thì lỗi rõ ràng).
-- [ ] `load_series("dataset1")` trả về đúng 204 quan sát, từ 1991-07-01 đến 2008-06-01, tần suất `MS`.
-- [ ] `load_series("dataset2")` trả về đúng 144 quan sát, từ 1949-01-01 đến 1960-12-01, tần suất `MS`.
-- [ ] Chạy lần hai không tải lại (đọc từ `data/raw/`).
-- [ ] `metrics` cho kết quả khớp số tính tay trên một ví dụ nhỏ; ném lỗi khi có giá trị thật bằng 0 trong MAPE.
-- [ ] `artifact_io` tạo đúng thư mục `results/exercise_N_<tên>/` và ghi được `.png`, `.csv`, `summary.json`.
-- [ ] Toàn bộ test của phase này qua.
+- [x] Có `config/config.yaml` đủ khóa ở §2.1 và test kiểm schema (khóa thiếu thì lỗi rõ ràng).
+- [x] `load_series("dataset1")` trả về đúng 204 quan sát, từ 1991-07-01 đến 2008-06-01, tần suất `MS`.
+- [x] `load_series("dataset2")` trả về đúng 144 quan sát, từ 1949-01-01 đến 1960-12-01, tần suất `MS`.
+- [x] Chạy lần hai không tải lại (đọc từ `data/raw/`).
+- [x] `metrics` cho kết quả khớp số tính tay trên một ví dụ nhỏ; ném lỗi khi có giá trị thật bằng 0 trong MAPE.
+- [x] `utils` tạo đúng thư mục `results/exercise_N_<tên>/` và ghi/đọc được `.png`, `.csv`, `summary.json`.
+- [x] Toàn bộ test của phase này qua (tổng Lab 2: `35 passed`).
 
 **Không thuộc phạm vi:** kiểm định ADF, ACF/PACF, mô hình, vẽ biểu đồ phân tích (thuộc [`PHASE_01_ARIMA_DATASET1.md`](PHASE_01_ARIMA_DATASET1.md) và [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md)).
 
@@ -89,9 +89,9 @@
 - **Đầu vào:** hai mảng cùng độ dài: giá trị thực `y_true`, giá trị dự báo `y_pred`.
 - **Đầu ra:** `dict` `{"mae": float, "rmse": float, "mape": float}`; MAPE tính theo phần trăm.
 
-### 2.4 `artifact_io`
+### 2.4 `utils` (`utils/artifact_io.py`)
 
-- **Đầu vào:** số bài, tên bài, đối tượng cần lưu (`Figure`, `DataFrame`, `dict`).
+- **Đầu vào:** số bài, tên bài, đối tượng cần lưu/tải (`Figure`, `DataFrame`, `dict`).
 - **Đầu ra:** tệp trong `results/exercise_<N>_<tên>/`: `NN_<mô tả>.png`, `<tên>.csv`, `summary.json`.
 
 ---
@@ -100,13 +100,14 @@
 
 ```text
 config/config.yaml ──► config_loader ──► data_loader ──► (series cho các phase sau)
-                                      └► metrics, artifact_io (được gọi từ notebook của từng bài)
+                                      └► metrics, utils (lưu/tải artifact cho notebook từng bài)
 ```
 
 Lệnh kiểm tra phase (từ gốc repo):
 
 ```bash
-python -m pytest src/lab/lab_2/__tests__ -q
+python -m pytest src/lab/lab_2 -q
+# 35 passed
 ```
 
 ---
@@ -144,4 +145,5 @@ python -m pytest src/lab/lab_2/__tests__ -q
 - Plan overview: [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD).
 - Phase kế tiếp: [`PHASE_01_ARIMA_DATASET1.md`](PHASE_01_ARIMA_DATASET1.md), [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md), [`PHASE_03_FINAL_REPORT.md`](PHASE_03_FINAL_REPORT.md).
 - Khung thư mục Lab 2: [`src/lab/lab_2/README.md`](../../../../src/lab/lab_2/README.md).
-- Plan before process cho phase này (sẽ tạo): `docs/plan/plan_before_process/lab2/`, theo Rule 014 của [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md).
+- Plan before process cho phase này (đã lập, Human duyệt 2026-12-27): [`LAB2_INF_EX1_PREPROCESS_PLAN.md`](../../plan_before_process/lab2/LAB2_INF_EX1_PREPROCESS_PLAN.md), theo Rule 014 của [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md).
+- Audit kiến trúc & kiểm chứng: [`CODE_BASE_AUDIT.md`](../../../../docs/description&report/labs/lab2/CODE_BASE_AUDIT.md).

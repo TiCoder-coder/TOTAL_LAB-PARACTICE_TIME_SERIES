@@ -1,0 +1,33 @@
+{
+  "exercise": "LAB2-EX1",
+  "author": "Truong Hoai Tu",
+  "dataset": "dataset1",
+  "n_obs": 204,
+  "start": "1991-07-01",
+  "end": "2008-06-01",
+  "freq": "MS",
+  "mean": 10.694429582156861,
+  "std": 5.956997805897404,
+  "min": 2.81452,
+  "median": 9.31934467,
+  "max": 29.665356,
+  "first_12m_mean": 3.494541083333333,
+  "last_12m_mean": 23.170951967500002,
+  "rolling_window": 12,
+  "rolling_mean_first_valid": 3.4945410833333335,
+  "rolling_mean_last": 23.170951967500002,
+  "rolling_std_first_valid": 0.6300117581816821,
+  "rolling_std_last": 2.9587072384331634,
+  "acf_lag_1": 0.9288874358833362,
+  "acf_lag_12": 0.9829126035894494,
+  "monthly_mean_peak_month": 1,
+  "monthly_mean_peak": 14.171517511176472,
+  "monthly_mean_trough_month": 2,
+  "monthly_mean_trough": 8.612831035294118,
+  "monthly_peak_trough_ratio": 1.64539597411161,
+  "artifacts": [
+    "01_original_series.png",
+    "02_rolling_statistics.png",
+    "03_monthly_profile.png"
+  ]
+}

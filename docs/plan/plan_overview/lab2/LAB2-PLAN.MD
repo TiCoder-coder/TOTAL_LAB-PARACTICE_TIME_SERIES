@@ -6,22 +6,22 @@
 - **Detailed Plan**: §1 At a Glance & Tiến độ; §2 Tổng quan & Nguyên tắc chung; §3 Phân rã yêu cầu của đề và phân công; §4 Cấu trúc thư mục kỳ vọng; §5 Đầu ra cuối cùng; §6 Điểm chưa chốt và liên kết sang plan detail.
 - **References**: [`LAB1-PLAN.MD`](../lab1/LAB1-PLAN.MD), [`.agents/rules/MD_CONVENTION.md`](../../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`.agents/rules/NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [`.agents/templates/PROJECT_ROADMAP_TEMPLATE.md`](../../../../.agents/templates/PROJECT_ROADMAP_TEMPLATE.md), [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`](../../../../.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), [`src/lab/lab_2/README.md`](../../../../src/lab/lab_2/README.md).
 - **Created**: 2026-12-24T11:57:03+07:00
-- **Last Updated**: 2026-12-24T12:35:49+07:00
+- **Last Updated**: 2026-12-27T16:18:00+07:00
 
-`[STATUS: DRAFT]`
+`[STATUS: IN PROGRESS]`
 
 ---
 
 ## 1. AT A GLANCE & TIẾN ĐỘ
 
-**Progress: `0 / 8` hạng mục hoàn thành** — Mới có plan overview (bản nháp). Chưa có plan detail, chưa phân công, chưa có code.
+**Progress: `2 / 8` hạng mục hoàn thành** — `LAB2-INF` và `LAB2-EX1` do Trương Hoài Tú hoàn thành (hạ tầng dùng chung + EDA dataset 1); các bài EX2–EX7 chưa triển khai.
 
 ```text
-░░░░░░░░░░░░░░░   0/8 (0%)   █ = done, ░ = remaining
+░░░░░░░░░░░░░░░░░░░░░░░░   2/8 (25%)   █ = done, ░ = remaining
 ```
 
-1. **LAB2-INF — Hạ tầng dùng chung** (cấu hình, tải dữ liệu, chỉ số đánh giá, vẽ/lưu kết quả) — `[ ]`
-2. **LAB2-EX1 — Bài 1: Khám phá dữ liệu (EDA)** — `[ ]`
+1. **LAB2-INF — Hạ tầng dùng chung** (cấu hình, tải dữ liệu, chỉ số đánh giá, vẽ/lưu kết quả) — `[X]`
+2. **LAB2-EX1 — Bài 1: Khám phá dữ liệu (EDA)** — `[X]`
 3. **LAB2-EX2 — Bài 2: Kiểm định ADF trên chuỗi gốc** — `[ ]`
 4. **LAB2-EX3 — Bài 3: Sai phân & kiểm định lại** — `[ ]`
 5. **LAB2-EX4 — Bài 4: Phân tích ACF & PACF, đề xuất (p, d, q)** — `[ ]`
@@ -31,7 +31,7 @@
 
 > Status legend: `[X]` done · `[~]` in progress / needs refactor · `[ ]` not started · `[!]` blocked.
 
-**Next:** Hưng hoàn thành plan detail; cả nhóm chốt các điểm ở §6.1 rồi chia task theo §3.
+**Next:** các thành viên còn lại nhận `LAB2-EX2`–`LAB2-EX7` theo §3 và §6.1; dùng lại hạ tầng `LAB2-INF` đã nghiệm thu (`35 passed`).
 
 ---
 
@@ -61,8 +61,8 @@ Cột "Nhiệm vụ" lấy nguyên các mục của đề; cột "Câu hỏi ph�
 
 | ID | Thành viên | Bài tập | Nhiệm vụ (theo đề) | Câu hỏi phải trả lời (theo đề) | Trạng thái | Deadline |
 |---|---|---|---|---|---|---|
-| `LAB2-INF` | `Chưa phân` | **Hạ tầng dùng chung** (bổ sung, không có trong đề) | Đọc cấu hình, tải dữ liệu theo link của đề, tính MAE/RMSE/MAPE, vẽ và lưu kết quả; dùng chung cho EX1–EX6. | — | `[ ]` | `Chưa chốt` |
-| `LAB2-EX1` | `Chưa phân` | **Bài 1: Khám phá dữ liệu (EDA)** (dataset 1) | Load dữ liệu; chuyển `date` thành index thời gian; vẽ đồ thị chuỗi thời gian. | Chuỗi có xu hướng không? Có dấu hiệu mùa vụ không? Chuỗi có khả năng dừng không? | `[ ]` | `Chưa chốt` |
+| `LAB2-INF` | `Trương Hoài Tú` | **Hạ tầng dùng chung** (bổ sung, không có trong đề) | Đọc cấu hình, tải dữ liệu theo link của đề, tính MAE/RMSE/MAPE, vẽ và lưu kết quả; dùng chung cho EX1–EX6. | — | `[X]` | `2026-12-27` |
+| `LAB2-EX1` | `Trương Hoài Tú` | **Bài 1: Khám phá dữ liệu (EDA)** (dataset 1) | Load dữ liệu; chuyển `date` thành index thời gian; vẽ đồ thị chuỗi thời gian. | Chuỗi có xu hướng không? Có dấu hiệu mùa vụ không? Chuỗi có khả năng dừng không? | `[X]` | `2026-12-27` |
 | `LAB2-EX2` | `Chưa phân` | **Bài 2: Kiểm định ADF trên chuỗi gốc** | Chạy ADF trên chuỗi gốc; báo ADF statistic, p-value, kết luận dừng/không dừng. | H₀ của ADF là gì? p-value cho biết điều gì? Chuỗi có dừng không? | `[ ]` | `Chưa chốt` |
 | `LAB2-EX3` | `Chưa phân` | **Bài 3: Sai phân & kiểm định lại** | Sai phân bậc 1; vẽ lại chuỗi sau sai phân; ADF lần 2. | Sau sai phân chuỗi đã dừng chưa? Giá trị `d` trong ARIMA là bao nhiêu? | `[ ]` | `Chưa chốt` |
 | `LAB2-EX4` | `Chưa phân` | **Bài 4: Phân tích ACF & PACF** | Vẽ ACF và PACF của chuỗi đã dừng; đề xuất `(p, d, q)`. | ACF cắt cụt ở lag nào? PACF cắt cụt ở lag nào? Gợi ý mô hình ARIMA(p,d,q)? | `[ ]` | `Chưa chốt` |
@@ -78,7 +78,7 @@ Mỗi người nhận một bài của đề và tự viết các hàm, test, no
 
 | Bài | Người phụ trách | Hàm / file sở hữu trong `src/` | Việc đi kèm |
 |---|---|---|---|
-| `LAB2-EX1` (Bài 1: EDA) | `Chưa phân` | `config_loader`, `data_loader`, `metrics`, `artifact_io`; `visualization`: `plot_series`; `config/config.yaml` | `LAB2-INF` (hạ tầng dùng chung) |
+| `LAB2-EX1` (Bài 1: EDA) | `Trương Hoài Tú` | `src/config_loader`, `src/data_loader`, `src/metrics`, `utils`; `src/visualization`: `plot_series`; `config/config.yaml` | `LAB2-INF` (hạ tầng dùng chung) |
 | `LAB2-EX2` (Bài 2: ADF chuỗi gốc) | `Chưa phân` | `stationarity`: `run_adf` | `LAB2-EX7` (báo cáo tổng hợp) |
 | `LAB2-EX3` (Bài 3: sai phân) | `Chưa phân` | `stationarity`: `difference_series`, `select_differencing_order` | — |
 | `LAB2-EX4` (Bài 4: ACF/PACF) | `Chưa phân` | `diagnostics`: `acf_pacf_table`, `find_cutoff_lag`; `visualization`: `plot_acf_pacf` | — |
@@ -107,9 +107,10 @@ src/lab/lab_2/
 │   ├── 04_acf_pacf_order.ipynb
 │   ├── 05_arima_forecast_evaluation.ipynb
 │   └── 06_sarima_advanced.ipynb
+├── utils/                         # lưu/tải PNG, CSV, summary.json (dùng chung EX1–EX6)
 ├── src/                           # module dùng chung, không có script kiểu 1 bài 1 file
 │   ├── config_loader/  data_loader/  stationarity/  metrics/
-│   ├── arima_model/    sarima_model/ diagnostics/   visualization/  artifact_io/
+│   ├── arima_model/    sarima_model/ diagnostics/   visualization/
 ├── results/
 │   └── exercise_1_eda/ ... exercise_6_sarima_advanced/  exercise_7_final_report/
 └── __tests__/                     # test cấu hình, module, notebook smoke, đầu ra tích hợp
@@ -133,7 +134,7 @@ Ràng buộc kế thừa từ Lab 1: notebook chỉ đọc cấu hình, `import`
 
 ### 6.1 Điểm chưa chốt (cần cả nhóm quyết)
 
-1. **Thành viên và deadline** cho từng hạng mục (§3). Chưa có thông tin.
+1. **Thành viên và deadline** cho từng hạng mục (§3). `LAB2-INF` và `LAB2-EX1` đã giao **Trương Hoài Tú**, hoàn thành `2026-12-27`; EX2–EX7 chưa phân.
 2. **"So sánh với ARIMA" ở bài nâng cao**: so với ARIMA fit trên dataset 2 (cùng dữ liệu, so sánh trực tiếp) hay với ARIMA của Bài 5 trên dataset 1 (khác dữ liệu, không so được số đo)? Đề không nói rõ; đề xuất cách thứ nhất, cần xác nhận.
 3. **Dùng lại module của Lab 1** (`autocorrelation`, `artifact_io`, `config_loader`) hay viết riêng trong `src/lab/lab_2/src/`? Ảnh hưởng đến nguy cơ trùng code và xung đột khi merge.
 4. **Thư viện** dùng cho ADF/ARIMA/SARIMA: đề không chỉ định; plan detail đề xuất `statsmodels` (`adfuller`, `ARIMA`, `SARIMAX`), cần xác nhận.
@@ -144,7 +145,7 @@ Ràng buộc kế thừa từ Lab 1: notebook chỉ đọc cấu hình, `import`
 
 | Hạng mục overview | File plan detail (`plan_detail/lab2/`) | Trạng thái |
 |---|---|---|
-| `LAB2-INF` | [`PHASE_00_INFRASTRUCTURE.md`](../../plan_detail/lab2/PHASE_00_INFRASTRUCTURE.md) | `[~]` Bản nháp |
-| `LAB2-EX1` – `LAB2-EX5` | [`PHASE_01_ARIMA_DATASET1.md`](../../plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md) | `[~]` Bản nháp |
+| `LAB2-INF` | [`PHASE_00_INFRASTRUCTURE.md`](../../plan_detail/lab2/PHASE_00_INFRASTRUCTURE.md) | `[X]` Đã nghiệm thu (2026-12-27) |
+| `LAB2-EX1` – `LAB2-EX5` | [`PHASE_01_ARIMA_DATASET1.md`](../../plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md) | `[~]` EX1 `[X]`; EX2–EX5 `[ ]` |
 | `LAB2-EX6` | [`PHASE_02_SARIMA_ADVANCED.md`](../../plan_detail/lab2/PHASE_02_SARIMA_ADVANCED.md) | `[~]` Bản nháp |
 | `LAB2-EX7` | [`PHASE_03_FINAL_REPORT.md`](../../plan_detail/lab2/PHASE_03_FINAL_REPORT.md) | `[~]` Bản nháp |

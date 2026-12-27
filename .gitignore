@@ -18,6 +18,7 @@ parts/
 sdist/
 var/
 wheels/
+.env, .env.example, data/
 *.egg-info/
 .installed.cfg
 *.egg
