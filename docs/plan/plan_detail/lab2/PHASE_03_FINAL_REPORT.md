@@ -60,13 +60,13 @@ Báo cáo không có thí nghiệm mới và không viết code xử lý mới. 
 
 | Mục | Nội dung | Nguồn số liệu |
 |---|---|---|
-| 1 | Mục tiêu và mô tả hai dataset (nguồn theo link của đề, số quan sát, khoảng thời gian, tần suất) | `exercise_1_eda/summary.json` |
+| 1 | Mục tiêu và mô tả hai dataset (nguồn dataset 1 theo link của đề, nguồn dataset 2 từ Lab 1, số quan sát, khoảng thời gian, tần suất) | `exercise_1_eda/summary.json` và `exercise_6_sarima_advanced/summary.json` |
 | 2 | Bài 1: EDA (xu hướng, mùa vụ, khả năng dừng) | `exercise_1_eda/` |
 | 3 | Bài 2: ADF chuỗi gốc | `exercise_2_adf_original/summary.json` |
 | 4 | Bài 3: sai phân và `d` | `exercise_3_differencing/summary.json` |
 | 5 | Bài 4: ACF/PACF và đề xuất `(p, d, q)` | `exercise_4_acf_pacf/summary.json` |
 | 6 | Bài 5: ARIMA (AIC/BIC, chẩn đoán phần dư, dự báo, chỉ số) | `exercise_5_arima/summary.json` |
-| 7 | Bài nâng cao: SARIMA và so sánh với ARIMA | `exercise_6_sarima_advanced/summary.json` |
+| 7 | Bài nâng cao: SARIMA và so sánh với ARIMA trên AirPassengers của Lab 1, train 1949-01 đến 1959-12 và đánh giá dự báo 12 tháng năm 1960 | `exercise_6_sarima_advanced/summary.json` |
 | 8 | Kết luận: quy trình chọn tham số và mô hình tốt hơn | tổng hợp các mục trên |
 
 ### 2.2 Đầu vào / đầu ra

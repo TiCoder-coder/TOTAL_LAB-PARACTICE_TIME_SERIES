@@ -41,9 +41,9 @@
 |---|---|
 | **Chủ đề** | Nhận diện chuỗi dừng/không dừng, kiểm định ADF, xác định `d`, kết hợp ADF với ACF/PACF, chuẩn bị dữ liệu cho ARIMA/SARIMA, đánh giá mô hình (6 mục tiêu trong đề). |
 | **Dataset 1 (Bài 1–5)** | "Monthly Retail Sales" — tải theo link của đề: `https://raw.githubusercontent.com/selva86/datasets/master/a10.csv`. Dùng cho toàn bộ Bài 1–5. |
-| **Dataset 2 (bài nâng cao)** | AirPassengers — tải theo link của đề: `https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv` (144 quan sát, 1949–1960, tháng, `s = 12`). |
-| **Nguồn dữ liệu** | Theo đề bài (hai link trên), khác Lab 1 dùng Kaggle API. Cách lưu cache chốt ở plan detail. |
-| **Chia dữ liệu** | Train 80% / Test 20%, giữ nguyên thứ tự thời gian, **không shuffle** (Bài 5). |
+| **Dataset 2 (bài nâng cao)** | AirPassengers dùng lại từ Lab 1 (144 quan sát, 1949–1960, tháng, `s = 12`). |
+| **Nguồn dữ liệu** | Dataset 1 lấy theo link của đề. Dataset 2 đọc trực tiếp bản gốc `src/lab/lab_1/data/raw/AirPassengers.csv` của Lab 1. |
+| **Chia dữ liệu** | Bài 5: train 80% / test 20%. Bài nâng cao: train 132 tháng (1949-01 đến 1959-12), test 12 tháng (1960-01 đến 1960-12) để kiểm chứng mục tiêu dự báo 12 tháng của Lab 1. Cả hai giữ thứ tự thời gian, **không shuffle**. |
 | **Chỉ số đánh giá bắt buộc** | MAE, RMSE, MAPE (Bài 5). Bài nâng cao yêu cầu tối thiểu MAE, RMSE. |
 | **Tham số gợi ý của đề (SARIMA)** | `s = 12`, `d = 1` (loại trend), `D = 1` (loại mùa vụ). |
 | **Nguyên tắc trình bày** | Mỗi bài là một notebook mỏng gọi module trong `src/`; không viết script riêng cho từng bài; tham số đặt trong `config/config.yaml`, không hardcode. Sau khi xong các bài, tổng hợp thành báo cáo `.md`/HTML (quy tắc nhóm). |
@@ -61,7 +61,7 @@ Cột "Nhiệm vụ" lấy nguyên các mục của đề; cột "Câu hỏi ph�
 
 | ID | Thành viên | Bài tập | Nhiệm vụ (theo đề) | Câu hỏi phải trả lời (theo đề) | Trạng thái | Deadline |
 |---|---|---|---|---|---|---|
-| `LAB2-INF` | `Chưa phân` | **Hạ tầng dùng chung** (bổ sung, không có trong đề) | Đọc cấu hình, tải dữ liệu theo link của đề, tính MAE/RMSE/MAPE, vẽ và lưu kết quả; dùng chung cho EX1–EX6. | — | `[ ]` | `Chưa chốt` |
+| `LAB2-INF` | `Chưa phân` | **Hạ tầng dùng chung** (bổ sung, không có trong đề) | Đọc cấu hình, tải dataset 1 theo link của đề, đọc dataset 2 từ Lab 1, tính MAE/RMSE/MAPE, vẽ và lưu kết quả; dùng chung cho EX1–EX6. | — | `[ ]` | `Chưa chốt` |
 | `LAB2-EX1` | `Chưa phân` | **Bài 1: Khám phá dữ liệu (EDA)** (dataset 1) | Load dữ liệu; chuyển `date` thành index thời gian; vẽ đồ thị chuỗi thời gian. | Chuỗi có xu hướng không? Có dấu hiệu mùa vụ không? Chuỗi có khả năng dừng không? | `[ ]` | `Chưa chốt` |
 | `LAB2-EX2` | `Chưa phân` | **Bài 2: Kiểm định ADF trên chuỗi gốc** | Chạy ADF trên chuỗi gốc; báo ADF statistic, p-value, kết luận dừng/không dừng. | H₀ của ADF là gì? p-value cho biết điều gì? Chuỗi có dừng không? | `[ ]` | `Chưa chốt` |
 | `LAB2-EX3` | `Chưa phân` | **Bài 3: Sai phân & kiểm định lại** | Sai phân bậc 1; vẽ lại chuỗi sau sai phân; ADF lần 2. | Sau sai phân chuỗi đã dừng chưa? Giá trị `d` trong ARIMA là bao nhiêu? | `[ ]` | `Chưa chốt` |
@@ -96,9 +96,9 @@ src/lab/lab_2/
 ├── README.md
 ├── requirements.txt
 ├── config/
-│   └── config.yaml                # url dataset, test_ratio=0.2, alpha=0.05, s=12, d/D gợi ý, số lag ACF/PACF, seed
+│   └── config.yaml                # URL dataset 1, đường dẫn dataset 2, test_ratio=0.2 (Bài 5), mốc test 1960 (SARIMA), alpha=0.05, s=12, d/D gợi ý, số lag ACF/PACF, seed
 ├── data/                          # gitignored trừ .gitkeep
-│   ├── raw/                       # a10.csv, airline-passengers.csv (tải theo link của đề)
+│   ├── raw/                       # a10.csv (dataset 2 đọc từ data/raw/ của Lab 1)
 │   └── processed/
 ├── notebook/                      # NN_<purpose>.ipynb, mỗi bài một notebook mỏng
 │   ├── 01_eda_dataset1.ipynb
