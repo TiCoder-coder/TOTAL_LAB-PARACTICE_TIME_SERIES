@@ -24,7 +24,7 @@ def run_adf(
         regression=regression,
         result_object=False,
     )
-    statistic, p_value, used_lag, n_obs, critical_values, _ = result
+    statistic, p_value, used_lag, n_obs, critical_values = result[:5]
     return {
         "statistic": float(statistic),
         "p_value": float(p_value),

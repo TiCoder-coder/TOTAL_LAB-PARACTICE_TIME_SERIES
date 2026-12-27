@@ -51,3 +51,15 @@ def test_run_adf_rejects_invalid_input():
         run_adf(pd.Series([1.0] * 49 + [np.nan]))
     with pytest.raises(ValueError, match="alpha"):
         run_adf(pd.Series(np.random.default_rng(1).normal(size=50)), alpha=1.5)
+
+
+def test_run_adf_without_automatic_lag_selection():
+    from statsmodels.tsa.stattools import adfuller
+
+    series = pd.Series(np.random.default_rng(42).normal(size=100))
+    expected = adfuller(series, autolag=None, maxlag=3, result_object=False)
+    actual = run_adf(series, autolag=None, maxlag=3)
+    assert actual["statistic"] == pytest.approx(expected[0])
+    assert actual["p_value"] == pytest.approx(expected[1])
+    assert actual["used_lag"] == 3
+    assert actual["n_obs"] == expected[3]

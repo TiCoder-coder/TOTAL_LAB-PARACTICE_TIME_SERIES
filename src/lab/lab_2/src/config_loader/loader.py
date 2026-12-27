@@ -22,8 +22,6 @@ REQUIRED_KEYS = (
 )
 
 DATASET_KEYS = (
-    "url",
-    "filename",
     "date_column",
     "value_column",
     "date_format",
@@ -48,10 +46,11 @@ def validate_config(config: dict[str, Any]) -> dict[str, Any]:
         dataset_cfg = config["datasets"].get(dataset_key)
         if not isinstance(dataset_cfg, dict):
             raise KeyError(f"Missing required config key: datasets.{dataset_key}")
-        _require_keys(dataset_cfg, DATASET_KEYS, f"datasets.{dataset_key}")
+        source_keys = ("url", "filename") if dataset_key == "dataset1" else ("path",)
+        _require_keys(dataset_cfg, (*source_keys, *DATASET_KEYS), f"datasets.{dataset_key}")
     _require_keys(config["paths"], ("raw_dir", "processed_dir", "results_dir"), "paths")
     _require_keys(config["split"], ("test_ratio",), "split")
-    _require_keys(config["seasonal"], ("period", "d", "D"), "seasonal")
+    _require_keys(config["seasonal"], ("period", "d", "D", "test_start"), "seasonal")
     _require_keys(config["adf"], ("alpha", "regression", "autolag", "maxlag", "max_d"), "adf")
     _require_keys(config["acf_pacf"], ("nlags", "alpha"), "acf_pacf")
     _require_keys(config["arima"], ("candidates",), "arima")

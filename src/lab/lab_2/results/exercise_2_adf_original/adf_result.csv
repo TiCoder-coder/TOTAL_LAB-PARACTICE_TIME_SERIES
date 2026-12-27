@@ -1,6 +1,6 @@
 metric,value,interpretation
-adf_statistic,3.1451856893067345,ADF test statistic; càng âm thì càng ủng hộ tính dừng
-p_value,1.0,Xác suất quan sát được statistic này nếu H0 đúng
+adf_statistic,3.145185689306741,ADF test statistic; càng âm thì càng ủng hộ tính dừng
+p_value,1.0,"Xác suất ở đuôi trái: statistic nhỏ hơn hoặc bằng giá trị quan sát, giả sử H0 đúng"
 used_lag,15,Số lag bổ sung chọn bởi autolag
 n_obs,188,Số quan sát dùng sau khi bỏ lag đầu
 critical_value_1%,-3.465620397124192,Ngưỡng tới hạn mức 1%

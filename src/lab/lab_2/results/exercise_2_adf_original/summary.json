@@ -6,7 +6,7 @@
   "start": "1991-07-01",
   "end": "2008-06-01",
   "freq": "MS",
-  "statistic": 3.1451856893067345,
+  "statistic": 3.145185689306741,
   "p_value": 1.0,
   "used_lag": 15,
   "n_obs_adf": 188,

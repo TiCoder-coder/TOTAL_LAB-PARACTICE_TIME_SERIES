@@ -17,9 +17,9 @@
   "rolling_mean_first_valid": 3.4945410833333335,
   "rolling_mean_last": 23.170951967500002,
   "rolling_std_first_valid": 0.6300117581816821,
-  "rolling_std_last": 2.9587072384331634,
-  "acf_lag_1": 0.9288874358833362,
-  "acf_lag_12": 0.9829126035894494,
+  "rolling_std_last": 2.958707238433163,
+  "acf_lag_1": 0.9288874358833359,
+  "acf_lag_12": 0.9829126035894491,
   "monthly_mean_peak_month": 1,
   "monthly_mean_peak": 14.171517511176472,
   "monthly_mean_trough_month": 2,
@@ -28,6 +28,11 @@
   "artifacts": [
     "01_original_series.png",
     "02_rolling_statistics.png",
-    "03_monthly_profile.png"
+    "03_monthly_profile.png",
+    "eda_descriptive_stats.csv",
+    "monthly_profile.csv",
+    "yearly_mean.csv",
+    "summary.json",
+    "REPORT.md"
   ]
 }

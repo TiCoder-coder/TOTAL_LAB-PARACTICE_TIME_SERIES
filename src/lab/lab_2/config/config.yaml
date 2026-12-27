@@ -2,7 +2,6 @@ datasets:
   dataset1:
     url: "https://raw.githubusercontent.com/selva86/datasets/master/a10.csv"
     filename: "a10.csv"
-    local_seed: "Data.CSV"
     date_column: "date"
     value_column: "value"
     date_format: "%Y-%m-%d"
@@ -11,10 +10,9 @@ datasets:
     expected_start: "1991-07-01"
     expected_end: "2008-06-01"
   dataset2:
-    url: "https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv"
-    filename: "airline-passengers.csv"
+    path: "src/lab/lab_1/data/raw/AirPassengers.csv"
     date_column: "Month"
-    value_column: "Passengers"
+    value_column: "#Passengers"
     date_format: "%Y-%m"
     freq: "MS"
     expected_observations: 144
@@ -33,6 +31,7 @@ seasonal:
   period: 12
   d: 1
   D: 1
+  test_start: "1960-01-01"
 
 adf:
   alpha: 0.05
