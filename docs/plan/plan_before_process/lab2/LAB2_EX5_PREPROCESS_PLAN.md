@@ -6,7 +6,7 @@
 - **Detailed Plan**: §0 Audit & Context Read Manifest · §1 Scope, Ownership & Dependencies · §2 Requirement Mapping (Rule 014) · §3 Files dự kiến & ràng buộc kiến trúc · §4 Thứ tự thực thi tuần tự · §5 Chiến lược kiểm chứng, regression & tiêu chí nghiệm thu · §6 Rủi ro & điểm cần Human chốt (D1–D6) · §7 User Approval Gate.
 - **References**: [`working_rule.md`](../../../rule_for_human&AI/working_rule_between_human&Agent/working_rule.md), [`architecture_rule.md`](../../../rule_for_human&AI/architecture_rule/architecture_rule.md), [`rule_code.md`](../../../rule_for_human&AI/rule_code/rule_code.md), [`CODEBASE_AUDIT.md`](../../../../.agents/rules/CODEBASE_AUDIT.md), [`MD_CONVENTION.md`](../../../../.agents/rules/MD_CONVENTION.md), [`NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md), [`NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [`RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`COMMIT_CONVENTION.md`](../../../../.agents/rules/COMMIT_CONVENTION.md), [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD), [`PHASE_00_INFRASTRUCTURE.md`](../../plan_detail/lab2/PHASE_00_INFRASTRUCTURE.md), [`PHASE_01_ARIMA_DATASET1.md`](../../plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`LAB2_EX4_PREPROCESS_PLAN.md`](LAB2_EX4_PREPROCESS_PLAN.md), [`REPORT.md` Bài 3](../../../../src/lab/lab_2/results/exercise_3_differencing/REPORT.md), [`REPORT.md` Bài 4](../../../../src/lab/lab_2/results/exercise_4_acf_pacf/REPORT.md), [`summary.json` Bài 4](../../../../src/lab/lab_2/results/exercise_4_acf_pacf/summary.json), [`config.yaml`](../../../../src/lab/lab_2/config/config.yaml).
 - **Created**: `2026-12-28T21:20:00+07:00`
-- **Last Updated**: `2026-12-28T21:44:00+07:00`
+- **Last Updated**: `2026-12-28T21:51:00+07:00`
 
 [STATUS: COMPLETED]
 
@@ -68,7 +68,7 @@ Xác nhận cổng đọc:
 
 | Req ID | Yêu cầu từ đề & `PHASE_01` | Bước | Module / File | Kiểm thử | Đầu ra chứng minh |
 |---|---|---|---|---|---|
-| `PHASE_01` §2.1 (anti-leakage) | Chạy lại bước kiểm tra dừng & chọn ứng viên trên tập `train` trước khi đánh giá trên `test` | B1, B4 | `stationarity.assessment`, `diagnostics`, notebook ô chọn ứng viên trên train | `test_05_arima_smoke.py`, `test_lab2_ex5_deliverables.py` | `train_acf_pacf_table.csv`, khóa `train_selection` trong `summary.json` |
+| `PHASE_01` §2.1 (anti-leakage) | Chạy lại bước kiểm tra dừng & chọn ứng viên trên tập `train` trước khi đánh giá trên `test` | B1, B4 | `stationarity.assessment`, `diagnostics`, `visualization.plot_acf_pacf`, notebook ô chọn ứng viên trên train | `test_05_arima_smoke.py`, `test_lab2_ex5_deliverables.py` | `00_train_acf_pacf.png`, `train_acf_pacf_table.csv`, khóa `train_selection` trong `summary.json` |
 | `REQ-01-09` | Chia train 80% / test 20%, giữ thứ tự thời gian, không shuffle (`204 -> 163 train, 41 test`) | B1, B4 | `arima_model.split_train_test` | `test_arima_model.py` | `summary.json` (`train_size=163`, `test_size=41`, mốc ngày) |
 | `REQ-01-10` | Đề xuất và fit các mô hình ARIMA trên `train` (chuỗi gốc, không sai phân thủ công); ghi AIC, BIC, `converged`, `trend` | B1, B4 | `arima_model.fit_arima` | `test_arima_model.py`, `test_lab2_ex5_deliverables.py` | `model_comparison_aic_bic.csv`, `summary.json` |
 | `REQ-01-11` | Chẩn đoán phần dư: vẽ residuals theo thời gian + ACF residuals (bỏ `skip_first = d` điểm đầu); kiểm tra mean ≈ 0 và tự tương quan (Ljung-Box tại lags `[10, 20]`) | B2, B3, B4 | `diagnostics.residual_diagnostics`, `visualization.plot_residual_diagnostics` | `test_diagnostics.py`, `test_arima_model.py`, `test_lab2_ex5_deliverables.py` | `01_residual_diagnostics.png`, `residual_diagnostics.csv`, `summary.json` |
@@ -112,7 +112,7 @@ Xác nhận cổng đọc:
 - `notebook/05_arima_forecast_evaluation.ipynb`
 - `notebook/__tests__/test_05_arima_smoke.py`
 - `__tests__/test_lab2_ex5_deliverables.py`
-- `results/exercise_5_arima/`: `README.md`, `01_residual_diagnostics.png`, `02_train_test_forecast.png`, `train_acf_pacf_table.csv`, `model_comparison_aic_bic.csv`, `residual_diagnostics.csv`, `forecast_vs_actual.csv`, `evaluation_metrics.csv`, `summary.json`, `REPORT.md`
+- `results/exercise_5_arima/`: `README.md`, `00_train_acf_pacf.png`, `01_residual_diagnostics.png`, `02_train_test_forecast.png`, `train_acf_pacf_table.csv`, `model_comparison_aic_bic.csv`, `residual_diagnostics.csv`, `forecast_vs_actual.csv`, `evaluation_metrics.csv`, `summary.json`, `REPORT.md`
 
 ### 3.2 Sửa tối thiểu file dùng chung (giảm nguy cơ conflict khi merge)
 

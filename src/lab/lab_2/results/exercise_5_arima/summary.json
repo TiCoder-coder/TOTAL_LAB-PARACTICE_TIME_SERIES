@@ -132,6 +132,7 @@
     "pct_error": 53.15434790637891
   },
   "artifacts": [
+    "00_train_acf_pacf.png",
     "01_residual_diagnostics.png",
     "02_train_test_forecast.png",
     "train_acf_pacf_table.csv",

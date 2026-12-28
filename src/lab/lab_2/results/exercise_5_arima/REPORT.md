@@ -6,7 +6,7 @@
 - **Detailed Plan**: §0 Cách chạy · §1 Chia tập Train/Test & kiểm chứng ứng viên trên tập Train · §2 Thiết lập và Fit các mô hình ARIMA · §3 Chẩn đoán phần dư · §4 Dự báo và đánh giá trên tập Test · §5 Trả lời 9 câu hỏi bắt buộc của Bài 5 · §6 Giới hạn & bàn giao.
 - **References**: [`LAB2-PLAN.MD`](../../../../../docs/plan/plan_overview/lab2/LAB2-PLAN.MD), [`PHASE_01_ARIMA_DATASET1.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`LAB2_EX5_PREPROCESS_PLAN.md`](../../../../../docs/plan/plan_before_process/lab2/LAB2_EX5_PREPROCESS_PLAN.md), [`REPORT.md` Bài 3](../exercise_3_differencing/REPORT.md), [`REPORT.md` Bài 4](../exercise_4_acf_pacf/REPORT.md), [`RESULTS_REPORTING.md`](../../../../../.agents/rules/RESULTS_REPORTING.md), [`NOTEBOOK_HEADER_CONVENTION.md`](../../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), `statsmodels.tsa.arima.model.ARIMA`, `statsmodels.stats.diagnostic.acorr_ljungbox`.
 - **Created**: 2026-12-28T21:42:00+07:00
-- **Last Updated**: 2026-12-28T21:42:00+07:00
+- **Last Updated**: 2026-12-28T21:51:00+07:00
 
 [STATUS: COMPLETED]
 
@@ -30,7 +30,7 @@ Notebook nộp bài: [`05_arima_forecast_evaluation.ipynb`](../../notebook/05_ar
 > - **What**: Chia 204 quan sát Dataset 1 thành 163 quan sát train (79.90%) và 41 quan sát test (20.10%) theo thứ tự thời gian; chạy lại `differencing_checks` (`d=1, 2`) và `acf_pacf_table` (`d=1`, 40 lag) chỉ trên tập train.
 > - **Why**: Đáp ứng `REQ-01-09` (không shuffle) và [`PHASE_01_ARIMA_DATASET1.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md) §2.1 (tránh data leakage do EX3–EX4 chạy trên toàn chuỗi 204 điểm).
 > - **When**: Đo ngày 2026-12-28 trên bản thực thi notebook cuối cùng; dữ liệu train `1991-07-01` → `2005-01-01`, test `2005-02-01` → `2008-06-01`.
-> - **Where**: [`summary.json`](summary.json), [`train_acf_pacf_table.csv`](train_acf_pacf_table.csv); chạy local Python 3.12.10, `statsmodels 0.15.0`, CPU.
+> - **Where**: [`00_train_acf_pacf.png`](00_train_acf_pacf.png), [`summary.json`](summary.json), [`train_acf_pacf_table.csv`](train_acf_pacf_table.csv); chạy local Python 3.12.10, `statsmodels 0.15.0`, CPU.
 > - **Who**: Hoàng Văn Hưng — cho nhóm Lab 2 và giảng viên.
 > - **How**: `split_train_test(series, test_ratio=0.2)` với `n_train = floor(204 × 0.8) = 163`; kiểm định `KPSS(regression="c", nlags="auto")` và `ACF/PACF(nlags=40, alpha=0.05)` trên `train`.
 
@@ -43,6 +43,8 @@ Notebook nộp bài: [`05_arima_forecast_evaluation.ipynb`](../../notebook/05_ar
 |---:|---:|---:|---:|---|
 | `1` | `0.2847` | `-0.3191` | `1.5951` | Không bác bỏ H₀ dừng; không có dấu hiệu sai phân thừa |
 | `2` | `0.1757` | `-0.5915` | `2.5948` | `ACF(1) < -0.5` và `std` tăng mạnh → dấu hiệu sai phân thừa |
+
+![ACF và PACF của chuỗi train sau sai phân bậc 1](00_train_acf_pacf.png)
 
 Trên chuỗi train sai phân bậc 1 (`n = 162`, ngưỡng 95% là `±0.1540`), **ACF cắt cụt ở lag 1** (`ACF(1) = -0.3191`, `ACF(2) = -0.0792`) gợi ý `q = 1`, còn **PACF cắt cụt ở lag 2** (`PACF(1) = -0.3191`, `PACF(2) = -0.2015`, `PACF(3) = -0.1261`) gợi ý `p ∈ {1, 2}`. Kết quả không rò rỉ trên train khớp trực tiếp với 2 mô hình trong [`config.yaml`](../../config/config.yaml) và ví dụ đề bài: **`ARIMA(1,1,1)`** và **`ARIMA(2,1,1)`** (cả hai đều nằm trong tập bàn giao của [Bài 4](../exercise_4_acf_pacf/summary.json)).
 
