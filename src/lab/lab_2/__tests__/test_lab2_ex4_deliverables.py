@@ -51,6 +51,19 @@ def test_exercise_4_orders_follow_cutoffs(summary, table):
     assert all(order[1] == summary["d"] for order in summary["proposed_orders"])
 
 
+def test_exercise_4_covers_every_candidate_of_exercise_3(summary):
+    exercise_3 = json.loads((LAB_DIR / "results" / "exercise_3_differencing" / "summary.json").read_text(encoding="utf-8"))
+    assert summary["candidate_d"] == exercise_3["candidate_d"]
+    assert summary["d"] in summary["candidate_d"]
+    report = (OUT_DIR / "REPORT.md").read_text(encoding="utf-8")
+    for row in summary["cutoffs_by_d"]:
+        name = "acf_pacf_table.csv" if row["d"] == summary["d"] else f"acf_pacf_table_d{row['d']}.csv"
+        order_table = pd.read_csv(OUT_DIR / name)
+        assert row["acf_cutoff"] == find_cutoff_lag(order_table["acf_outside_ci"])
+        assert row["pacf_cutoff"] == find_cutoff_lag(order_table["pacf_outside_ci"])
+        assert f"| {row['d']} | {row['acf_cutoff']} | {row['pacf_cutoff']} |" in report
+
+
 def test_exercise_4_report_uses_measured_values(summary, table):
     report = (OUT_DIR / "REPORT.md").read_text(encoding="utf-8")
     first, second = summary["differencing_checks"]

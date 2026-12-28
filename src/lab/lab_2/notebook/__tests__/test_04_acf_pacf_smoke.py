@@ -12,7 +12,7 @@ def test_04_acf_pacf_notebook_executes_clean():
     for field in ("Created", "Last Updated", "Author", "Objective", "## References & Consumed Artifacts"):
         assert field in header
     code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
-    assert len(code_cells) == 4
+    assert len(code_cells) == 5
     for cell in code_cells:
         assert cell.execution_count is not None
         assert not [output for output in cell.outputs if output.output_type == "error"]

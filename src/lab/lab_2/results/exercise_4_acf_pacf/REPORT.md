@@ -6,7 +6,7 @@
 - **Detailed Plan**: §0 Cách chạy · §1 Chọn bậc `d` · §2 ACF và PACF · §3 Trả lời 3 câu hỏi · §4 Giới hạn & bàn giao cho Bài 5.
 - **References**: [`PHASE_01_ARIMA_DATASET1.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`LAB2_EX4_PREPROCESS_PLAN.md`](../../../../../docs/plan/plan_before_process/lab2/LAB2_EX4_PREPROCESS_PLAN.md), [`REPORT.md` Bài 3](../exercise_3_differencing/REPORT.md), `chapter3_part1.pdf` (Chương 3, tr. 14–15), [fpp3 §9.1](https://otexts.com/fpp3/stationarity.html), [Nau, Duke](https://people.duke.edu/~rnau/arimrule.htm).
 - **Created**: 2026-12-28T01:50:00+07:00
-- **Last Updated**: 2026-12-28T02:00:00+07:00
+- **Last Updated**: 2026-12-28T18:36:00+07:00
 
 [STATUS: COMPLETED]
 
@@ -38,7 +38,7 @@ python -m pytest src/lab/lab_2 -q
 | ACF lag 1 | `-0.3651` | `-0.6346` | Nhỏ hơn −0,5: dấu hiệu sai phân thừa |
 | Độ lệch chuẩn | `2.2421` | `3.7053` | Tăng khi sai phân thêm: dấu hiệu sai phân thừa |
 
-**Lựa chọn: `d = 1`.** KPSS không bác bỏ tính dừng ở `d = 1`, còn `d = 2` có dấu hiệu sai phân thừa. Hai mô hình ví dụ của đề, `ARIMA(1,1,1)` và `ARIMA(2,1,1)`, cũng dùng `d = 1`. Lựa chọn này khác Bài 3: ở đó ADF không bác bỏ nghiệm đơn vị tại `d = 1` (p = 0,1167) nên chọn `d = 2`.
+**Lựa chọn: `d = 1`.** KPSS không bác bỏ tính dừng ở `d = 1`, còn `d = 2` có dấu hiệu sai phân thừa. Hai mô hình ví dụ của đề, `ARIMA(1,1,1)` và `ARIMA(2,1,1)`, cũng dùng `d = 1`. [Bài 3](../exercise_3_differencing/REPORT.md) để `d` chưa chốt với hai ứng viên 1 và 2: ADF đơn lẻ cho `d = 2` (tại `d = 1`, p = 0,1167), nhưng phần dư ADF ở cả hai bậc còn tự tương quan và `d = 2` có dấu hiệu sai phân thừa.
 
 ---
 
@@ -64,6 +64,17 @@ python -m pytest src/lab/lab_2 -q
 | 12 | `0.7569` | `0.4332` | ACF, PACF (mùa vụ) |
 | 24 | `0.6152` | `0.0453` | ACF (mùa vụ) |
 | 36 | `0.5395` | `0.0729` | ACF (mùa vụ) |
+
+**Đối chiếu với `d = 2`.** Bài 3 giữ cả hai bậc làm ứng viên, nên ACF/PACF của `d = 2` được tính với cùng `nlags` và `alpha` ([`02_acf_pacf_d2.png`](02_acf_pacf_d2.png), [`acf_pacf_table_d2.csv`](acf_pacf_table_d2.csv)).
+
+| `d` | ACF cắt cụt | PACF cắt cụt | ACF lag 1 | ACF lag 12 |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 4 | `-0.3651` | `0.7569` |
+| 2 | 2 | 7 | `-0.6346` | `0.7459` |
+
+![ACF và PACF của chuỗi sai phân bậc 2](02_acf_pacf_d2.png)
+
+Ở `d = 2`, cả hai lag cắt cụt đều lớn hơn nên mô hình đọc ra nhiều tham số hơn, trong khi ACF lag 12 gần như không giảm. Đề xuất ở §3 dùng `d = 1`.
 
 ---
 

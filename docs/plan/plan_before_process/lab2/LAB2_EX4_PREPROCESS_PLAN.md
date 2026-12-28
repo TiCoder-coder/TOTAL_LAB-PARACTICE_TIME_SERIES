@@ -6,7 +6,7 @@
 - **Detailed Plan**: §1 Scope; §2 Requirement Mapping; §3 Files; §4 Execution Order; §5 Validation; §6 Điểm cần chốt; §7 Approval Gate.
 - **References**: [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD), [`PHASE_01_ARIMA_DATASET1.md`](../../plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`LAB2_EX2_PREPROCESS_PLAN.md`](LAB2_EX2_PREPROCESS_PLAN.md), [`REPORT.md` Bài 3](../../../../src/lab/lab_2/results/exercise_3_differencing/REPORT.md), [`config.yaml`](../../../../src/lab/lab_2/config/config.yaml).
 - **Created**: `2026-12-27T22:07:00+07:00`
-- **Last Updated**: `2026-12-28T02:00:00+07:00`
+- **Last Updated**: `2026-12-28T18:36:00+07:00`
 
 [STATUS: COMPLETED]
 
@@ -50,7 +50,7 @@
 - `notebook/04_acf_pacf_order.ipynb`
 - `notebook/__tests__/test_04_acf_pacf_smoke.py`
 - `__tests__/test_lab2_ex4_deliverables.py`
-- `results/exercise_4_acf_pacf/`: `README.md`, `01_acf_pacf.png`, `acf_pacf_table.csv`, `differencing_checks.csv`, `summary.json`, `REPORT.md`
+- `results/exercise_4_acf_pacf/`: `README.md`, `01_acf_pacf.png`, `acf_pacf_table.csv`, `differencing_checks.csv`, `02_acf_pacf_d2.png`, `acf_pacf_table_d2.csv`, `summary.json`, `REPORT.md`
 
 **Sửa file dùng chung**
 
@@ -85,7 +85,7 @@
 
 ### D1. Bậc sai phân `d` dùng cho Bài 4
 
-[`REPORT.md` Bài 3](../../../../src/lab/lab_2/results/exercise_3_differencing/REPORT.md) chọn `d = 2` theo luật "`d` nhỏ nhất có `p_value < alpha`". Số đo trên cùng dataset `a10.csv` (ngưỡng ±0,138):
+[`REPORT.md` Bài 3](../../../../src/lab/lab_2/results/exercise_3_differencing/REPORT.md) (bản `49fb010`) để `d` chưa chốt với ứng viên 1 và 2; riêng ADF cho `d = 2`. Số đo trên cùng dataset `a10.csv` (ngưỡng ±0,138):
 
 | Chỉ tiêu | `d = 1` | `d = 2` |
 |---|---|---|
@@ -95,8 +95,8 @@
 | PACF cắt cụt | lag 4 | lag 7 |
 
 - **Đã chốt (Huy, 2026-12-27): `d = 1`.** Căn cứ: KPSS không bác bỏ tính dừng ở `d = 1`; ở `d = 2`, ACF lag 1 nhỏ hơn −0,5 và độ lệch chuẩn tăng từ 2,24 lên 3,71, là dấu hiệu sai phân thừa.
-- **Khác Bài 3:** ADF ở Bài 3 không bác bỏ nghiệm đơn vị tại `d = 1` (p = 0,117) nên chọn `d = 2`.
-- **Còn mở:** Bài 3 vẫn ghi `d = 2`. Nhóm cần thống nhất trước khi làm Bài 5 và báo cáo tổng hợp.
+- **Đối chiếu:** theo `PHASE_01` §2.1 (bản `49fb010`), notebook đọc `candidate_d` của Bài 3 và vẽ thêm ACF/PACF cho `d = 2`; đề xuất mô hình vẫn dùng `d = 1`.
+- **Còn mở:** Bài 3 chưa chốt `d`. Nhóm cần thống nhất trước khi làm Bài 5 và báo cáo tổng hợp.
 
 ### D2. Lag mùa vụ
 

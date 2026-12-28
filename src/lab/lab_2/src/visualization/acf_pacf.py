@@ -9,6 +9,7 @@ def plot_acf_pacf(
     table: pd.DataFrame,
     nlags: int,
     figsize: tuple[float, float] = (11.0, 4.5),
+    label: str = "",
 ) -> Figure:
     shown = table[table["lag"].between(1, nlags)]
     with plt.rc_context(CHART_STYLE):
@@ -18,7 +19,7 @@ def plot_acf_pacf(
             ax.vlines(shown["lag"], 0, shown[column], color=BLUE, linewidth=1.8)
             ax.plot(shown["lag"], shown[column], "o", color=NAVY, markersize=3.5)
             ax.axhline(0, color=NAVY, linewidth=0.8)
-            finish_axes(ax, title, "Correlation" if column == "acf" else "")
+            finish_axes(ax, f"{title} {label}".strip(), "Correlation" if column == "acf" else "")
             ax.set_xlabel("Lag")
             ax.legend(loc="upper right")
         return fig

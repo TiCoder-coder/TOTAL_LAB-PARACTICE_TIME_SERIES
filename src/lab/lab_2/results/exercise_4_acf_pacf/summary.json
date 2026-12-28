@@ -54,6 +54,27 @@
       1
     ]
   ],
+  "exercise_3_decision_status": "inconclusive",
+  "candidate_d": [
+    1,
+    2
+  ],
+  "cutoffs_by_d": [
+    {
+      "d": 1,
+      "acf_cutoff": 1,
+      "pacf_cutoff": 4,
+      "threshold": 0.13756250385360655,
+      "acf_lag12": 0.7569455003387774
+    },
+    {
+      "d": 2,
+      "acf_cutoff": 2,
+      "pacf_cutoff": 7,
+      "threshold": 0.13790258472821815,
+      "acf_lag12": 0.7458541500481095
+    }
+  ],
   "differencing_checks": [
     {
       "d": 1,
@@ -74,6 +95,8 @@
     "01_acf_pacf.png",
     "acf_pacf_table.csv",
     "differencing_checks.csv",
+    "02_acf_pacf_d2.png",
+    "acf_pacf_table_d2.csv",
     "summary.json",
     "REPORT.md"
   ]
