@@ -41,6 +41,7 @@ adf:
   max_d: 2
 
 acf_pacf:
+  d: 1
   nlags: 40
   alpha: 0.05
 
