@@ -77,7 +77,7 @@ Mỗi bài do một người phụ trách, tự viết hàm, test, notebook và 
 |---|---|---|---|---|
 | 1 | `LAB2-EX1` | `visualization.plot_series` (kèm hạ tầng ở [`PHASE_00`](PHASE_00_INFRASTRUCTURE.md)) | `01_eda_dataset1` | `exercise_1_eda/` |
 | 2 | `LAB2-EX2` | `stationarity.run_adf` | `02_adf_original_series` | `exercise_2_adf_original/` |
-| 3 | `LAB2-EX3` | `stationarity.difference_series`, `stationarity.select_differencing_order` | `03_differencing_adf` | `exercise_3_differencing/` |
+| 3 | `LAB2-EX3` | `stationarity.difference_series`, `stationarity.assessment.assess_differencing` | `03_differencing_adf` | `exercise_3_differencing/` |
 | 4 | `LAB2-EX4` | `diagnostics.acf_pacf_table`, `diagnostics.find_cutoff_lag`, `visualization.plot_acf_pacf` | `04_acf_pacf_order` | `exercise_4_acf_pacf/` |
 | 5 | `LAB2-EX5` | `arima_model` (`split_train_test`, `fit_arima`, `forecast_arima`), `diagnostics.residual_diagnostics`, `visualization.plot_residual_diagnostics`, `visualization.plot_forecast` | `05_arima_forecast_evaluation` | `exercise_5_arima/` |
 
@@ -93,11 +93,14 @@ Mỗi module là một package; mỗi người chỉ thêm hoặc sửa file con
 
 ### 2.1 Module `stationarity`
 
+Bài 4 đọc `recommended_d` và `decision_status` từ `exercise_3_differencing/summary.json`. Khi kết quả chưa chốt, vẽ ACF/PACF theo `candidate_d`, ghi rõ thang đo và bậc sai phân cho từng ứng viên. `adf_only_d` ghi kết quả đối chiếu theo quy tắc ADF mốc. Bài 5 chạy lại bước chọn ứng viên trên tập train trước khi đánh giá trên test.
+
 | Hàm | Đầu vào | Đầu ra |
 |---|---|---|
 | `run_adf(series, alpha, regression, autolag, maxlag)` | `Series` không có `NaN`; tham số lấy từ `adf.*` | `dict`: `statistic`, `p_value`, `used_lag`, `n_obs`, `critical_values` (`1%`, `5%`, `10%`), `is_stationary` (`p_value < alpha`), `regression`, `autolag`, `null_hypothesis` |
 | `difference_series(series, order, seasonal_period, seasonal_order)` | `Series`; `order` ≥ 0; mặc định không sai phân mùa vụ | `Series` đã sai phân, bỏ các điểm đầu bị `NaN` |
 | `select_differencing_order(series, alpha, max_d, regression, autolag, maxlag)` | `Series`; `max_d` từ `adf.max_d` | `(d, bảng)`: `d` nhỏ nhất làm ADF có `p_value < alpha` (hoặc `None` nếu đến `max_d` vẫn chưa dừng); bảng `DataFrame` gồm `d`, `statistic`, `p_value`, `is_stationary` cho từng `d` đã thử |
+| `assess_differencing(series, adf_config, seasonal_period)` | Chuỗi tháng, cấu hình ADF, chu kỳ tháng | Bậc theo ADF mốc, bậc đề xuất hoặc trạng thái chưa chốt, ứng viên và các bảng chẩn đoán |
 
 ### 2.2 Module `diagnostics`
 
@@ -136,7 +139,7 @@ Mỗi thư mục có: biểu đồ `NN_<mô tả>.png`, bảng `.csv`, `summary.
 |---|---|---|---|---|
 | 1 | `exercise_1_eda/` | chuỗi gốc | thống kê mô tả | `n_obs`, `start`, `end`, `freq` |
 | 2 | `exercise_2_adf_original/` | (không bắt buộc) | kết quả ADF | `statistic`, `p_value`, `used_lag`, `critical_values`, `is_stationary`, `regression`, `autolag` |
-| 3 | `exercise_3_differencing/` | chuỗi sau sai phân | ADF theo từng `d` | `d`, bảng ADF theo `d`, tham số ADF |
+| 3 | `exercise_3_differencing/` | chuỗi sai phân bậc 1, so sánh các bậc trên cùng tập ngày, ACF phần dư ADF | ADF/KPSS, độ nhạy đặc tả ADF, Ljung–Box, Breusch–Godfrey, sai phân thừa, độ nhạy mùa vụ | `adf_only_d`, `recommended_d`, `decision_status`, `candidate_d`, tham số kiểm định |
 | 4 | `exercise_4_acf_pacf/` | ACF/PACF | `acf_pacf_table` | `nlags`, `acf_cutoff`, `pacf_cutoff`, `proposed_orders` |
 | 5 | `exercise_5_arima/` | phần dư, Train/Test/Forecast | AIC/BIC các mô hình, dự báo, chỉ số | `train_size`, `test_size`, từng mô hình: `order`, `aic`, `bic`, `converged`; `mae`, `rmse`, `mape`; `residuals` (`mean`, `ljung_box`) |
 
@@ -147,7 +150,7 @@ Mỗi thư mục có: biểu đồ `NN_<mô tả>.png`, bảng `.csv`, `summary.
 ```text
 config.yaml ─► data_loader ─► [Bài 1] plot_series
                            ─► [Bài 2] run_adf
-                           ─► [Bài 3] difference_series ─► run_adf ─► select_differencing_order (d)
+                           ─► [Bài 3] difference_series ─► assess_differencing (d đề xuất hoặc các ứng viên)
                            ─► [Bài 4] acf_pacf_table ─► find_cutoff_lag ─► plot_acf_pacf ─► đề xuất (p, d, q)
                            ─► [Bài 5] split_train_test ─► fit_arima ─► residual_diagnostics
                                                        ─► forecast_arima ─► metrics ─► plot_forecast

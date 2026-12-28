@@ -1,0 +1,13 @@
+d,autolag,maxlag,baseline,adf_statistic,adf_p_value,adf_reject,adf_n_obs,adf_used_lag,residual_checks_pass,status
+0,AIC,,True,3.145185689306741,1.0,False,188,15,False,evaluated
+0,BIC,,False,2.7907735039167103,1.0,False,189,14,False,evaluated
+0,,12.0,False,5.826362902781258,1.0,False,191,12,False,evaluated
+0,,24.0,False,4.631379785310288,1.0,False,179,24,False,evaluated
+1,AIC,,True,-2.4951721474497397,0.11665341686468766,False,187,15,False,evaluated
+1,BIC,,False,-2.4951721474497397,0.11665341686468766,False,187,15,False,evaluated
+1,,12.0,False,-4.642723538750262,0.00010766838579895713,True,190,12,False,evaluated
+1,,24.0,False,-1.9145766400943096,0.3252351759787957,False,178,24,False,evaluated
+2,AIC,,True,-10.29230470651735,3.543916358528755e-18,True,187,14,False,evaluated
+2,BIC,,False,-10.29230470651735,3.543916358528755e-18,True,187,14,False,evaluated
+2,,12.0,False,-14.196320567341353,1.8198660466364487e-26,True,189,12,False,evaluated
+2,,24.0,False,-5.222138863543455,7.921727853647847e-06,True,177,24,False,evaluated

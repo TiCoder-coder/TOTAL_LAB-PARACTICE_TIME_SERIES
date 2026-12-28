@@ -7,6 +7,35 @@ from matplotlib.figure import Figure
 from .theme import BLUE, CHART_STYLE, NAVY, SKY, finish_axes
 
 
+def plot_adf_residual_acf(correlations: pd.DataFrame, seasonal_period: int) -> Figure:
+    groups = list(correlations.groupby("d"))
+    with plt.rc_context(CHART_STYLE):
+        fig, axes = plt.subplots(len(groups), 1, figsize=(10, 2.7 * len(groups)),
+                                 sharex=True, squeeze=False, layout="constrained")
+        for ax, (order, rows) in zip(axes.flat, groups):
+            values = rows.loc[rows["lag"] > 0]
+            ax.vlines(values["lag"], 0, values["acf"], color=BLUE)
+            ax.axhline(0, color=NAVY, linewidth=0.8)
+            for lag in (seasonal_period, 2 * seasonal_period):
+                ax.axvline(lag, color=SKY, linestyle="--", linewidth=1.2)
+            finish_axes(ax, f"Phần dư hồi quy ADF · d={order}", "ACF")
+            ax.set_ylim(-1, 1)
+        axes[-1, 0].set_xlabel("Độ trễ (tháng)")
+        return fig
+
+
+def plot_differenced_comparison(series_by_d: pd.DataFrame) -> Figure:
+    with plt.rc_context(CHART_STYLE):
+        fig, axes = plt.subplots(len(series_by_d.columns), 1, figsize=(11, 2.6 * len(series_by_d.columns)),
+                                 sharex=True, sharey=True, squeeze=False, layout="constrained")
+        for ax, (order, series) in zip(axes.flat, series_by_d.items()):
+            ax.plot(series.index, series.to_numpy(), color=BLUE, linewidth=1)
+            finish_axes(ax, f"Sai phân thường · d={order}", "Giá trị")
+        axes[-1, 0].set_xlabel("Tháng")
+        axes[-1, 0].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        return fig
+
+
 def plot_series(
     series: pd.Series,
     title: str = "Monthly Retail Sales (Dataset 1)",
