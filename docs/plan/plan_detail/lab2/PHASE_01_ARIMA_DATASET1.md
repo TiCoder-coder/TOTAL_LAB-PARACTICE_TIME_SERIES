@@ -6,16 +6,16 @@
 - **Detailed Plan**: §1 Phạm vi, yêu cầu theo bài và câu hỏi bắt buộc; §2 Hợp đồng đầu vào/đầu ra của module và đầu ra từng bài; §3 Luồng thực thi; §4 Đặc tả kỹ thuật & edge case; §5 Liên kết.
 - **References**: [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/rules/NOTEBOOK_HEADER_CONVENTION.md`](../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), `statsmodels` (`adfuller`, `acf`, `pacf`, `ARIMA`, `acorr_ljungbox`), `pandas`, `matplotlib`.
 - **Created**: 2026-12-24T12:28:21+07:00
-- **Last Updated**: 2026-12-24T12:42:00+07:00
+- **Last Updated**: 2026-12-28T22:00:00+07:00
 
-`[STATUS: DRAFT]`
+`[STATUS: COMPLETED]`
 
 ### Metadata
 
 - **Phase ID**: `PHASE-01`
 - **Phase Name**: Bài 1–5 trên dataset 1 (ARIMA)
 - **Overview ID**: `LAB2-EX1`, `LAB2-EX2`, `LAB2-EX3`, `LAB2-EX4`, `LAB2-EX5`
-- **Status**: To Do
+- **Status**: Completed
 - **Người phụ trách**: mỗi bài một người, xem bảng ở §1.5 (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1)
 - **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `stationarity`, `diagnostics`, `arima_model`, `visualization`; dùng thêm `config_loader`, `data_loader`, `metrics`, `artifact_io` từ [`PHASE_00_INFRASTRUCTURE.md`](PHASE_00_INFRASTRUCTURE.md)
 - **Notebook** (sẽ tạo trong `src/lab/lab_2/notebook/`): `01_eda_dataset1`, `02_adf_original_series`, `03_differencing_adf`, `04_acf_pacf_order`, `05_arima_forecast_evaluation`
@@ -61,11 +61,11 @@ Cột "Nguồn đề" trích nhiệm vụ của đề. Mỗi yêu cầu tương 
 
 ### 1.4 Tiêu chí nghiệm thu
 
-- [ ] 5 notebook chạy từ đầu đến cuối không lỗi; đường dẫn máy cá nhân không xuất hiện trong output.
-- [ ] Mỗi yêu cầu `REQ-01-01` đến `REQ-01-14` có bằng chứng: ô notebook, tệp trong `results/`, hoặc test.
-- [ ] Mọi kết luận trong notebook và `REPORT.md` lấy từ số liệu đã chạy (ADF statistic, p-value, vị trí cắt cụt, AIC/BIC, MAE/RMSE/MAPE), không viết số từ trí nhớ.
-- [ ] Tham số ADF dùng để ra kết luận được ghi trong `summary.json`.
-- [ ] Test module và test đầu ra của phase qua.
+- [x] 5 notebook chạy từ đầu đến cuối không lỗi; đường dẫn máy cá nhân không xuất hiện trong output.
+- [x] Mỗi yêu cầu `REQ-01-01` đến `REQ-01-14` có bằng chứng: ô notebook, tệp trong `results/`, hoặc test.
+- [x] Mọi kết luận trong notebook và `REPORT.md` lấy từ số liệu đã chạy (ADF statistic, p-value, vị trí cắt cụt, AIC/BIC, MAE/RMSE/MAPE), không viết số từ trí nhớ.
+- [x] Tham số ADF dùng để ra kết luận được ghi trong `summary.json`.
+- [x] Test module và test đầu ra của phase qua.
 
 **Không thuộc phạm vi:** mô hình mùa vụ SARIMA (xem [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md)); tối ưu tham số tự động (auto-ARIMA); báo cáo tổng hợp.
 

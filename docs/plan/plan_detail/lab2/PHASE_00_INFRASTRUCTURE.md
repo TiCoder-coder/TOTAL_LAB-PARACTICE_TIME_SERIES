@@ -6,16 +6,16 @@
 - **Detailed Plan**: §1 Phạm vi & tiêu chí nghiệm thu; §2 Hợp đồng đầu vào/đầu ra; §3 Luồng thực thi; §4 Đặc tả kỹ thuật & edge case; §5 Liên kết.
 - **References**: [`.agents/templates/PHASE_DOC_TEMPLATE.md`](../../../../.agents/templates/PHASE_DOC_TEMPLATE.md), [`.agents/rules/MD_CONVENTION.md`](../../../../.agents/rules/MD_CONVENTION.md), [`.agents/rules/NAMING_CONVENTION.md`](../../../../.agents/rules/NAMING_CONVENTION.md), [`.agents/rules/RESULTS_REPORTING.md`](../../../../.agents/rules/RESULTS_REPORTING.md), [`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md), `pandas`, `statsmodels`, `matplotlib`, `PyYAML`.
 - **Created**: 2026-12-24T12:28:21+07:00
-- **Last Updated**: 2026-12-24T12:42:00+07:00
+- **Last Updated**: 2026-12-28T22:00:00+07:00
 
-`[STATUS: DRAFT]`
+`[STATUS: COMPLETED]`
 
 ### Metadata
 
 - **Phase ID**: `PHASE-00`
 - **Phase Name**: Hạ tầng dùng chung của Lab 2
 - **Overview ID**: `LAB2-INF`
-- **Status**: To Do
+- **Status**: Completed
 - **Người phụ trách**: người nhận `LAB2-EX1` (theo [`LAB2-PLAN.MD`](../../plan_overview/lab2/LAB2-PLAN.MD) §3.1); sở hữu thêm `config/config.yaml`
 - **Target Modules** (sẽ tạo trong `src/lab/lab_2/src/`): `config_loader`, `data_loader`, `metrics`, `artifact_io`
 
@@ -40,13 +40,13 @@ Dataset 1 lấy theo link của đề. Dataset 2 dùng AirPassengers của Lab 1
 
 **Tiêu chí nghiệm thu** (đánh dấu khi xong):
 
-- [ ] Có `config/config.yaml` đủ khóa ở §2.1 và test kiểm schema (khóa thiếu thì lỗi rõ ràng).
-- [ ] `load_series("dataset1")` trả về đúng 204 quan sát, từ 1991-07-01 đến 2008-06-01, tần suất `MS`.
-- [ ] `load_series("dataset2")` trả về đúng 144 quan sát, từ 1949-01-01 đến 1960-12-01, tần suất `MS`.
-- [ ] Dataset 1 chạy lần hai không tải lại (đọc cache Lab 2). Dataset 2 đọc đúng file gốc Lab 1, không tải hoặc tạo bản sao trong Lab 2.
-- [ ] `metrics` cho kết quả khớp số tính tay trên một ví dụ nhỏ; ném lỗi khi có giá trị thật bằng 0 trong MAPE.
-- [ ] `artifact_io` tạo đúng thư mục `results/exercise_N_<tên>/` và ghi được `.png`, `.csv`, `summary.json`.
-- [ ] Toàn bộ test của phase này qua.
+- [x] Có `config/config.yaml` đủ khóa ở §2.1 và test kiểm schema (khóa thiếu thì lỗi rõ ràng).
+- [x] `load_series("dataset1")` trả về đúng 204 quan sát, từ 1991-07-01 đến 2008-06-01, tần suất `MS`.
+- [x] `load_series("dataset2")` trả về đúng 144 quan sát, từ 1949-01-01 đến 1960-12-01, tần suất `MS`.
+- [x] Dataset 1 chạy lần hai không tải lại (đọc cache Lab 2). Dataset 2 đọc đúng file gốc Lab 1, không tải hoặc tạo bản sao trong Lab 2.
+- [x] `metrics` cho kết quả khớp số tính tay trên một ví dụ nhỏ; ném lỗi khi có giá trị thật bằng 0 trong MAPE.
+- [x] `artifact_io` tạo đúng thư mục `results/exercise_N_<tên>/` và ghi được `.png`, `.csv`, `summary.json`.
+- [x] Toàn bộ test của phase này qua.
 
 **Không thuộc phạm vi:** kiểm định ADF, ACF/PACF, mô hình, vẽ biểu đồ phân tích (thuộc [`PHASE_01_ARIMA_DATASET1.md`](PHASE_01_ARIMA_DATASET1.md) và [`PHASE_02_SARIMA_ADVANCED.md`](PHASE_02_SARIMA_ADVANCED.md)).
 
