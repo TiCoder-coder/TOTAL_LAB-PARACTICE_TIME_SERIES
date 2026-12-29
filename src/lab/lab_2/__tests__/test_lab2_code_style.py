@@ -11,9 +11,8 @@ if str(SRC_DIR) not in sys.path:
 
 def collect_python_files():
     package_dir = ROOT / "src" / "lab" / "lab_2" / "src"
-    utils_dir = ROOT / "src" / "lab" / "lab_2" / "utils"
     test_dir = ROOT / "src" / "lab" / "lab_2" / "config" / "__tests__"
-    files = list(package_dir.rglob("*.py")) + list(utils_dir.rglob("*.py")) + list(test_dir.rglob("*.py"))
+    files = list(package_dir.rglob("*.py")) + list(test_dir.rglob("*.py"))
     return [p for p in files if "__pycache__" not in p.parts]
 
 

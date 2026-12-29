@@ -2,7 +2,7 @@
 
 - **Motivation/Background**: Bài 5 cần `(p, d, q)` để fit ARIMA. Bài 4 đọc `p`, `q` từ PACF và ACF của chuỗi đã sai phân, với `d = 1`.
 - **Purpose**: Báo cáo kết quả `LAB2-EX4` (`REQ-01-07`, `REQ-01-08`): biểu đồ và bảng ACF/PACF, lag cắt cụt, danh sách mô hình đề xuất và trả lời 3 câu hỏi của đề.
-- **Overview Pipeline**: [`config.yaml`](../../config/config.yaml) → [`data_loader`](../../src/data_loader/__init__.py) → [`difference_series`](../../src/stationarity/differencing.py) → [`diagnostics`](../../src/diagnostics/__init__.py) → [`plot_acf_pacf`](../../src/visualization/acf_pacf.py) → [`04_acf_pacf_order.ipynb`](../../notebook/04_acf_pacf_order.ipynb) → artifacts.
+- **Overview Pipeline**: [`config.yaml`](../../config/config.yaml) → [`data_loader`](../../src/data/__init__.py) → [`difference_series`](../../src/stationarity/differencing.py) → [`diagnostics`](../../src/diagnostics/__init__.py) → [`plot_acf_pacf`](../../src/visualization/acf_pacf.py) → [`04_acf_pacf_order.ipynb`](../../notebook/04_acf_pacf_order.ipynb) → artifacts.
 - **Detailed Plan**: §0 Cách chạy · §1 Chọn bậc `d` · §2 ACF và PACF · §3 Trả lời 3 câu hỏi · §4 Giới hạn & bàn giao cho Bài 5.
 - **References**: [`PHASE_01_ARIMA_DATASET1.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`LAB2_EX4_PREPROCESS_PLAN.md`](../../../../../docs/plan/plan_before_process/lab2/LAB2_EX4_PREPROCESS_PLAN.md), [`REPORT.md` Bài 3](../exercise_3_differencing/REPORT.md), `chapter3_part1.pdf` (Chương 3, tr. 14–15), [fpp3 §9.1](https://otexts.com/fpp3/stationarity.html), [Nau, Duke](https://people.duke.edu/~rnau/arimrule.htm).
 - **Created**: 2026-12-28T01:50:00+07:00

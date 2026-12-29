@@ -8,8 +8,8 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from config_loader import load_config
-from data_loader import clean_series
+from config import load_config
+from data import clean_series
 
 
 def _cfg():

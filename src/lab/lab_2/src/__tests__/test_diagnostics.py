@@ -10,11 +10,8 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from diagnostics import (
-    acf_pacf_table,
-    differencing_checks,
-    find_cutoff_lag,
-)
+from diagnostics import acf_pacf_table, find_cutoff_lag
+from stationarity import differencing_checks
 from visualization import plot_acf_pacf
 
 

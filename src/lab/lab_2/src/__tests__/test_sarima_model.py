@@ -13,8 +13,8 @@ SRC_DIR = LAB_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from arima_model import split_train_test
-from sarima_model import compare_models, fit_sarima, forecast_sarima
+from models import split_train_test
+from models import compare_models, fit_sarima, forecast_sarima
 from visualization import plot_model_comparison
 
 

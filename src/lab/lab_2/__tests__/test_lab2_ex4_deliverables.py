@@ -11,7 +11,7 @@ SRC_DIR = LAB_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from config_loader import load_config
+from config import load_config
 from diagnostics import find_cutoff_lag
 
 OUT_DIR = LAB_DIR / "results" / "exercise_4_acf_pacf"

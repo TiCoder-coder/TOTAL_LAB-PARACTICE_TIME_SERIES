@@ -13,8 +13,8 @@ SRC_DIR = LAB_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from arima_model import split_by_date
 from diagnostics import acf_pacf_table, seasonal_lag_summary
+from models import split_train_test
 from stationarity import difference_series
 from visualization import plot_stl_decomposition, plot_train_test_series
 
@@ -26,21 +26,21 @@ def _sample_monthly_series(n_obs: int = 144) -> pd.Series:
     return pd.Series(values, index=index, name="Passengers")
 
 
-def test_split_by_date_separates_1960_test_without_overlap() -> None:
+def test_split_train_test_separates_without_overlap() -> None:
     series = _sample_monthly_series(144)
-    train, test = split_by_date(series, "1960-01-01")
-    assert len(train) == 132
-    assert len(test) == 12
-    assert train.index[-1] == pd.Timestamp("1959-12-01")
-    assert test.index[0] == pd.Timestamp("1960-01-01")
+    train, test = split_train_test(series, 0.2)
+    assert len(train) == 115
+    assert len(test) == 29
+    assert train.index[-1] == pd.Timestamp("1958-07-01")
+    assert test.index[0] == pd.Timestamp("1958-08-01")
     assert test.index[-1] == pd.Timestamp("1960-12-01")
     assert set(train.index).isdisjoint(set(test.index))
 
 
-def test_split_by_date_rejects_empty_partition() -> None:
+def test_split_train_test_rejects_invalid_ratio() -> None:
     series = _sample_monthly_series(24)
-    with pytest.raises(ValueError, match="Invalid split"):
-        split_by_date(series, "1960-01-01")
+    with pytest.raises(ValueError, match="test_ratio"):
+        split_train_test(series, 1.0)
 
 
 def test_difference_series_regular_and_seasonal_removes_13_points() -> None:
@@ -66,7 +66,7 @@ def test_seasonal_lag_summary_extracts_cycles() -> None:
 
 def test_plot_train_test_series_uses_solid_and_dashed_lines() -> None:
     series = _sample_monthly_series(144)
-    train, test = split_by_date(series, "1960-01-01")
+    train, test = split_train_test(series, 0.2)
     fig = plot_train_test_series(train, test)
     ax = fig.axes[0]
     lines = ax.get_lines()

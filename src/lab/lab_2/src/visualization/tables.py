@@ -1,11 +1,15 @@
 import html
 import numbers
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 import pandas as pd
-from pandas.io.formats.style import Styler
 
 from .theme import BLUES
+
+if TYPE_CHECKING:
+    from pandas.io.formats.style import Styler
 
 
 def _format_value(value, precision):
@@ -32,7 +36,7 @@ def style_table(
     precision: int = 4,
     gradient: bool = True,
     hide_index: bool = False,
-) -> Styler:
+) -> "Styler":
     frame = data.to_frame() if isinstance(data, pd.Series) else data
     styled = frame.style.format(
         lambda value: _format_value(value, precision), escape="html", na_rep="—",

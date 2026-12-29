@@ -2,7 +2,7 @@
 
 - **Motivation/Background**: Đề Lab 2 yêu cầu load dataset 1 (`a10.csv`), chuyển cột `date` thành index thời gian, vẽ chuỗi và nhận diện xu hướng, mùa vụ, khả năng dừng làm tiền đề cho kiểm định ADF và ARIMA ở các bài sau.
 - **Purpose**: Báo cáo kết quả EDA có số liệu thực đo và ngữ cảnh 5W1H cho `LAB2-EX1`, đồng thời ghi nhận hợp đồng hạ tầng `LAB2-INF` dùng chung cho EX1–EX6.
-- **Overview Pipeline**: [`config/config.yaml`](../../config/config.yaml) → [`config_loader`](../../src/config_loader/__init__.py) → [`data_loader`](../../src/data_loader/__init__.py) (cache `data/raw/a10.csv`, tải theo URL nếu thiếu) → [`visualization`](../../src/visualization/__init__.py) → [`utils`](../../utils/__init__.py) (`utils/artifact_io.py`) → [`01_eda_dataset1.ipynb`](../../notebook/01_eda_dataset1.ipynb) → [`summary.json`](summary.json) + bảng CSV + biểu đồ PNG.
+- **Overview Pipeline**: [`config/config.yaml`](../../config/config.yaml) → [`config_loader`](../../src/config/__init__.py) → [`data_loader`](../../src/data/__init__.py) (cache `data/raw/a10.csv`, tải theo URL nếu thiếu) → [`visualization`](../../src/visualization/__init__.py) → [`utils`](../../src/artifact_io/__init__.py) (`src/artifact_io/__init__.py`) → [`01_eda_dataset1.ipynb`](../../notebook/01_eda_dataset1.ipynb) → [`summary.json`](summary.json) + bảng CSV + biểu đồ PNG.
 - **Detailed Plan**: §0 Cách chạy · §1 Dữ liệu & cấu trúc · §2 Kết quả EDA (5W1H) · §3 Trả lời 3 câu hỏi của đề · §4 Hạ tầng `LAB2-INF` · §5 Phạm vi & lưu ý.
 - **References**: [`LAB2-PLAN.MD`](../../../../../docs/plan/plan_overview/lab2/LAB2-PLAN.MD), [`PHASE_00_INFRASTRUCTURE.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_00_INFRASTRUCTURE.md), [`PHASE_01_ARIMA_DATASET1.md`](../../../../../docs/plan/plan_detail/lab2/PHASE_01_ARIMA_DATASET1.md), [`RESULTS_REPORTING.md`](../../../../../.agents/rules/RESULTS_REPORTING.md), [`LAB2_INF_EX1_PREPROCESS_PLAN.md`](../../../../../docs/plan/plan_before_process/lab2/LAB2_INF_EX1_PREPROCESS_PLAN.md), `pandas`, `matplotlib`, `PyYAML`.
 - **Created**: 2026-12-27T16:10:00+07:00
@@ -26,7 +26,7 @@ Notebook nộp bài: [`01_eda_dataset1.ipynb`](../../notebook/01_eda_dataset1.ip
 
 ## 1. Dữ liệu & cấu trúc
 
-Nguồn đề: `https://raw.githubusercontent.com/selva86/datasets/master/a10.csv` (Monthly Retail Sales). [`data_loader`](../../src/data_loader/__init__.py) ưu tiên cache `data/raw/a10.csv`; khi chưa có thì tải URL với retry và file tạm.
+Nguồn đề: `https://raw.githubusercontent.com/selva86/datasets/master/a10.csv` (Monthly Retail Sales). [`data_loader`](../../src/data/__init__.py) ưu tiên cache `data/raw/a10.csv`; khi chưa có thì tải URL với retry và file tạm.
 
 | Thuộc tính | Giá trị thực đo | Bằng chứng |
 |---|---|---|
@@ -86,10 +86,10 @@ Nguồn đề: `https://raw.githubusercontent.com/selva86/datasets/master/a10.cs
 
 | Module | Chức năng | Hợp đồng chính | Test |
 |---|---|---|---|
-| [`config_loader`](../../src/config_loader/__init__.py) | Đọc `config.yaml`, resolve đường dẫn, kiểm schema | `load_config()`, `validate_config()`, `resolve_lab_paths()` | [`test_config.py`](../../config/__tests__/test_config.py) |
-| [`data_loader`](../../src/data_loader/__init__.py) | Cache-first, tải URL có retry, parse ngày/`MS`, kiểm 204/144 | `load_series(config, "dataset1"|"dataset2") -> pd.Series` | [`test_data_loader.py`](../../src/__tests__/test_data_loader.py), [`test_data_loader_validation.py`](../../src/__tests__/test_data_loader_validation.py) |
+| [`config_loader`](../../src/config/__init__.py) | Đọc `config.yaml`, resolve đường dẫn, kiểm schema | `load_config()`, `validate_config()`, `resolve_lab_paths()` | [`test_config.py`](../../config/__tests__/test_config.py) |
+| [`data_loader`](../../src/data/__init__.py) | Cache-first, tải URL có retry, parse ngày/`MS`, kiểm 204/144 | `load_series(config, "dataset1"|"dataset2") -> pd.Series` | [`test_data_loader.py`](../../src/__tests__/test_data_loader.py), [`test_data_loader_validation.py`](../../src/__tests__/test_data_loader_validation.py) |
 | [`metrics`](../../src/metrics/__init__.py) | MAE, RMSE, MAPE (`%`), lỗi khi `y_true` có 0 hoặc độ dài lệch | `compute_metrics(y_true, y_pred) -> dict` | [`test_metrics.py`](../../src/__tests__/test_metrics.py) |
-| [`utils`](../../utils/__init__.py) | Lưu/tải PNG, CSV, `summary.json` vào `results/exercise_N_<tên>/` (`utils/artifact_io.py`) | `ensure_exercise_output_dir`, `save_figure`, `save_dataframe_csv`, `save_summary_json` | [`test_artifact_io.py`](../../utils/__tests__/test_artifact_io.py) |
+| [`utils`](../../src/artifact_io/__init__.py) | Lưu/tải PNG, CSV, `summary.json` vào `results/exercise_N_<tên>/` (`src/artifact_io/__init__.py`) | `ensure_exercise_output_dir`, `save_figure`, `save_dataframe_csv`, `save_summary_json` | [`test_artifact_io.py`](../../utils/__tests__/test_artifact_io.py) |
 | [`visualization`](../../src/visualization/__init__.py) | `plot_series` cho Bài 1 và Bài 3; thêm rolling/monthly profile cho EDA | Trả `matplotlib.figure.Figure`, không tự lưu | [`test_artifact_io.py`](../../utils/__tests__/test_artifact_io.py) |
 
 Không sử dụng `.env`. URL, `test_ratio`, `alpha`, `s`, `d/D`, `nlags`, `seed` và `dpi` được đọc từ `config/config.yaml`.

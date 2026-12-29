@@ -11,9 +11,9 @@ SRC_DIR = LAB_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from arima_model import fit_arima, forecast_arima, split_train_test
-from config_loader import load_config
-from data_loader import load_series
+from models import fit_arima, forecast_arima, split_train_test
+from config import load_config
+from data import load_series
 from diagnostics import residual_diagnostics
 from metrics import compute_metrics
 

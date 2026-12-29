@@ -9,7 +9,7 @@ SRC_DIR = Path(__file__).resolve().parents[2] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from config_loader import get_lab_dir, load_config, resolve_lab_paths, validate_config
+from config import get_lab_dir, load_config, resolve_lab_paths, validate_config
 
 
 def test_load_config_contains_required_sections():

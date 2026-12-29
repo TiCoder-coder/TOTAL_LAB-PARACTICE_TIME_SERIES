@@ -10,7 +10,7 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from arima_model import fit_arima, forecast_arima, split_train_test
+from models import fit_arima, forecast_arima, split_train_test
 
 
 def _synthetic_monthly_series(n: int = 204) -> pd.Series:

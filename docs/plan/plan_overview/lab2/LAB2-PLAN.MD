@@ -108,12 +108,38 @@ src/lab/lab_2/
 │   ├── 05_arima_forecast_evaluation.ipynb
 │   └── 06_sarima_advanced.ipynb
 ├── src/                           # module dùng chung, không có script kiểu 1 bài 1 file
-│   ├── config_loader/  data_loader/  stationarity/  metrics/
-│   ├── arima_model/    sarima_model/ diagnostics/   visualization/  artifact_io/
+│   ├── config/                    # loader.py (gộp paths & loader) + __init__.py
+│   ├── data/                      # acquisition + cleaning (đổi từ data_loader/)
+│   ├── stationarity/  diagnostics/  metrics/
+│   ├── models/                    # gộp arima_model + sarima_model + split
+│   ├── visualization/  artifact_io/
+│   └── __tests__/                 # unit test tập trung cho src/
 ├── results/
 │   └── exercise_1_eda/ ... exercise_6_sarima_advanced/  exercise_7_final_report/
-└── __tests__/                     # test cấu hình, module, notebook smoke, đầu ra tích hợp
+└── __tests__/                     # test deliverable tích hợp & code style
 ```
+
+> Kế hoạch refactor cấu trúc mới nằm tại §4.1 bên dưới.
+
+### 4.1 Kế hoạch refactor source code Lab 2
+
+| Hạng mục | Trước refactor | Sau refactor | Ghi chú thực thi |
+|---|---|---|---|
+| **Config** | `config/config.yaml` + `src/config_loader/{paths,loader}.py` | `config/config.yaml` + `src/config/{loader,__init__}.py` | Giữ `config/` ở ngoài; gộp `paths.py` + `loader.py` vào `src/config/` |
+| **Data** | `src/data_loader/{acquisition,cleaning}.py` | `src/data/{acquisition,cleaning}.py` | Đổi tên `data_loader/` → `data/` |
+| **Artifact IO** | `utils/artifact_io.py` | `src/artifact_io/__init__.py` | Dời vào `src/`, xóa `utils/` ngoài `src/` |
+| **Models** | `src/arima_model/*` + `src/sarima_model/*` | `src/models/{common,split,arima,sarima}.py` | Bỏ `split_by_date`; dùng chung validation/fit/forecast/compare |
+| **Stationarity** | `src/stationarity/*` + `diagnostics/differencing_checks.py` | `src/stationarity/{adf,differencing,assessment}.py` | Chuyển `differencing_checks` về `stationarity/`, gộp với `assessment` |
+| **Diagnostics** | `src/diagnostics/` (5 files) | `src/diagnostics/{autocorrelation,residuals}.py` | Gom ACF/PACF + seasonal lag thành `autocorrelation.py` |
+| **Visualization** | `src/visualization/` (7 files) | `src/visualization/{theme,tables,eda_plots,model_plots}.py` | Lazy import `Styler` trong `style_table` để không đòi `jinja2` khi vẽ |
+| **Results & Tests** | `__init__.py` & `__tests__/` rải rác trong `results/`, `config/`, `src/<pkg>/__tests__/` | `src/__tests__/` (unit) + `__tests__/` (deliverables & style) + `notebook/__tests__/` (smoke) | Xóa `__init__.py` & `__tests__/` thừa trong `results/` |
+
+**Thứ tự thực thi:**
+1. Tạo `src/config/` (gộp `paths.py` + `loader.py`, giữ `config/config.yaml` ở ngoài) và `src/artifact_io/`; xóa `src/config_loader/` và `utils/`.
+2. Đổi `data_loader/` → `data/`; chuyển `differencing_checks` về `stationarity/`; gom `diagnostics/` thành `autocorrelation.py` + `residuals.py`.
+3. Gộp `arima_model/` + `sarima_model/` → `models/` (bỏ `split_by_date`, trích `common.py`); gom `visualization/` + lazy import `Styler`.
+4. Cập nhật `import` trong `notebook/01`–`06`, gom unit test về `src/__tests__/`, xóa file thừa trong `results/`, điền `src/README.md`.
+5. Chạy `.venv/bin/python -m pytest src/lab/lab_2 -q`, smoke test 6 notebook, và cập nhật `CODE_BASE_AUDIT.md`.
 
 Ràng buộc kế thừa từ Lab 1: notebook chỉ đọc cấu hình, `import` module, chạy pipeline, hiển thị bảng/biểu đồ, xuất artifact sang `results/` và viết nhận xét; mỗi bài 1–6 xuất biểu đồ `.png`, bảng `.csv`, `summary.json` và `REPORT.md`; code không comment và không docstring ([`rule_code.md`](../../../../docs/rule_for_human&AI/rule_code/rule_code.md)).
 

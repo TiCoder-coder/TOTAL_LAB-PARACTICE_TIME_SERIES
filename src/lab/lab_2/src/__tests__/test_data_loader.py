@@ -8,8 +8,8 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from config_loader import get_lab_dir, load_config, resolve_lab_paths
-from data_loader import load_raw_dataframe, load_series
+from config import get_lab_dir, load_config, resolve_lab_paths
+from data import load_raw_dataframe, load_series
 
 
 def test_dataset1_series_contract_from_cache():
