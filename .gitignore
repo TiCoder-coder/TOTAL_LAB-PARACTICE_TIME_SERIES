@@ -18,7 +18,7 @@ parts/
 sdist/
 var/
 wheels/
-.env, .env.example, data/
+.env, .env.example, .data/
 *.egg-info/
 .installed.cfg
 *.egg
@@ -42,7 +42,6 @@ venv.bak/
 # ==========================================
 # Dung lượng lớn, nhãn raw và dữ liệu thử nghiệm
 .data/
-data/
 raw_data/
 temp/
 *.rar
