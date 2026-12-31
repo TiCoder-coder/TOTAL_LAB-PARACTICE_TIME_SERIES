@@ -1,0 +1,266 @@
+{
+  "exercise": "presentation_1_part_1_lstm_transformer",
+  "dataset": "AirPassengers",
+  "n_observations": 144,
+  "window": {
+    "input_window": 24,
+    "horizon": 12,
+    "test_months": 12,
+    "n_train_windows": 97,
+    "test_input_start": "1958-01-01",
+    "test_input_end": "1959-12-01",
+    "test_start": "1960-01-01",
+    "test_end": "1960-12-01"
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "headline_seed": 42,
+  "epochs": 200,
+  "feature_sets": {
+    "univariate": [
+      "passengers"
+    ],
+    "multivariate": [
+      "passengers",
+      "month_sin",
+      "month_cos",
+      "year",
+      "rolling_mean_12"
+    ]
+  },
+  "aggregate": [
+    {
+      "model": "lstm",
+      "variant": "univariate",
+      "n_seeds": 5,
+      "mae_mean": 43.854227755694886,
+      "mae_std": 6.367255002938634,
+      "rmse_mean": 51.61018548845001,
+      "rmse_std": 8.330817806728277,
+      "n_parameters": 4876,
+      "train_seconds_mean": 2.244073041592492
+    },
+    {
+      "model": "transformer",
+      "variant": "univariate",
+      "n_seeds": 5,
+      "mae_mean": 52.377309640772786,
+      "mae_std": 6.680066161258269,
+      "rmse_mean": 55.499497741740186,
+      "rmse_std": 6.363796696220396,
+      "n_parameters": 17548,
+      "train_seconds_mean": 4.4657982833974526
+    },
+    {
+      "model": "lstm",
+      "variant": "multivariate",
+      "n_seeds": 5,
+      "mae_mean": 35.205165257875464,
+      "mae_std": 5.168072251928987,
+      "rmse_mean": 39.442214420083914,
+      "rmse_std": 4.957342350922025,
+      "n_parameters": 5388,
+      "train_seconds_mean": 2.330312591796974
+    },
+    {
+      "model": "transformer",
+      "variant": "multivariate",
+      "n_seeds": 5,
+      "mae_mean": 35.08594804189124,
+      "mae_std": 1.0443513332348877,
+      "rmse_mean": 41.4544711860401,
+      "rmse_std": 1.132290399496552,
+      "n_parameters": 17676,
+      "train_seconds_mean": 4.534995466592955
+    },
+    {
+      "model": "seasonal_naive",
+      "variant": "univariate",
+      "n_seeds": 1,
+      "mae_mean": 47.833333333333336,
+      "mae_std": 0.0,
+      "rmse_mean": 50.708316214732804,
+      "rmse_std": 0.0,
+      "n_parameters": 0,
+      "train_seconds_mean": 0.0
+    }
+  ],
+  "single_seed": [
+    {
+      "model": "lstm",
+      "variant": "univariate",
+      "seed": 42,
+      "mae": 51.06850953368295,
+      "rmse": 60.64512251482292,
+      "n_parameters": 4876,
+      "train_seconds": 2.2087894580035936
+    },
+    {
+      "model": "transformer",
+      "variant": "univariate",
+      "seed": 42,
+      "mae": 53.25018207852151,
+      "rmse": 56.251418343728986,
+      "n_parameters": 17548,
+      "train_seconds": 4.49889416701626
+    },
+    {
+      "model": "lstm",
+      "variant": "multivariate",
+      "seed": 42,
+      "mae": 34.34622083917362,
+      "rmse": 38.9081624596961,
+      "n_parameters": 5388,
+      "train_seconds": 2.238195708981948
+    },
+    {
+      "model": "transformer",
+      "variant": "multivariate",
+      "seed": 42,
+      "mae": 33.371885870232454,
+      "rmse": 39.72839507540579,
+      "n_parameters": 17676,
+      "train_seconds": 4.59624199999962
+    },
+    {
+      "model": "seasonal_naive",
+      "variant": "univariate",
+      "seed": -1,
+      "mae": 47.833333333333336,
+      "rmse": 50.708316214732804,
+      "n_parameters": 0,
+      "train_seconds": 0.0
+    }
+  ],
+  "mechanism": {
+    "seed": 42,
+    "window_start": "1958-01-01",
+    "window_end": "1959-12-01",
+    "lstm_mean_input_gate": 0.6459228992462158,
+    "lstm_mean_forget_gate": 0.6302632689476013,
+    "lstm_mean_output_gate": 0.6641073226928711,
+    "attention_uniform_weight": 0.041666666666666664,
+    "attention_top_past_lags": [
+      {
+        "lag": -16,
+        "mean_weight": 0.06790567189455032
+      },
+      {
+        "lag": -15,
+        "mean_weight": 0.06526973098516464
+      },
+      {
+        "lag": -13,
+        "mean_weight": 0.06464504450559616
+      }
+    ],
+    "attention_weight_at_lag_minus_12": 0.0556068979203701
+  },
+  "cost_benchmark": [
+    {
+      "model": "lstm",
+      "window_length": 24,
+      "batch_size": 16,
+      "n_parameters": 4876,
+      "forward_ms": 0.32533350167796016,
+      "train_step_ms": 1.5804584982106462,
+      "pairs_length_squared": 576
+    },
+    {
+      "model": "lstm",
+      "window_length": 48,
+      "batch_size": 16,
+      "n_parameters": 4876,
+      "forward_ms": 0.6096040015108883,
+      "train_step_ms": 2.8802290180465207,
+      "pairs_length_squared": 2304
+    },
+    {
+      "model": "lstm",
+      "window_length": 96,
+      "batch_size": 16,
+      "n_parameters": 4876,
+      "forward_ms": 1.1494165082694963,
+      "train_step_ms": 5.688291494152509,
+      "pairs_length_squared": 9216
+    },
+    {
+      "model": "lstm",
+      "window_length": 192,
+      "batch_size": 16,
+      "n_parameters": 4876,
+      "forward_ms": 2.296707985806279,
+      "train_step_ms": 11.168541008373722,
+      "pairs_length_squared": 36864
+    },
+    {
+      "model": "lstm",
+      "window_length": 384,
+      "batch_size": 16,
+      "n_parameters": 4876,
+      "forward_ms": 4.962646009516902,
+      "train_step_ms": 22.409208497265354,
+      "pairs_length_squared": 147456
+    },
+    {
+      "model": "transformer",
+      "window_length": 24,
+      "batch_size": 16,
+      "n_parameters": 17548,
+      "forward_ms": 0.6283539987634867,
+      "train_step_ms": 3.270666493335739,
+      "pairs_length_squared": 576
+    },
+    {
+      "model": "transformer",
+      "window_length": 48,
+      "batch_size": 16,
+      "n_parameters": 17548,
+      "forward_ms": 1.0263120057061315,
+      "train_step_ms": 5.1526665047276765,
+      "pairs_length_squared": 2304
+    },
+    {
+      "model": "transformer",
+      "window_length": 96,
+      "batch_size": 16,
+      "n_parameters": 17548,
+      "forward_ms": 1.9260624976595864,
+      "train_step_ms": 10.577854001894593,
+      "pairs_length_squared": 9216
+    },
+    {
+      "model": "transformer",
+      "window_length": 192,
+      "batch_size": 16,
+      "n_parameters": 17548,
+      "forward_ms": 3.8803334900876507,
+      "train_step_ms": 25.695937481941655,
+      "pairs_length_squared": 36864
+    },
+    {
+      "model": "transformer",
+      "window_length": 384,
+      "batch_size": 16,
+      "n_parameters": 17548,
+      "forward_ms": 16.622958006337285,
+      "train_step_ms": 91.10464600962587,
+      "pairs_length_squared": 147456
+    }
+  ],
+  "environment": {
+    "machine": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.0",
+    "torch": "2.14.0",
+    "device": "cpu",
+    "torch_threads": 4
+  },
+  "total_seconds": 73.51873104198603,
+  "generated_at": "2026-12-12T23:07:34+07:00"
+}

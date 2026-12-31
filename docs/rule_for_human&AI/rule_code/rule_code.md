@@ -26,7 +26,7 @@
 | **Default uncertain-state behavior** | `STOP — VERIFY — REPORT — WAIT FOR USER APPROVAL` |
 | **Execution mode** | `STRICTLY SEQUENTIAL` |
 | **Automatic execution without an approved pre-process plan** | `FORBIDDEN` |
-| **Reference rule source** | [`working_rule.md`](working_rule.md) |
+| **Reference rule source** | [`working_rule.md`](../working_rule_between_human&Agent/working_rule.md) |
 | **Created** | `2026-10-07T15:52:38+07:00` |
 | **Last source update** | `2026-10-07T15:52:38+07:00` |
 
@@ -394,7 +394,7 @@ Trước khi thực thi bất kỳ Phase nào, phải tạo một file plan `.md
 Đường dẫn bắt buộc:
 
 ```text
-COURSE_WORK/docs/plan-doc/plan_before_process/
+docs/plan/plan_before_process/
 ```
 
 Không được đặt pre-process plan ở location khác và coi như hoàn tất rule.
@@ -466,7 +466,7 @@ user approval gate.
 Source Phase detail nằm trong:
 
 ```text
-COURSE_WORK/docs/plan-doc/plan_detail_for_each_phase/
+docs/plan/plan_detail/
 ```
 
 Plan trước khi process phải thể hiện rõ:
@@ -550,7 +550,7 @@ PHASE_XXX...md
 trong:
 
 ```text
-COURSE_WORK/docs/plan-doc/plan_detail_for_each_phase/
+docs/plan/plan_detail/
 ```
 
 là baseline requirement.
@@ -1378,7 +1378,7 @@ phải tạo một plan `.md` riêng cho fix/refactor.
 Plan phải nằm ở location phù hợp với project planning rule, mặc định:
 
 ```text
-COURSE_WORK/docs/plan-doc/plan_before_process/
+docs/plan/plan_before_process/
 ```
 
 ---
@@ -2684,7 +2684,7 @@ Trước tiên:
 5. đọc tuần tự toàn bộ .md/.py/.ipynb liên quan
 6. kiểm tra trạng thái các Phase upstream
 7. tạo pre-process plan tại
-   COURSE_WORK/docs/plan-doc/plan_before_process/
+   docs/plan/plan_before_process/
 8. chưa được code
 9. dừng để tôi verify plan.
 ```
@@ -2844,7 +2844,7 @@ Upstream có error/regression → không tiếp tục Phase mới.
 
 RULE 10
 Trước execution → tạo pre-process plan .md tại
-COURSE_WORK/docs/plan-doc/plan_before_process/.
+docs/plan/plan_before_process/.
 
 RULE 11
 Sau khi tạo plan → STOP và chờ user verify.
@@ -2854,7 +2854,7 @@ Không auto-execute sau plan.
 
 RULE 13
 Implementation phải đáp ứng 100% PHASE_XXX...md trong
-COURSE_WORK/docs/plan-doc/plan_detail_for_each_phase/.
+docs/plan/plan_detail/.
 
 RULE 14
 Được làm sâu/chặt hơn nhưng không được bỏ hoặc contradict Phase requirement.
@@ -3153,7 +3153,7 @@ Tôi — **Main Agent (Cursor)** — xác nhận đã đọc kỹ toàn bộ `ru
 #### Tổng hợp nội dung đã đọc:
 
 1. **Execution Flow**: Read → Understand → Verify → Analyze → Document → Plan → User Approval → Execute Sequentially → Validate → Regression Check → Report
-2. **Pre-process Plan**: Bắt buộc tạo plan `.md` trước mỗi Phase tại `COURSE_WORK/docs/plan-doc/plan_before_process/`
+2. **Pre-process Plan**: Bắt buộc tạo plan `.md` trước mỗi Phase tại `docs/plan/plan_before_process/`
 3. **User Verification Gate**: Phải dừng và chờ user verify + approve plan trước khi code
 4. **No Auto-execute**: CREATE PLAN ≠ EXECUTE PLAN
 5. **Sequential Execution**: ONE ACTIVE TASK AT A TIME, không parallel
@@ -3347,7 +3347,7 @@ Nếu vi phạm bất kỳ rule nào:
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [rule_code.md](rule_code.md); SHA-256 trước ký: `d508c241cacfa7c83914196424f1ffd1c9999adca9b5cbd5ea319bd9fb239d3b`.
 - **Đọc nguồn**: /root/shared_rules (đọc toàn bộ nguồn được giao); Main Agent (review tổng hợp).
-- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](.agents/SIGNATURE.md).
+- **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](../../../.agents/SIGNATURE.md).
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.

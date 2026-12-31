@@ -1,0 +1,16 @@
+exercise,metric,value,source
+Bài 1: ACF và PACF,Số quan sát,144.0,exercise_1_acf_pacf/summary.json::n_observations
+Bài 1: ACF và PACF,Ngưỡng tin cậy 95%,0.1633,exercise_1_acf_pacf/summary.json::confidence_bound_95pct
+Bài 1: ACF và PACF,ACF lag 1,0.948,exercise_1_acf_pacf/summary.json::acf_lag1
+Bài 1: ACF và PACF,ACF lag 12,0.7604,exercise_1_acf_pacf/summary.json::acf_lag12
+Bài 1: ACF và PACF,Số lag ACF vượt ngưỡng (trên 40),40.0,exercise_1_acf_pacf/summary.json::n_significant_acf_of_40
+Bài 2: White noise,White noise: số lag vượt ngưỡng (trên 40),1.0,exercise_2_white_noise/summary.json::white_noise.n_lags_outside
+Bài 2: White noise,AirPassengers: số lag vượt ngưỡng (trên 40),40.0,exercise_2_white_noise/summary.json::airpassengers.n_lags_outside
+Bài 3: Phân rã chuỗi,Trend strength (STL),0.996177,exercise_3_decomposition/summary.json::methods.stl_raw.strengths.trend_strength
+Bài 3: Phân rã chuỗi,Seasonal strength (STL),0.975291,exercise_3_decomposition/summary.json::methods.stl_raw.strengths.seasonal_strength
+Bài 3: Phân rã chuỗi,Hệ số tăng trung bình năm cuối so với năm đầu,3.76,exercise_3_decomposition/summary.json::observed_yearly_growth.mean_growth_ratio
+Bài 4: Chất lượng dữ liệu,MAE điền khuyết Forward-fill,19.5,exercise_4_data_quality/summary.json::imputation.Forward-fill.mae
+Bài 4: Chất lượng dữ liệu,MAE điền khuyết Interpolation,16.557434935630273,exercise_4_data_quality/summary.json::imputation.Interpolation.mae
+Bài 5: Trực quan hóa,Tháng đỉnh mùa vụ,7.0,exercise_5_visualization/summary.json::seasonality.peak_month
+Bài 5: Trực quan hóa,Tháng đáy mùa vụ,11.0,exercise_5_visualization/summary.json::seasonality.lowest_month
+Bài 5: Trực quan hóa,Hệ số tăng xu hướng,3.7592,exercise_5_visualization/summary.json::trend.growth_ratio

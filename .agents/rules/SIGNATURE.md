@@ -106,3 +106,15 @@
 JSON/TOML giữ nguyên byte; manifest là xác nhận bao phủ các file cấu hình. Template giữ nguyên placeholder; metadata quản trị mới được tách khỏi nội dung skeleton.
 
 [⬆ Back to top](#signature--acknowledgement-of-governance-compliance-rules)
+
+---
+
+## Xác nhận quy tắc — 2026-12-11 — Main Agent (Cursor) — TOTAL_LAB-PARACTICE_TIME_SERIES
+
+- **Đại diện ký**: Main Agent (Cursor) — đại diện các AI agent hoạt động trong workspace `TOTAL_LAB-PARACTICE_TIME_SERIES`.
+- **Thời điểm**: 2026-12-11T18:22:00+07:00.
+- **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-12-11: refactor bộ quản trị cho đúng chuẩn project time-series (plan REFACTOR-GOV-01 đã được duyệt).
+- **Phạm vi**: `.agents/`, `.claude/`, `.codex/`, `.cursor/`, `.gemini/`, `docs/agent-signatures/`, `docs/architecture/`, `docs/rule_for_human&AI/`.
+- **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng.
+- **Lịch sử**: Nội dung signature cũ được giữ nguyên; phần kế thừa từ project khác được archive tại `docs/agent-signatures/archive/`.
+- **Signature**: `Main Agent (Cursor) — TOTAL_LAB-PARACTICE_TIME_SERIES coordinator — 2026-12-11 (+07:00)`.

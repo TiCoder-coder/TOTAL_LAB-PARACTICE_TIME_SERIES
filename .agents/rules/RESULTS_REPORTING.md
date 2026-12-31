@@ -39,7 +39,7 @@
 | **Document** | `RESULTS_REPORTING.md` |
 | **Purpose** | Behavior rule — 5W1H rules for every reported result |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/RESULTS_REPORTING.md`; cross-references `MD_CONVENTION.md`, `experiments/results/README.md` |
+| **Integrated Source** | `.agents/rules/RESULTS_REPORTING.md`; cross-references `MD_CONVENTION.md`, `experiments/results/README.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -67,9 +67,9 @@
 - **Purpose**: Make the 5W1H principle (What, Why, When, Where, Who, How) mandatory for every metric presented in docs, notebooks, or reports.
 - **Overview Pipeline**: Applies to every result in `agents/experiments/*.md`, `experiments/results/*`, and analysis notebooks.
 - **Detailed Plan**: §1 the 5W1H rule; §2 the required block format; §3 metric-description pairs (project-definable); §4 where it applies; §5 checklist.
-- **References**: `agents/experiments/README.md`, `experiments/results/README.md`, `agents/rules/MD_CONVENTION.md`.
+- **References**: `agents/experiments/README.md`, `experiments/results/README.md`, `.agents/rules/MD_CONVENTION.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-10T23:59:02+07:00
 
 Every result value reported to teammates or teachers MUST be accompanied by a 5W1H explanation. A number alone is not a result — it is a claim.
 
