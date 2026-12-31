@@ -1,0 +1,4 @@
+[submodule "src/latex_report"]
+	path = src/latex_report
+	url = https://github.com/itsanhkhoi12/time-series-total-report.git
+	branch = master
