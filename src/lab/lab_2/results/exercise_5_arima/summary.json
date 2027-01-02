@@ -1,0 +1,146 @@
+{
+  "exercise": "LAB2-EX5",
+  "author": "Hoàng Văn Hưng",
+  "dataset": "dataset1",
+  "n_obs": 204,
+  "test_ratio": 0.2,
+  "train_size": 163,
+  "test_size": 41,
+  "train_start": "1991-07-01",
+  "train_end": "2005-01-01",
+  "test_start": "2005-02-01",
+  "test_end": "2008-06-01",
+  "train_selection": {
+    "d": 1,
+    "nlags": 40,
+    "alpha": 0.05,
+    "threshold": 0.15398931381663084,
+    "acf_cutoff": 1,
+    "pacf_cutoff": 2,
+    "differencing_checks": [
+      {
+        "d": 1,
+        "kpss_statistic": 0.2847392093694813,
+        "kpss_critical_5pct": 0.463,
+        "acf_lag1": -0.31905655163791113,
+        "std": 1.595135337575502
+      },
+      {
+        "d": 2,
+        "kpss_statistic": 0.1756955716735872,
+        "kpss_critical_5pct": 0.463,
+        "acf_lag1": -0.5915379340453241,
+        "std": 2.594749971391082
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "ARIMA(1,1,1)",
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "aic": 582.4673514865187,
+      "bic": 591.7301404922159,
+      "converged": true,
+      "trend": "n",
+      "warnings": [],
+      "params": {
+        "ar.L1": 0.3322497106756634,
+        "ma.L1": -0.8059066434566274,
+        "sigma2": 2.048698920259171
+      }
+    },
+    {
+      "name": "ARIMA(2,1,1)",
+      "order": [
+        2,
+        1,
+        1
+      ],
+      "aic": 584.4601118637006,
+      "bic": 596.8104972046301,
+      "converged": true,
+      "trend": "n",
+      "warnings": [],
+      "params": {
+        "ar.L1": 0.3325783854940265,
+        "ar.L2": 0.0075352549112369625,
+        "ma.L1": -0.8080985736419005,
+        "sigma2": 2.0486810288783888
+      }
+    }
+  ],
+  "selected_model": {
+    "name": "ARIMA(1,1,1)",
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "selection_criterion": "lowest_aic_and_bic_on_train_same_d",
+    "aic": 582.4673514865187,
+    "bic": 591.7301404922159,
+    "converged": true,
+    "trend": "n"
+  },
+  "residuals": {
+    "model": "ARIMA(1,1,1)",
+    "skip_first": 1,
+    "initial_residual_skipped": 3.526591,
+    "n_obs": 162,
+    "mean": 0.2982792050209367,
+    "std": 1.4044837994854589,
+    "mean_t_stat": 2.703110192813277,
+    "mean_p_value": 0.007606834820230655,
+    "alpha": 0.05,
+    "model_df": 2,
+    "ljung_box": {
+      "10": {
+        "lb_stat": 9.942291309367526,
+        "lb_pvalue": 0.2690997084296837
+      },
+      "20": {
+        "lb_stat": 144.15667718909273,
+        "lb_pvalue": 1.0091812741918322e-21
+      }
+    },
+    "acf_lag_1": -0.04776309495332115,
+    "acf_lag_12": 0.8399940327812699,
+    "acf_lag_24": 0.6925170917120854,
+    "is_white_noise": false
+  },
+  "mae": 3.6667210417395113,
+  "rmse": 4.624258404356681,
+  "mape": 18.03868119313031,
+  "largest_abs_error": {
+    "date": "2008-01-01",
+    "actual": 29.665356,
+    "forecast": 17.53874215978591,
+    "error": 12.126613840214088,
+    "abs_error": 12.126613840214088,
+    "pct_error": 40.878032409973734
+  },
+  "largest_pct_error": {
+    "date": "2005-02-01",
+    "actual": 12.154552,
+    "forecast": 18.615224856541737,
+    "error": -6.460672856541736,
+    "abs_error": 6.460672856541736,
+    "pct_error": 53.15434790637891
+  },
+  "artifacts": [
+    "00_train_acf_pacf.png",
+    "01_residual_diagnostics.png",
+    "02_train_test_forecast.png",
+    "train_acf_pacf_table.csv",
+    "model_comparison_aic_bic.csv",
+    "residual_diagnostics.csv",
+    "forecast_vs_actual.csv",
+    "evaluation_metrics.csv",
+    "summary.json",
+    "REPORT.md"
+  ]
+}

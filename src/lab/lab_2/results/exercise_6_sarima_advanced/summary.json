@@ -1,0 +1,169 @@
+{
+  "dataset_path": "src/lab/lab_1/data/raw/AirPassengers.csv",
+  "n_obs": 144,
+  "start": "1949-01-01",
+  "end": "1960-12-01",
+  "freq": "MS",
+  "test_ratio": 0.2,
+  "train_size": 115,
+  "test_size": 29,
+  "train_start": "1949-01-01",
+  "train_end": "1958-07-01",
+  "test_start": "1958-08-01",
+  "test_end": "1960-12-01",
+  "period": 12,
+  "d": 1,
+  "D": 1,
+  "order": [
+    1,
+    1,
+    1
+  ],
+  "seasonal_order": [
+    1,
+    1,
+    1,
+    12
+  ],
+  "adf_params": {
+    "alpha": 0.05,
+    "regression": "c",
+    "autolag": "AIC",
+    "maxlag": null
+  },
+  "adf": {
+    "original_train": {
+      "series_len": 115,
+      "statistic": -0.35688921964045767,
+      "p_value": 0.9170517285875918,
+      "used_lag": 13,
+      "n_obs": 101,
+      "critical_values": {
+        "1%": -3.4968181663902103,
+        "5%": -2.8906107514600103,
+        "10%": -2.5822770483285953
+      },
+      "is_stationary": false
+    },
+    "diff_d1": {
+      "series_len": 114,
+      "statistic": -2.5396347808080857,
+      "p_value": 0.10612609999673639,
+      "used_lag": 13,
+      "n_obs": 100,
+      "critical_values": {
+        "1%": -3.497501033,
+        "5%": -2.89090644,
+        "10%": -2.5824349
+      },
+      "is_stationary": false
+    },
+    "diff_d1_D1_s12": {
+      "series_len": 102,
+      "statistic": -12.176268238314325,
+      "p_value": 1.3839808857959483e-22,
+      "used_lag": 0,
+      "n_obs": 101,
+      "critical_values": {
+        "1%": -3.4968181663902103,
+        "5%": -2.8906107514600103,
+        "10%": -2.5822770483285953
+      },
+      "is_stationary": true
+    }
+  },
+  "acf_pacf": {
+    "nlags": 40,
+    "alpha": 0.05,
+    "n_obs_diff": 102,
+    "ci_threshold_95": 0.19406535236151068,
+    "acf_outside_ci_lags": [
+      1,
+      3,
+      23
+    ],
+    "pacf_outside_ci_lags": [
+      1,
+      20,
+      23
+    ],
+    "seasonal_lags": [
+      {
+        "lag": 12,
+        "acf": -0.1650042244867282,
+        "pacf": -0.13367757671572855,
+        "acf_outside_ci": false,
+        "pacf_outside_ci": false
+      },
+      {
+        "lag": 24,
+        "acf": 0.004825053161998072,
+        "pacf": 0.02481374817274943,
+        "acf_outside_ci": false,
+        "pacf_outside_ci": false
+      },
+      {
+        "lag": 36,
+        "acf": 0.09700369852336779,
+        "pacf": -0.03168963301409247,
+        "acf_outside_ci": false,
+        "pacf_outside_ci": false
+      }
+    ]
+  },
+  "aic": 758.2601973934666,
+  "bic": 771.3850614598879,
+  "converged": true,
+  "warnings": [],
+  "residuals": {
+    "skip_first": 13,
+    "n_obs": 102,
+    "mean": 0.29551423288414247,
+    "std": 9.513203699497527,
+    "ljung_box": {
+      "10": {
+        "lb_stat": 8.305419522400923,
+        "lb_pvalue": 0.21657048079884075
+      },
+      "20": {
+        "lb_stat": 19.07025831976091,
+        "lb_pvalue": 0.2650366447885301
+      }
+    },
+    "is_white_noise": true
+  },
+  "models": {
+    "SARIMA(1,1,1)(1,1,1)[12]": {
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        1,
+        1,
+        12
+      ],
+      "aic": 758.2601973934666,
+      "bic": 771.3850614598879,
+      "converged": true,
+      "mae": 23.55246493017239,
+      "rmse": 30.13891421161362,
+      "mape": 5.052027004893002
+    },
+    "ARIMA(1,1,1)": {
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "aic": 1058.2455736393406,
+      "bic": 1066.4541689845241,
+      "converged": true,
+      "mae": 85.25415594035799,
+      "rmse": 97.49961965273936,
+      "mape": 21.291348967339733
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "exercise": "LAB2-EX4",
+  "author": "Diệp Từ Huy",
+  "dataset": "dataset1",
+  "d": 1,
+  "n_obs_differenced": 203,
+  "nlags": 40,
+  "alpha": 0.05,
+  "threshold": 0.13756250385360655,
+  "acf_cutoff": 1,
+  "pacf_cutoff": 4,
+  "acf_lags_outside_ci": [
+    1,
+    11,
+    12,
+    13,
+    23,
+    24,
+    25,
+    35,
+    36
+  ],
+  "pacf_lags_outside_ci": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12,
+    13,
+    17
+  ],
+  "proposed_orders": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      1
+    ]
+  ],
+  "exercise_3_decision_status": "inconclusive",
+  "candidate_d": [
+    1,
+    2
+  ],
+  "cutoffs_by_d": [
+    {
+      "d": 1,
+      "acf_cutoff": 1,
+      "pacf_cutoff": 4,
+      "threshold": 0.13756250385360655,
+      "acf_lag12": 0.7569455003387774
+    },
+    {
+      "d": 2,
+      "acf_cutoff": 2,
+      "pacf_cutoff": 7,
+      "threshold": 0.13790258472821815,
+      "acf_lag12": 0.7458541500481095
+    }
+  ],
+  "differencing_checks": [
+    {
+      "d": 1,
+      "kpss_statistic": 0.13410609625273218,
+      "kpss_critical_5pct": 0.463,
+      "acf_lag1": -0.3651379119425214,
+      "std": 2.2420700808976397
+    },
+    {
+      "d": 2,
+      "kpss_statistic": 0.1626900916564844,
+      "kpss_critical_5pct": 0.463,
+      "acf_lag1": -0.6345914119187791,
+      "std": 3.705251446018299
+    }
+  ],
+  "artifacts": [
+    "01_acf_pacf.png",
+    "acf_pacf_table.csv",
+    "differencing_checks.csv",
+    "02_acf_pacf_d2.png",
+    "acf_pacf_table_d2.csv",
+    "summary.json",
+    "REPORT.md"
+  ]
+}

@@ -1,0 +1,67 @@
+datasets:
+  dataset1:
+    url: "https://raw.githubusercontent.com/selva86/datasets/master/a10.csv"
+    filename: "a10.csv"
+    date_column: "date"
+    value_column: "value"
+    date_format: "%Y-%m-%d"
+    freq: "MS"
+    expected_observations: 204
+    expected_start: "1991-07-01"
+    expected_end: "2008-06-01"
+  dataset2:
+    path: "src/lab/lab_1/data/raw/AirPassengers.csv"
+    date_column: "Month"
+    value_column: "#Passengers"
+    date_format: "%Y-%m"
+    freq: "MS"
+    expected_observations: 144
+    expected_start: "1949-01-01"
+    expected_end: "1960-12-01"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"
+
+split:
+  test_ratio: 0.2
+
+seasonal:
+  period: 12
+  d: 1
+  D: 1
+  test_start: "1960-01-01"
+
+adf:
+  alpha: 0.05
+  regression: "c"
+  autolag: "AIC"
+  maxlag: null
+  max_d: 2
+
+acf_pacf:
+  d: 1
+  nlags: 40
+  alpha: 0.05
+
+arima:
+  candidates: [[1, 1, 1], [2, 1, 1]]
+
+diagnostics:
+  ljung_box_lags: [10, 20]
+
+random_seed: 42
+
+download:
+  retries: 5
+  timeout_seconds: 60
+  user_agent: "TOTAL_LAB-PARACTICE_TIME_SERIES/lab2"
+
+eda:
+  rolling_window: 12
+  seasonal_period: 12
+
+visualization:
+  dpi: 150
+  figsize_series: [11.0, 4.5]

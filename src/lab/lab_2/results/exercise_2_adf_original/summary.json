@@ -1,0 +1,29 @@
+{
+  "exercise": "LAB2-EX2",
+  "author": "Lab 2 - LAB2-EX2",
+  "dataset": "dataset1",
+  "n_obs": 204,
+  "start": "1991-07-01",
+  "end": "2008-06-01",
+  "freq": "MS",
+  "statistic": 3.145185689306741,
+  "p_value": 1.0,
+  "used_lag": 15,
+  "n_obs_adf": 188,
+  "critical_values": {
+    "1%": -3.465620397124192,
+    "5%": -2.8770397560752436,
+    "10%": -2.5750324547306476
+  },
+  "is_stationary": false,
+  "alpha": 0.05,
+  "regression": "c",
+  "autolag": "AIC",
+  "maxlag": null,
+  "null_hypothesis": "Chuỗi có nghiệm đơn vị (unit root), tức là chuỗi không dừng; bác bỏ H0 khi p-value < alpha thì kết luận chuỗi dừng.",
+  "artifacts": [
+    "adf_result.csv",
+    "summary.json",
+    "REPORT.md"
+  ]
+}
